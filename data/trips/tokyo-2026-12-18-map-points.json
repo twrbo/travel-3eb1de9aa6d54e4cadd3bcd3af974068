@@ -1,0 +1,324 @@
+{
+  "source": "OpenStreetMap Nominatim one-time search; ODbL attribution required",
+  "queriedAt": "2026-11-13",
+  "points": {
+    "hotel": {
+      "query": "Tokyo Tourist Information, KOKO HOTEL Akabane Station, verified point shown on official tourism map",
+      "lat": 35.779286,
+      "lon": 139.719141,
+      "name": "KOKO HOTEL Akabane Station",
+      "display_name": "Kita City tourism listing, 1-39-17 Akabanenishi, Kita City, Tokyo",
+      "osm_type": "verified tourism directory coordinate",
+      "osm_id": null,
+      "source_url": "https://www.tokyotouristinfo.com/cn/detail/M0490"
+    },
+    "narita_t1": {
+      "query": "Narita Airport Terminal 1 station Japan",
+      "lat": 35.7653969,
+      "lon": 140.3859899,
+      "name": "Narita Airport Terminal 1",
+      "display_name": "Narita Airport Terminal 1, Kuko Nishi-dori, Furugome, Narita, Chiba Prefecture, 286-8585, Japan",
+      "osm_type": "node",
+      "osm_id": 1950613882
+    },
+    "asakusa_temple": {
+      "query": "Senso-ji Asakusa Tokyo Japan",
+      "lat": 35.7134032,
+      "lon": 139.7955265,
+      "name": "Sensō-ji",
+      "display_name": "Sensō-ji, 1, Asakusa 2, Asakusa, Taito, Tokyo, 111-0032, Japan",
+      "osm_type": "way",
+      "osm_id": 173154847
+    },
+    "chinya_asakusa": {
+      "query": "Chinya Asakusa Tokyo Japan",
+      "lat": 35.7110872,
+      "lon": 139.7959277,
+      "name": "sukiyaki CHINーYA",
+      "display_name": "sukiyaki CHINーYA, 4, Asakusa 1, Asakusa, Taito, Tokyo, 111-0032, Japan",
+      "osm_type": "node",
+      "osm_id": 6370135087
+    },
+    "kappabashi": {
+      "query": "Kappabashi Dougu Street Asakusa Tokyo",
+      "missing": true
+    },
+    "odaiba_park": {
+      "query": "Odaiba Marine Park Tokyo Japan",
+      "lat": 35.631084,
+      "lon": 139.7773535,
+      "name": "Odaiba Marine Park",
+      "display_name": "Odaiba Marine Park, Minato, Tokyo, Japan",
+      "osm_type": "relation",
+      "osm_id": 13893938
+    },
+    "uomasa": {
+      "query": "Unagi Uomasa 4-14-4 Higashi Yotsugi Tokyo",
+      "missing": true
+    },
+    "shibamata_taishakuten": {
+      "query": "Shibamata Taishakuten Tokyo Japan",
+      "lat": 35.7584474,
+      "lon": 139.8787674,
+      "name": "Shibamata Taishakuten Temple",
+      "display_name": "Shibamata Taishakuten Temple, 3, Shibamata 7, Shibamata, Katsushika, Tokyo, 125-0052, Japan",
+      "osm_type": "way",
+      "osm_id": 60617246
+    },
+    "tokyo_midtown": {
+      "query": "Tokyo Midtown Roppongi Tokyo Japan",
+      "lat": 35.6643155,
+      "lon": 139.7310622,
+      "name": "Tokyo Midtown",
+      "display_name": "Tokyo Midtown, Gaien Higashi Street, Roppongi 7, Roppongi, Minato, Tokyo, 106-0032, Japan",
+      "osm_type": "node",
+      "osm_id": 1061683061
+    },
+    "tempura_yamanoue": {
+      "query": "Tempura Yamanoue Tokyo Midtown 9-7-4 Akasaka",
+      "missing": true
+    },
+    "nishiarai_daishi": {
+      "query": "Nishiarai Daishi Tokyo Japan",
+      "lat": 35.7798732,
+      "lon": 139.7802586,
+      "name": "Nishiarai-Daishi",
+      "display_name": "Nishiarai-Daishi, 1, Nishiarai 1-chome, Nishiarai, Adachi, Tokyo, 123-0841, Japan",
+      "osm_type": "way",
+      "osm_id": 487156860
+    },
+    "kitasenju_station": {
+      "query": "Kita-senju Station Tokyo Japan",
+      "lat": 35.7495017,
+      "lon": 139.8054115,
+      "name": "Kita-Senju",
+      "display_name": "Kita-Senju, 学園西通り, Senju-asahicho, Senju asahi cho, Adachi, Tokyo, 120-8501, Japan",
+      "osm_type": "node",
+      "osm_id": 10115801078
+    },
+    "naps_adachi": {
+      "query": "NAPS Adachi Tokyo Japan",
+      "lat": 35.774611,
+      "lon": 139.8255238,
+      "name": "Naps",
+      "display_name": "Naps, Ayasegawa-dori, Ayase, Kahei, Adachi, Tokyo, 121-0055, Japan",
+      "osm_type": "node",
+      "osm_id": 3224125591
+    },
+    "aoi_station": {
+      "query": "Aoi Station Tokyo Japan",
+      "lat": 35.77275,
+      "lon": 139.8202974,
+      "name": "Aoi Station",
+      "display_name": "Aoi Station, 平方東京線, Aoi 3, Aoi, Adachi, Tokyo, 120-0012, Japan",
+      "osm_type": "node",
+      "osm_id": 11040588253
+    },
+    "tokyo_dome_city": {
+      "query": "Tokyo Dome City Japan",
+      "lat": 35.704961,
+      "lon": 139.7525594,
+      "name": "Tokyo Dome City",
+      "display_name": "Tokyo Dome City, Kōraku, Bunkyō, Tokyo, 112-0004, Japan",
+      "osm_type": "way",
+      "osm_id": 372685794
+    },
+    "sushi_rin": {
+      "query": "Sushi Rin Kagurazaka 3-6 Tokyo",
+      "missing": true
+    },
+    "akabane_station": {
+      "query": "Akabane Station Tokyo Japan",
+      "lat": 35.7781004,
+      "lon": 139.7207129,
+      "name": "Akabane",
+      "display_name": "Akabane, 中十条赤羽線, Akabane nishi 1, Akabane nishi, Kita, Tokyo, 115-0044, Japan",
+      "osm_type": "node",
+      "osm_id": 2230287460
+    },
+    "shinjuku_station": {
+      "query": "Shinjuku Station Tokyo Japan",
+      "lat": 35.6922273,
+      "lon": 139.7006009,
+      "name": "Shinjuku",
+      "display_name": "Shinjuku, Metro Promenade, Shinjuku 3, Shinjuku, Tokyo, 160-0022, Japan",
+      "osm_type": "node",
+      "osm_id": 1926277346
+    },
+    "kawaguchiko_station": {
+      "query": "Kawaguchiko Station Yamanashi Japan",
+      "lat": 35.4983483,
+      "lon": 138.7686114,
+      "name": "Kawaguchiko Station",
+      "display_name": "Kawaguchiko Station, misaka road, Funatsu, Fujikawaguchiko, Minamitsuru County, Yamanashi Prefecture, 401-0392, Japan",
+      "osm_type": "node",
+      "osm_id": 11586057994
+    },
+    "fuji_ropeway": {
+      "query": "Kawaguchiko Mt Fuji Panoramic Ropeway Japan",
+      "missing": true
+    },
+    "hoto_fudo": {
+      "query": "Hoto Fudo Kawaguchiko Station Japan",
+      "missing": true
+    },
+    "oishi_park": {
+      "query": "Oishi Park Fujikawaguchiko Japan",
+      "lat": 35.52329,
+      "lon": 138.7465374,
+      "name": "Ōishi Park",
+      "display_name": "Ōishi Park, Oishi, Fujikawaguchiko, Minamitsuru County, Yamanashi Prefecture, 401-0392, Japan",
+      "osm_type": "way",
+      "osm_id": 1220560079
+    },
+    "ikebukuro_station": {
+      "query": "Ikebukuro Station Tokyo Japan",
+      "lat": 35.7304565,
+      "lon": 139.7083128,
+      "name": "Ikebukuro Station",
+      "display_name": "Ikebukuro Station, Theater Avenue, Nishi Ikebukuro 3, Nishi-Ikebukuro, Toshima, Tokyo, 171-0021, Japan",
+      "osm_type": "node",
+      "osm_id": 2201359638
+    },
+    "workshop_knuckle": {
+      "query": "Workshop Knuckle Musashi Koyama Tokyo",
+      "missing": true
+    },
+    "tonkatsu_taiyo": {
+      "query": "Tonkatsu Taiyo 1-12-3 Koyama Tokyo",
+      "missing": true
+    },
+    "cosme_tokyo": {
+      "query": "@cosme TOKYO 1-14-27 Jingumae Tokyo",
+      "missing": true
+    },
+    "takeshita_street": {
+      "query": "Takeshita Street Harajuku Japan",
+      "missing": true
+    },
+    "omotesando": {
+      "query": "Omotesando Tokyo Japan",
+      "lat": 35.6651701,
+      "lon": 139.7124352,
+      "name": "Omotesando",
+      "display_name": "Omotesando, Aoyama dori, Kita-Aoyama 3, Kita-Aoyama, Minato, Tokyo, 107-0061, Japan",
+      "osm_type": "node",
+      "osm_id": 1111712244
+    },
+    "iruca_roppongi": {
+      "query": "Iruca Tokyo Roppongi Japan",
+      "lat": 35.6647935,
+      "lon": 139.7316824,
+      "name": "入鹿TOKYO",
+      "display_name": "入鹿TOKYO, Gaien Higashi Street, Roppongi 4, Roppongi, Minato, Tokyo, 106-0032, Japan",
+      "osm_type": "node",
+      "osm_id": 12215385733
+    },
+    "keyakizaka": {
+      "query": "Keyakizaka Roppongi Hills Tokyo",
+      "lat": 35.6593458,
+      "lon": 139.7275767,
+      "name": "Keyakizaka Yumi Dental Clinic",
+      "display_name": "Keyakizaka Yumi Dental Clinic, Keyaki-zaka, Roppongi Hills, Roppongi, Minato, Tokyo, 106-0032, Japan",
+      "osm_type": "node",
+      "osm_id": 1894070047
+    },
+    "minatomirai": {
+      "query": "Minatomirai Station Yokohama Japan",
+      "lat": 35.4572327,
+      "lon": 139.6328453,
+      "name": "Minatomirai",
+      "display_name": "Minatomirai, Keyaki-dori Avenue, Minato Mirai, Takashima, Nishi Ward, Yokohama, Kanagawa Prefecture, 231-0017, Japan",
+      "osm_type": "node",
+      "osm_id": 7856115778
+    },
+    "araiya_bankokubashi": {
+      "query": "Araiya Bankokubashi 2-17 Minatomirai Yokohama",
+      "missing": true
+    },
+    "pacifico_yokohama": {
+      "query": "Pacifico Yokohama National Hall Japan",
+      "missing": true
+    },
+    "tsukiji_market": {
+      "query": "Tsukiji Outer Market Tokyo Japan",
+      "lat": 35.6653884,
+      "lon": 139.7704732,
+      "name": "Tsukiji Outer Market",
+      "display_name": "Tsukiji Outer Market, Namiyoke-dori Street, Tsukiji 6, Tsukiji, Chuo, Tokyo, 104-0045, Japan",
+      "osm_type": "way",
+      "osm_id": 606978548
+    },
+    "imahan_ningyocho": {
+      "query": "Ningyocho Imahan 1-12-10 Nihonbashi Ningyocho Tokyo",
+      "missing": true
+    },
+    "ginza": {
+      "query": "Ginza Tokyo Japan",
+      "lat": 35.6720135,
+      "lon": 139.7647202,
+      "name": "Ginza",
+      "display_name": "Ginza, Chuo, Tokyo, 104-0061, Japan",
+      "osm_type": "relation",
+      "osm_id": 4859036
+    },
+    "marunouchi_nakadori": {
+      "query": "Marunouchi Naka-dori Tokyo Japan",
+      "lat": 35.6751696,
+      "lon": 139.761243,
+      "name": "Marunouchi-Naka Street",
+      "display_name": "Marunouchi-Naka Street, Yurakuchō 1, Yurakuchō, Chiyoda, Tokyo, 100-0006, Japan",
+      "osm_type": "way",
+      "osm_id": 1189280544
+    },
+    "kitte_marunouchi": {
+      "query": "KITTE Marunouchi Tokyo Japan",
+      "lat": 35.6798593,
+      "lon": 139.7647819,
+      "name": "KITTE",
+      "display_name": "KITTE, 2, Marunouchi 2, Marunouchi, Chiyoda, Tokyo, 100-0005, Japan",
+      "osm_type": "node",
+      "osm_id": 2214684270
+    },
+    "ebisu_garden_place": {
+      "query": "Yebisu Garden Place Tokyo Japan",
+      "lat": 35.6420419,
+      "lon": 139.7135595,
+      "name": "Ebisu Garden Place",
+      "display_name": "Ebisu Garden Place, 恵比寿プロムナード, Ebisu 4, Ebisu, Shibuya, Tokyo, 150-0013, Japan",
+      "osm_type": "way",
+      "osm_id": 93182025
+    },
+    "ueno_ameyoko": {
+      "query": "Ameyoko Ueno Tokyo Japan",
+      "lat": 35.7100241,
+      "lon": 139.7745414,
+      "name": "Ameya-Yokocho",
+      "display_name": "Ameya-Yokocho, Ameyoko Street, Ueno 6, Ueno, Taito, Tokyo, 110-0005, Japan",
+      "osm_type": "node",
+      "osm_id": 4496960001
+    },
+    "sakura_yoshoku": {
+      "query": "Gensen Yoshoku Sakurai 2-9-3 Ueno Tokyo",
+      "missing": true
+    },
+    "nippori_station": {
+      "query": "Nippori Station Tokyo Japan",
+      "lat": 35.7280064,
+      "lon": 139.7713776,
+      "name": "Nippori Station",
+      "display_name": "Nippori Station, あやめ通り, Higashi Nippori 6, Higashi-Nippori, Arakawa, Tokyo, 116-0014, Japan",
+      "osm_type": "way",
+      "osm_id": 253844168
+    },
+    "narita_t2": {
+      "query": "Narita International Airport Terminal 2 Japan",
+      "lat": 35.7732544,
+      "lon": 140.3875885,
+      "name": "Narita International Airport Terminal 2",
+      "display_name": "Narita International Airport Terminal 2, Furugome, Narita, Chiba Prefecture, 286-0104, Japan",
+      "osm_type": "node",
+      "osm_id": 4621613882
+    }
+  }
+}

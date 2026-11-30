@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from trip_components import Cards, RESERVATION_LABELS, TYPES, external, flight, notes, short_date, timing
+from trip_components import Cards, RESERVATION_LABELS, TYPES, disclosure, external, flight, notes, short_date, timing
 from trip_routes import RoutePlanner, clock
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,6 +93,8 @@ def validate(trip, data):
     for stay in data.get('stays', []):
         if places[stay['place']]['kind'] != 'stay' or date.fromisoformat(stay['checkIn']) >= date.fromisoformat(stay['checkOut']):
             raise ValueError(f'Invalid stay: {stay["place"]}')
+        if any(stay.get(key) is not None and clock(stay[key]) is None for key in ('checkInTime', 'checkOutTime')):
+            raise ValueError(f'Invalid stay time: {stay["place"]}')
     for segment in data.get('flights', []):
         departure = datetime.fromisoformat(segment['departure']['at'])
         arrival = datetime.fromisoformat(segment['arrival']['at'])
@@ -294,27 +296,43 @@ def map_payload(data, cards, points):
 def overview(data, cards, flights, stays):
     flight_html = ''.join(flight(segment) for segment in flights) or '<p>航班資料未提供</p>'
     stay_html = ''.join(cards.stay(booking) for booking in stays) or '<p>住宿資料未提供</p>'
-    summaries, reservation_notices = [], []
+    summaries, reservation_rows = [], []
     for day in data['days']:
-        when = short_date(date.fromisoformat(day['date']))
-        for item in day['items']:
+        when = date.fromisoformat(day['date'])
+        panel = panel_id(day['date'])
+        highlights, activities, operations = [], [], []
+        for index, item in enumerate(day['items'], start=1):
+            place = cards.places[item['place']]
+            name = place['name']
+            start = item.get('start') or ''
             status = item.get('reservation', {}).get('status')
+            appointment = item.get('appointment')
             if status in ('confirmed', 'pending'):
-                name = cards.places[item['place']]['name']
-                reservation_notices.append(' '.join(filter(None, (when, item.get('start'), name, RESERVATION_LABELS[status]))))
-        key_activities = [cards.places[item['place']]['name'] for item in day['items']
-                          if cards.places[item['place']]['kind'] != 'stay']
-        summary = day.get('summary') or '、'.join(key_activities[:2])
+                reservation_rows.append(f'''
+                  <li><button type="button" data-open-day="{panel}" data-stop="{panel}-stop-{index}" data-reservation="{status}">
+                    <span class="reservation-time">{when:%m/%d} {escape(start)}</span><strong>{escape(name)}</strong>
+                    <span class="reservation-badge">{RESERVATION_LABELS[status]}</span></button></li>''')
+            if appointment:
+                highlights.append(' '.join(filter(None, (appointment.get('time', start), appointment.get('label') or name))))
+            elif status == 'confirmed':
+                highlights.append(' '.join(filter(None, (start, name))))
+            elif item.get('operation'):
+                operations.append(item['operation'])
+            elif place['kind'] != 'stay':
+                activities.append(name)
+        summary = day.get('summary') or '、'.join(list(dict.fromkeys(highlights or activities or operations))[:2])
         descriptions = f'<small>{escape(summary)}</small>' if summary else ''
         summaries.append(f'''
-          <button type="button" data-open-day="{panel_id(day['date'])}">
-            <b>{when}</b><span>{escape(day['title'])}</span>{descriptions}
+          <button type="button" data-open-day="{panel}">
+            <time datetime="{when}">{when:%m/%d}</time>
+            <span class="summary-day-content"><strong>{escape(day['title'])}</strong>{descriptions}</span>
             <span class="summary-arrow" aria-hidden="true">→</span>
           </button>''')
-    trip_notices = data.get('notices') or []
-    if isinstance(trip_notices, str):
-        trip_notices = [trip_notices]
-    conditions = notes(reservation_notices + trip_notices, 'trip-notices') or '<p>目前沒有補充事項。</p>'
+    notices = notes(data.get('notices'), 'note-list')
+    reservations = f'<ul class="overview-reservations">{"".join(reservation_rows)}</ul>' if reservation_rows else ''
+    reminders = disclosure('行前提醒', notices) if notices else ''
+    conditions = (f'<div class="card overview-notices">{reservations}{reminders}</div>'
+                  if reservations or reminders else '<p>目前沒有補充事項。</p>')
     extras = template(data['extras']) if data.get('extras') else ''
     lodging_places = [cards.places[booking['place']] for booking in stays]
     sources = render_sources((
@@ -323,7 +341,8 @@ def overview(data, cards, flights, stays):
     ))
     return f'''
       <section class="panel active" id="overview">
-        <h2 class="section-title">往返航班</h2><div class="overview-flights">{flight_html}</div>
+        <div class="overview-section-heading"><h2 class="section-title">往返航班</h2>{'<span>機場當地時間</span>' if flights else ''}</div>
+        <div class="overview-flights">{flight_html}</div>
         <h2 class="section-title">住宿</h2>{stay_html}
         <h2 class="section-title">每日摘要</h2><div class="day-summary">{"".join(summaries)}</div>
         <h2 class="section-title">注意事項</h2>{conditions}{extras}{sources}
@@ -362,24 +381,25 @@ def render_trip(trip):
     flights, stays = data.get('flights', []), data.get('stays', [])
     rendered_days = []
     map_entries = {}
-    tabs = [('overview', '總覽', '總覽')]
+    tabs = [('overview', '總覽')]
+    options = []
     for day in data['days']:
         key = panel_id(day['date'])
-        when = short_date(date.fromisoformat(day['date']))
+        when = date.fromisoformat(day['date'])
         title = escape(day['title'])
-        tabs.append((key, f'{when} {title.split("・")[0]}', f'{when} {title}'))
+        tabs.append((key, f'{short_date(when)} {title.split("・")[0]}'))
+        options.append(f'<option value="{key}">{when:%m/%d}</option>')
         html, map_entries[key] = render_day(day, data, cards, planner, flights, stays)
         rendered_days.append(html)
-    tabs.append(('places', '指定地點', '指定地點'))
+    tabs.append(('places', '指定地點'))
     tab_html = '\n'.join(f'<button class="tab" type="button" data-day="{key}" aria-controls="{key}" '
-                         f'aria-pressed="{str(key == "overview").lower()}">{label}</button>' for key, label, _ in tabs)
-    options = '\n'.join(f'<option value="{key}">{label}</option>' for key, _, label in tabs)
+                         f'aria-pressed="{str(key == "overview").lower()}">{label}</button>' for key, label in tabs)
     date_range = f'{trip["startDate"].replace("-", "/")}–{trip["endDate"].replace("-", "/")}'
     title = escape(data.get('title', f'{trip["city"]} {len(data["days"])} 日行程'))
     checked = f'資料查核日 {escape(data["checked"])} · ' if data.get('checked') else ''
     footer = f'<p>{checked}時間依各地當地時間 · 交通時間為預估</p>'
     values = {
-        'TITLE': title, 'DATES': date_range, 'NAV': NAV_PLACEHOLDER, 'TABS': tab_html, 'OPTIONS': options,
+        'TITLE': title, 'DATES': date_range, 'NAV': NAV_PLACEHOLDER, 'TABS': tab_html, 'OPTIONS': '\n'.join(options),
         'OVERVIEW': overview(data, cards, flights, stays), 'DAYS': '\n'.join(rendered_days),
         'PLACES': required_places(data, cards), 'FOOTER': footer, 'PAYLOAD': map_payload(data, cards, map_entries),
     }

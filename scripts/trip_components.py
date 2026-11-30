@@ -1,6 +1,7 @@
 ﻿"""Cards shared by generated itinerary pages."""
-from datetime import datetime
+from datetime import date, datetime
 from html import escape as e
+import re
 from urllib.parse import quote, urlencode
 
 from trip_routes import clock, time_label, transfers
@@ -44,6 +45,11 @@ def notes(values, css=''):
 def timing(item):
     start = item.get('start') or '時間待安排'
     return f'{start}–{item["end"]}' if item.get('end') else start
+
+
+def disclosure(label, content):
+    return (f'<details class="place-details"><summary><span>{e(label)}</span>{icon("chevron")}</summary>'
+            f'<div class="detail-body">{content}</div></details>')
 
 
 def reservation_disclosure(reservation, day, start):
@@ -294,15 +300,24 @@ class Cards:
 
     def stay(self, booking):
         place = self.places[booking['place']]
-        dates = f'{booking["checkIn"]} 入住 → {booking["checkOut"]} 退房'
-        address = self.address(place)
         station = f'<p>{e(booking["station"])}</p>' if booking.get('station') else ''
+        times = []
+        for label, key in (('入住', 'checkIn'), ('退房', 'checkOut')):
+            when = date.fromisoformat(booking[key])
+            at = booking.get(key + 'Time')
+            clock_text = f'<strong>{e(at)}</strong>' if at else ''
+            times.append(f'<div><dt>{label}</dt><dd><time datetime="{when}">{when:%m/%d}</time>{clock_text}</dd></div>')
+        time_note = booking.get('timeNote')
+        if not time_note and not (booking.get('checkInTime') or booking.get('checkOutTime')):
+            time_note = place.get('hours') or '入住與退房時限待確認'
+        details = self.address(place) + station + notes(booking.get('notes'), 'note-list')
+        details_html = disclosure('住宿詳情', details) if details else ''
         return f'''
             <article class="card stay-summary" data-kind="stay">
               <div class="place-heading"><div><h3>{icon('home')} {e(place['name'])}</h3>{self.local_name(place)}</div>{self.place_navigation(place)}</div>
-              <p>{e(dates)}</p><p>{e(place.get('hours') or '入住與退房時限待確認')}</p>
-              {notes(booking.get('notes'), 'note-list')}{station}
-              {address}
+              <dl class="stay-times">{"".join(times)}</dl>
+              {f'<p class="stay-time-note">{e(time_note)}</p>' if time_note else ''}
+              {notes(booking.get('reminders'), 'reservation-highlights')}{details_html}
             </article>'''
 
 
@@ -314,19 +329,23 @@ def flight(data):
     hours, remaining = divmod(minutes, 60)
 
     def airport(endpoint, when, offset=0):
-        date_suffix = f'（{offset:+d} 日）' if offset else ''
-        terminal = e(endpoint.get('terminal') or '航廈待確認')
-        return (f'<div class="airport"><b>{when:%H:%M} {e(endpoint["code"])}{date_suffix}</b>'
-                f'<span>{e(endpoint["name"])}</span><em class="terminal">{terminal}</em></div>')
+        terminal = endpoint.get('terminal') or '航廈待確認'
+        short_terminal = re.search(r'\bT\d+[A-Z]?$', terminal)
+        shown = short_terminal[0] if short_terminal else terminal
+        date_suffix = f'<small class="flight-offset">{offset:+d} 日</small>' if offset else ''
+        return (f'<div class="flight-airport"><time datetime="{e(when.isoformat())}">{when:%H:%M}</time>{date_suffix}'
+                f'<span><b>{e(endpoint["code"])}</b> {e(shown)}</span></div>')
 
-    title = f'{data["label"]}・{data["airline"]} {data["number"]}'
+    flight_details = [f'{data["airline"]} · 飛行 {hours} 小時 {remaining} 分']
+    for label, key in (('起飛', 'departure'), ('抵達', 'arrival')):
+        endpoint = data[key]
+        flight_details.append(f'{label} {endpoint["name"]} · {endpoint.get("terminal") or "航廈待確認"}')
+    flight_details.extend((f'座位 {data.get("seats") or "資料未提供"}', f'行李 {data.get("baggage") or "資料未提供"}'))
+    flight_details_html = disclosure('航班詳情', notes(flight_details, 'note-list') + notes(data.get('notes'), 'note-list'))
     return f'''
         <article class="flight">
-          <div class="flight-top"><strong class="flight-no">{e(title)}</strong><span class="flight-date">{short_date(departure.date())}</span></div>
-          <div class="flight-route">{airport(data['departure'], departure)}<span class="plane" aria-hidden="true">→</span>
+          <div class="flight-top"><span>{e(data['label'])}</span><h3>{e(data['number'])}</h3><time datetime="{departure.date()}">{departure:%m/%d}</time></div>
+          <div class="flight-route">{airport(data['departure'], departure)}<span class="flight-arrow" aria-hidden="true">→</span>
             {airport(data['arrival'], arrival, difference)}</div>
-          <p class="flight-meta">飛行 {hours} 小時 {remaining} 分 · 起降為機場當地時間</p>
-          <details class="place-details"><summary>座位與行李</summary>
-            {notes(['座位 ' + data.get('seats', '資料未提供'), '行李 ' + data.get('baggage', '資料未提供')])}
-          </details>
+          {flight_details_html}
         </article>'''

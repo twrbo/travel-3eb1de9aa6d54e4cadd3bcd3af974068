@@ -86,26 +86,42 @@
 .itinerary-trip .dayhead h2 { margin: 0 0 4px; }
 .itinerary-trip .day-reason { margin-bottom: 12px; color: var(--soft); }
 .itinerary-trip .day-reason:empty { display: none; }
-.itinerary-trip :is(.day-stay, .trip-notices, .note-list, .reservation-highlights) {
+.itinerary-trip :is(.day-stay, .note-list, .reservation-highlights) {
   padding-inline-start: 1.5em; color: var(--soft);
 }
 .itinerary-trip :is(.day-stay, .reservation-highlights) {
   padding: 10px 14px 10px 30px; border-inline-start: 2px solid var(--gold);
   border-radius: 4px; background: #241e16; color: #f8dfb4;
 }
-.itinerary-trip :is(.trip-notices, .note-list, .reservation-highlights) li + li { margin-top: 4px; }
+.itinerary-trip :is(.note-list, .reservation-highlights) li + li { margin-top: 4px; }
 
-.itinerary-trip :is(.card, .meal-section, .flight, .daily-map, .agenda, .plan-extras) {
+.itinerary-trip :is(.card, .meal-section, .flight, .daily-map, .agenda, .plan-extras, .trip-sources) {
   border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
 }
-.itinerary-trip .card, .itinerary-trip .daily-map, .itinerary-trip .flight { padding: 16px; margin: 0 0 12px; }
-.itinerary-trip .overview-flights { margin: 0 0 12px; }
+.itinerary-trip :is(.card, .daily-map) { padding: 16px; margin: 0 0 12px; }
+.itinerary-trip .overview-section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.itinerary-trip .overview-section-heading .section-title { margin-top: 0; }
+.itinerary-trip .overview-section-heading > span { color: var(--muted); font-size: 12px; }
+.itinerary-trip .overview-flights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 8px; margin-bottom: 12px; }
 .itinerary-trip .overview-flights:has(> :only-child) { grid-template-columns: 1fr; }
-.itinerary-trip .overview-flights .flight { margin: 0; }
-.itinerary-trip .flight-no { font-size: 15px; }
-.itinerary-trip .flight-date, .itinerary-trip .airport span { font-size: 13px; }
-.itinerary-trip .flight-meta { margin-top: 10px; font-size: 13px; }
-.itinerary-trip .terminal { box-shadow: none; color: var(--soft); background: var(--panel2); border-color: var(--line); }
+.itinerary-trip .flight { min-width: 0; padding: 10px 12px 0; }
+.itinerary-trip .flight-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; color: var(--muted); font-size: 12px; }
+.itinerary-trip .flight-top h3 { color: var(--text); font-size: 15px; }
+.itinerary-trip .flight-top time { margin-inline-start: auto; }
+.itinerary-trip .flight-route { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 5px; margin: 8px 0; }
+.itinerary-trip .flight-airport { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.itinerary-trip .flight-airport:last-child { text-align: end; }
+.itinerary-trip .flight-airport time { font-size: clamp(15px, 4.1vw, 23px); font-weight: 700; line-height: 1.25; }
+.itinerary-trip .flight-airport > span { color: var(--muted); font-size: 12px; }
+.itinerary-trip .flight-airport b { color: var(--soft); }
+.itinerary-trip :is(.flight-arrow, .flight-offset) { color: var(--accent); }
+.itinerary-trip .flight .detail-body { font-size: 13px; }
+.itinerary-trip .stay-summary { padding: 12px 14px 0; }
+.itinerary-trip .stay-times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 10px 0 6px; }
+.itinerary-trip .stay-times > div + div { padding-inline-start: 12px; border-inline-start: 1px solid var(--line); }
+.itinerary-trip .stay-times dt, .itinerary-trip .stay-time-note { color: var(--muted); font-size: 12px; }
+.itinerary-trip .stay-times dd { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; margin: 0; color: var(--soft); }
+.itinerary-trip .stay-times strong { color: var(--text); font-size: 18px; }
 
 .itinerary-trip .agenda { margin: 0 0 14px; overflow: hidden; }
 .itinerary-trip .agenda summary, .itinerary-trip .plan-extras > summary { padding: 10px 16px; min-height: 44px; font-weight: 700; }
@@ -178,6 +194,13 @@
 .itinerary-trip :is(.place-details, .trip-sources) > summary {
   min-height: 44px; padding: 11px 0; color: var(--muted);
 }
+.itinerary-trip .place-details { border-top: 1px solid var(--line); margin-top: 6px; }
+.itinerary-trip .place-details > summary { display: flex; align-items: center; justify-content: space-between; gap: 6px; list-style: none; }
+.itinerary-trip .place-details > summary::-webkit-details-marker { display: none; }
+.itinerary-trip .place-details[open] > summary .ui-icon { transform: rotate(180deg); }
+.itinerary-trip .place-details .detail-body { padding-bottom: 10px; color: var(--soft); overflow-wrap: anywhere; }
+.itinerary-trip .place-details .note-list { margin: 0; }
+.itinerary-trip .place-details .note-list + .note-list { margin-top: 6px; }
 .itinerary-trip .address-row { align-items: baseline; }
 .itinerary-trip .copy-address {
   justify-self: start; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none;
@@ -188,7 +211,7 @@
 .itinerary-trip .address-copy-status:empty { position: absolute; }
 .itinerary-trip textarea { width: 100%; font: inherit; background: var(--panel2); color: var(--text); }
 .itinerary-trip .source-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
-.itinerary-trip .trip-sources { margin-top: 16px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; }
+.itinerary-trip .trip-sources { margin-top: 16px; padding: 0 14px; }
 
 .itinerary-trip .transport-disclosure {
   border-top: 1px solid #3b5947; border-radius: 0 0 var(--radius) var(--radius); background: #131e18;
@@ -256,8 +279,8 @@
 .itinerary-trip .meal-grid .meal + .meal { border-inline-start: 1px solid var(--line); }
 .itinerary-trip .meal-controls { display: none; }
 .itinerary-trip .meal-reservation { margin-block: 8px; color: var(--muted); font-size: 13px; }
-.itinerary-trip .meal-reservation[data-reservation="confirmed"] { --reservation-color: var(--accent); }
-.itinerary-trip .meal-reservation[data-reservation="pending"] { --reservation-color: var(--gold); }
+.itinerary-trip [data-reservation="confirmed"] { --reservation-color: var(--accent); }
+.itinerary-trip [data-reservation="pending"] { --reservation-color: var(--gold); }
 .itinerary-trip .reservation-badge {
   display: inline-block; padding: 2px 7px; border: 1px solid currentColor; border-radius: 6px;
   color: var(--reservation-color, var(--muted)); font-weight: 600;
@@ -295,14 +318,26 @@
 }
 .itinerary-trip .day-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .itinerary-trip .day-summary button {
-  position: relative; display: grid; align-content: start; gap: 2px; min-width: 0; min-height: 68px;
-  border: 1px solid var(--line); border-radius: 10px; padding: 10px 30px 10px 12px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 10px; min-width: 0; min-height: 44px;
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 9px 12px;
   color: var(--text); background: var(--panel); text-align: start; overflow-wrap: anywhere;
 }
-.itinerary-trip .day-summary button:hover { background: var(--panel2); }
-.itinerary-trip :is(.day-summary b, .summary-arrow) { color: var(--accent); }
+.itinerary-trip :is(.day-summary, .overview-reservations) button:hover { background: var(--panel2); }
+.itinerary-trip :is(.day-summary time, .summary-arrow) { color: var(--accent); }
+.itinerary-trip .summary-day-content { display: grid; gap: 1px; }
 .itinerary-trip .day-summary small { color: var(--muted); font-size: 13px; }
-.itinerary-trip .summary-arrow { position: absolute; inset: 12px 12px auto auto; }
+.itinerary-trip .overview-notices { padding: 0 12px; }
+.itinerary-trip .overview-reservations { list-style: none; padding: 0; margin: 0; }
+.itinerary-trip .overview-reservations li + li { border-top: 1px solid var(--line); }
+.itinerary-trip .overview-reservations button {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 8px;
+  width: 100%; min-height: 44px; padding: 6px 0; border: 0; background: transparent;
+  color: var(--text); text-align: start; overflow-wrap: anywhere;
+}
+.itinerary-trip .reservation-time { white-space: nowrap; color: var(--muted); font-size: 12px; }
+.itinerary-trip .overview-reservations .reservation-badge { font-size: 12px; }
+.itinerary-trip .overview-notices .place-details { margin-top: 0; }
+.itinerary-trip .overview-notices .place-details:only-child { border-top: 0; }
 .itinerary-trip .plan-extras { margin: 10px 0; overflow: hidden; padding: 0 14px 0; color: var(--soft); }
 .itinerary-trip .plan-extras[open] { padding-bottom: 14px; }
 .itinerary-trip .plan-extras > summary { padding-inline: 2px; }
@@ -336,7 +371,6 @@
     display: flex; justify-content: space-between; align-items: center; gap: 6px;
     padding: 4px 14px; color: var(--soft);
   }
-  .itinerary-trip .flight-route { grid-template-columns: 1fr; align-items: start; gap: 4px; }
-  .itinerary-trip .airport.right { align-items: flex-start; text-align: start; }
-  .itinerary-trip .flight-route .plane { transform: rotate(90deg); transform-origin: 9px 50%; }
+  .itinerary-trip .flight { padding-inline: 8px; }
+  .itinerary-trip .flight-top h3 { font-size: 14px; }
 }

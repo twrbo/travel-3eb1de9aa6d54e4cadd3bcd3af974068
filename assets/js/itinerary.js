@@ -57,7 +57,7 @@
         }
       }
     });
-    picker.value = panelId;
+    picker.value = panels.get(panelId).hasAttribute('data-date') ? panelId : '';
     persist();
     if (changed) mapLoaders.get(panelId)?.();
     requestAnimationFrame(() => {

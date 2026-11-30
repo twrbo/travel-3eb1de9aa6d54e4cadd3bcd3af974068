@@ -6,7 +6,6 @@
       "name": "KOKO HOTEL 赤羽駅前",
       "kind": "stay",
       "address": "東京都北区赤羽西1-39-17",
-      "hours": "飯店公開標準為 15:00 起入住、11:00 前退房，實際依訂房方案",
       "recommend": "赤羽站西口步行約 2 分",
       "source": "https://www.tokyotouristinfo.com/cn/detail/M0490",
       "note": "",
@@ -1274,6 +1273,9 @@
       "place": "hotel",
       "checkIn": "2026-12-18",
       "checkOut": "2026-12-26",
+      "checkInTime": "15:00",
+      "checkOutTime": "11:00",
+      "timeNote": "飯店標準時間，實際依訂房方案。",
       "station": "JR 赤羽站西口步行約 2 分；攜行李可走月台電梯至南改札，再往西側出站。",
       "notes": [
         "免費取消期限 2026/11/18（依確認信）。"

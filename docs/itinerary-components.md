@@ -7,7 +7,7 @@
 1. 在 `data/trips.json` 新增目錄項目，填寫唯一的 `id`、`country`、`city`、`startDate`、`endDate`，並用 `data` 指向 `data/trips/` 下的 JSON 檔名。
 2. 在旅程 JSON 定義 `timezone`、`places`、`days`。每日依目錄日期順序列出，每一天有 `date`、`title`、`items`，以 `origin` 指定起點、`ready` 指定可出發時間，需要理由時加 `why`。旅程中段有住宿的日期可用 `showStays` 展開完整住宿資料。
 3. 在 `items` 依實際順序列出 `place`、`start`、`end`。每個 `place` 都指向 `places` 的穩定 ID。活動時間未知可省略。餐廳用 `alternatives` 列備選 ID，指定地點在 `places` 設 `required: true`。用 `operation` 標記入住、領行李或報到等實際操作。已確認預約、班次或演出可加 `appointment: { "label": "…", "time": "…" }`，省略 `time` 時採用活動開始時間。
-4. 有航班或住宿時加入 `flights`、`stays`。航班用含 UTC 偏移的 ISO 8601 起降時間。住宿引用 `places` 中的住宿 ID。完整航班及住宿卡集中在總覽，旅程中段適用的日期也可顯示。首末日以 `items` 記錄實際的入住、退房、領行李或機場報到，以 `notices` 記錄必要提醒。
+4. 有航班或住宿時加入 `flights`、`stays`。航班用含 UTC 偏移的 ISO 8601 起降時間。住宿引用 `places` 中的住宿 ID，入住與退房時間用 `checkInTime`、`checkOutTime`（`HH:MM`），若屬飯店標準時段，以 `timeNote` 說明適用範圍。取消期限等重要住宿資訊放在 `reminders`。總覽直接顯示航班與住宿時間，其他資訊可展開。旅程中段適用的日期也共用這些元件。首末日以 `items` 記錄實際的入住、退房、領行李或機場報到，以 `notices` 記錄必要提醒。
 5. 加入已核實的 `mapPoints`（地點 ID → `lat`、`lon` 及來源），也可用 `coordinates` 引用既有座標檔。國家預設日文／韓文與 Google Maps／Naver Map，跨區或其他國家用 `localLanguage`、`navigation`、`navigationUrl` 與 `mapName` 依現地調整。
 6. 執行 `python scripts/build.py` 產生入口頁，再執行 `python scripts/check.py` 與手機、桌面預覽。
 

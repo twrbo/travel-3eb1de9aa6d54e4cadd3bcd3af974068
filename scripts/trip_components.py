@@ -1,78 +1,332 @@
-"""Shared itinerary card and transit renderers. Call configure(data) before rendering."""
+﻿"""Cards shared by generated itinerary pages."""
+from datetime import datetime
 from html import escape as e
-from urllib.parse import urlencode
-from datetime import datetime, timedelta
+from urllib.parse import quote, urlencode
 
-def configure(data):
- global P, S, L
- P, S, L = data['places'], data['stations'], data['lines']
+from trip_routes import clock, time_label, transfers
 
-TYPES={'food':'餐廳','shop':'購物','spot':'景點','stay':'住宿','other':'一般活動'}
+TYPES = {'food': '餐廳', 'shop': '購物', 'spot': '景點', 'stay': '住宿', 'other': '一般活動'}
+RESERVATION_LABELS = {'confirmed': '已預訂', 'pending': '等待回覆', 'unbooked': '未預訂'}
+WEEKDAYS = '一二三四五六日'
+
+
+def weekday(day):
+    return WEEKDAYS[day.weekday()]
+
+
+def short_date(day):
+    return f'{day:%m/%d}（{weekday(day)}）'
+
+
+def external(url, label, cls='btn'):
+    return f'<a class="{cls}" href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)}</a>' if url else ''
+
+
 def icon(name):
- paths={'chevron':'<path d="m6 9 6 6 6-6"/>','home':'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/>','route':'<circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v8a4 4 0 0 0 4 4h6M18 17V9a4 4 0 0 0-4-4h-4"/>'}
- return '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[name]+'</svg>'
-def maps(name,route=True):
- return 'https://www.google.com/maps/'+('dir/?'+urlencode(dict(api=1,destination=name)) if route else 'search/?'+urlencode(dict(api=1,query=name)))
-def external(url,label,cls='btn'):
- return f'<a class="{cls}" href="{e(url,quote=True)}" target="_blank" rel="noopener noreferrer">{e(label)}</a>'
-def actions(p):
- out=''
- if p['address']:out+=f'<button class="btn copy-address" type="button" data-address="{e(p["address"],quote=True)}">複製地址</button>'
- return '<div class="actions">'+out+'</div>'
+    paths = {
+        'chevron': '<path d="m6 9 6 6 6-6"/>',
+        'home': '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/>',
+        'route': '<circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v8a4 4 0 0 0 4 4h6M18 17V9a4 4 0 0 0-4-4h-4"/>',
+        'navigate': '<path d="m21 3-6.5 18-4-7.5L3 9.5 21 3ZM10.5 13.5 21 3"/>',
+    }
+    return ('<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths[name] + '</svg>')
 
-def map_icon(url,label):
- svg='<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 18-7-7 18-3-8-8-3Z"/><path d="m11 13 10-10"/></svg>'
- return f'<a class="map-icon" href="{e(url,quote=True)}" aria-label="{e(label,quote=True)}" title="{e(label,quote=True)}" target="_blank" rel="noopener noreferrer">{svg}</a>'
-def station(code):
- s=S[code]; line=L[s['line']]; display=s.get('displayCode',code)
- local=s['local']
- japanese=f'<span class="station-jp" lang="ja">{e(local)}</span>' if local!=s['name'] else ''
- note=f'<small class="translation-note">{e(s["englishNote"])}</small>' if s.get('englishNote') else ''
- return f'<a class="station-sign" style="--rail:{line["color"]}" href="{e(maps(local+("" if s["line"]=="BUS" else "駅"),False),quote=True)}" target="_blank" rel="noopener noreferrer"><b>{e(display)}</b><span><span class="station-zh" lang="{("ja" if local==s["name"] else "zh-Hant")}">{e(s["name"])}</span>{japanese}<small class="station-en" lang="en">{e(s.get("english","英文站名待確認"))}</small>{note}</span></a>'
-def arrival(item):
- try:return (datetime.strptime(item['depart'],'%H:%M')+timedelta(minutes=item['total'])).strftime('%H:%M')
- except (ValueError,TypeError):return f'出發後約{item["total"]}分鐘'
-def transport(item,previous):
- p=P[item['place']]
- if not item['depart']:return ''
- sections=[]
- for i,leg in enumerate(item['legs']):
-  a=S[leg['fromStation']];b=S[leg['toStation']];line=L[leg['line']]
-  if i:
-   before=item['legs'][i-1]
-   same=S[before['toStation']]['local']==a['local']
-   text='同車繼續搭乘，不需下車' if leg.get('through') and same else ('在'+a['name']+'轉乘 '+line['name'] if same else '出站步行轉乘至'+a['name'])
-   sections.append(f'<li class="transfer-label">{e(text)}</li>')
-  sections.append(f'<li class="rail-leg" style="--rail:{line["color"]}"><div class="route-station boarding"><span class="station-role">上車</span>{station(leg["fromStation"])}</div><div class="rail-heading"><b>{e(line["name"])}</b><span>約 {leg["minutes"]} 分</span></div><p class="ride-direction">{e(leg["direction"])}</p><div class="route-station alighting"><span class="station-role">下車</span>{station(leg["toStation"])}</div><details class="rail-source"><summary>官方站圖與名稱來源</summary>{external(line["source"],"路線／站圖","source-link")}{external(a.get("nameSource",line["source"]),"日英站名來源","source-link")}</details></li>')
- steps='<ol class="rail-steps">'+''.join(sections)+'</ol>' if sections else ''
- mode='鐵路／巴士＋步行' if item['legs'] else '步行／文字交通步驟'
- href='https://www.google.com/maps/dir/?'+urlencode(dict(api=1,origin=previous['name']+' '+previous['address'],destination=p['name']+' '+p['address'],travelmode='transit' if item['legs'] else 'walking'))
- # Bus / intercity instructions carried in walk text still require transit routing.
- if any(w in item['walk'] for w in ('巴士','富士回遊')):href=href.replace('travelmode=walking','travelmode=transit');mode='特急／巴士＋步行'
- transfers=sum(1 for a,b in zip(item['legs'],item['legs'][1:]) if not b.get('through') or a['toStation']!=b['fromStation'])
- if item['legs']:
-  transfer_text=f'{transfers} 次轉乘' if transfers else '免轉乘'
-  route_names=' → '.join(dict.fromkeys(L[x['line']]['name'] for x in item['legs']))
- else:
-  transfer_text='搭乘詳見步驟' if any(w in item['walk'] for w in ('巴士','富士回遊')) else '步行'
-  route_names=''
- warning=item.get('luggage_warning','')
- access=''
- if item.get('exit') or warning:
-  access='<div class="access-info"><b>出口與無障礙</b><p>'
-  if item.get('exit'): access+='出口：'+e(item['exit'])
-  if warning: access+=('<br>' if item.get('exit') else '')+e(warning)
-  access+='</p></div>'
- return f'<details class="transport-disclosure"><summary><span class="transport-symbol">{icon("route")}</span><span class="transport-summary"><span class="transport-top"><span>如何前往</span><span>約 {item["total"]} 分 · {transfer_text}</span></span><span class="transport-time">{e(item["depart"])} 出發 <span aria-hidden="true">→</span> 約 {e(arrival(item))} 抵達</span>{("<span class=\"transport-lines\">"+e(route_names)+"</span>") if route_names else ""}{("<span class=\"transport-warning\">"+warning+"</span>") if warning else ""}</span><span class="transport-toggle"><span class="when-closed">展開</span><span class="when-open">收起</span>{icon("chevron")}</span></summary><div class="transport-body"><p class="transport-origin">{e(previous["name"])} → {e(p["name"])}</p>{steps}<p class="walking"><b>步行、換車與候車</b><br>{e(item["walk"])}</p>{access}{map_icon(href,"以 Google Maps 開啟本段交通")}</div></details>'
-def activity(key,item,num,alternative=False,route=''):
- p=P[key];kind=p['kind'];cls='meal food' if kind=='food' else 'card '+('shop' if kind=='shop' else 'stay' if kind=='stay' else 'spot')
- label=str(num);tag='備選' if alternative else '主選' if kind=='food' else TYPES[kind]
- note_parts=[]
- for value in (p['note'],item.get('note',[]) if not alternative else []):
-  if isinstance(value,list):note_parts.extend(value)
-  elif value:note_parts.append(value)
- highlights='<ul class="reservation-highlights">'+''.join('<li>'+e(x)+'</li>' for x in p.get('highlights',[]))+'</ul>' if p.get('highlights') else ''
- address=f'<div class="addr">{e(p["address"])}</div>' if p['address'] else '<div class="addr">完整地址待確認</div>'
- label_html=icon('home') if kind=='stay' else e(label)
- note_html=('<ul class="note note-list">'+''.join('<li>'+e(x)+'</li>' for x in note_parts)+'</ul>') if len(note_parts)>1 else ('<p class="note">'+e(note_parts[0])+'</p>' if note_parts else '')
- return f'<article class="{cls}'+(' itinerary-stop' if kind!='food' else '')+f'" data-kind="{kind}" data-place="{key}"><div class="activity-content">{map_icon(maps(p["name"]+" "+p["address"]), "以 Google Maps 導航至 "+p["name"])}<div class="time">{e(item["start"])}{("–"+e(item["end"])) if item["end"] else ""} <span class="badge">{tag}</span></div><h3><span class="activity-number">{label_html}</span>{e(p["name"])}</h3><div class="store-info"><div class="info-row"><span class="info-label">營業</span><span>{e(p["hours"])}</span></div><div class="info-row reco"><span class="info-label">{("推薦" if kind=="food" else "重點")}</span><span>{e(p["recommend"] or "依當日狀況安排")}</span></div></div>{highlights}{note_html}</div>{route}</article>'
+
+def notes(values, css=''):
+    if isinstance(values, str):
+        values = [values] if values else []
+    if not values:
+        return ''
+    return f'<ul class="{css}">' + ''.join(f'<li>{e(value)}</li>' for value in values) + '</ul>'
+
+
+def timing(item):
+    start = item.get('start') or '時間待安排'
+    return f'{start}–{item["end"]}' if item.get('end') else start
+
+
+def reservation_disclosure(reservation, day, start):
+    if not reservation:
+        return ''
+    status = reservation['status']
+    badge = f'<span class="reservation-badge">{RESERVATION_LABELS[status]}</span>'
+    attributes = f'class="meal-reservation" data-reservation="{status}"'
+    if status == 'unbooked':
+        return f'<p {attributes}>{badge}</p>'
+
+    when = f'{short_date(day)} {start}' if start else short_date(day)
+    party = reservation.get('partySize')
+    fields = [
+        ('預訂時段' if status == 'confirmed' else '申請時段', when),
+        ('人數', f'{party} 位' if party else ''),
+        ('管道', reservation.get('channel')),
+        ('套餐', reservation.get('course')),
+    ]
+    rows = ''.join(f'<dt>{label}</dt><dd>{e(value)}</dd>' for label, value in fields if value)
+    return f'''
+        <details {attributes}>
+          <summary>{badge}<span>預約詳情</span>{icon('chevron')}</summary>
+          <dl>{rows}</dl>{notes(reservation.get('details'), 'note-list')}
+        </details>'''
+
+
+class Cards:
+    def __init__(self, data, country):
+        self.places = data['places']
+        self.stations = data.get('stations', {})
+        self.lines = data.get('lines', {})
+        self.language = data.get('localLanguage', {'japan': 'ja', 'korea': 'ko'}.get(country, 'und'))
+        self.naver = data.get('navigation', 'naver' if country == 'korea' else 'google') == 'naver'
+
+    def query(self, place):
+        return ' '.join(filter(None, (place.get('mapName', place.get('local', place['name'])), place.get('address'))))
+
+    def google_url(self, place, origin=None, search=False):
+        if not self.query(place):
+            return ''
+        if search:
+            return 'https://www.google.com/maps/search/?' + urlencode({'api': 1, 'query': self.query(place)})
+        params = {'api': 1, 'destination': self.query(place)}
+        if origin and self.query(origin):
+            params['origin'] = self.query(origin)
+        return 'https://www.google.com/maps/dir/?' + urlencode(params)
+
+    def place_url(self, place, search=False):
+        if place.get('navigation') is False:
+            return ''
+        if place.get('navigationUrl'):
+            return place['navigationUrl']
+        if self.naver:
+            return 'https://map.naver.com/p/search/' + quote(self.query(place), safe='') if self.query(place) else ''
+        return self.google_url(place, search=search)
+
+    def address(self, place):
+        address = place.get('address')
+        if not address:
+            return ''
+        address = e(address)
+        return (f'<div class="info-row address-row"><span class="info-label">地址</span>'
+                f'<button class="addr copy-address" type="button" data-address="{address}" '
+                f'aria-label="複製地址：{address}">{address}</button>'
+                '<span class="address-copy-status" role="status"></span></div>')
+
+    def place_navigation(self, place):
+        url = self.place_url(place)
+        if not url:
+            return ''
+        provider = 'Naver Map' if self.naver else 'Google Maps'
+        label = f'用 {provider} 導航至 {place["name"]}'
+        return (f'<a class="place-navigation" href="{e(url)}" aria-label="{e(label)}" title="{e(label)}" '
+                f'target="_blank" rel="noopener noreferrer">{icon("navigate")}</a>')
+
+    def local_name(self, place):
+        name = place.get('local')
+        return f'<p class="local-name" lang="{e(self.language)}">{e(name)}</p>' if name and name != place['name'] else ''
+
+    def station(self, key):
+        station = self.stations[key]
+        line = self.lines[station['line']]
+        local = station.get('local')
+        label = station.get('displayCode', key)
+        native = (f'<span class="station-local" lang="{e(self.language)}">{e(local)}</span>'
+                  if local and local != station['name'] else '')
+        english = f'<small class="station-en" lang="en">{e(station["english"])}</small>' if station.get('english') else ''
+        note = f'<small class="translation-note">{e(station["englishNote"])}</small>' if station.get('englishNote') else ''
+        name = station.get('mapName') or local or station['name']
+        if not station.get('mapName') and station['line'] != 'BUS' and line.get('mode') != 'bus':
+            suffix = {'ja': '駅', 'ko': '역'}.get(self.language, '')
+            if suffix and not name.endswith(suffix):
+                name += suffix
+        query = dict(station, mapName=name)
+        return (f'<a class="station-sign" style="--rail:{e(line["color"])}" href="{e(self.place_url(query, search=True))}" '
+                'target="_blank" rel="noopener noreferrer">'
+                f'<b>{e(label)}</b><span><span class="station-zh">{e(station["name"])}</span>{native}{english}{note}</span></a>')
+
+    def rail_steps(self, legs, ordered_steps=None):
+        sections = []
+        index = 0
+        instructions = []
+        for leg in ordered_steps or legs:
+            if isinstance(leg, str):
+                instructions.append(leg)
+                continue
+            start = self.stations[leg['fromStation']]
+            end = self.stations[leg['toStation']]
+            line = self.lines[leg['line']]
+            if index:
+                before = self.stations[legs[index - 1]['toStation']]
+                same = before.get('local', before['name']) == start.get('local', start['name'])
+                if leg.get('through'):
+                    label = f'在{start["name"]}直通{line["name"]}，留在車上'
+                elif same:
+                    label = f'在{start["name"]}轉乘 {line["name"]}'
+                else:
+                    label = f'從{before["name"]}步行至{start["name"]}，轉乘 {line["name"]}'
+                css = 'transfer-label through-service' if leg.get('through') else 'transfer-label'
+                instructions = list(leg.get('interchange', [])) + instructions
+                sections.append(f'<li class="{css}">{e(label)}{notes(instructions, "transfer-instructions")}</li>')
+                instructions = []
+            if leg.get('wait'):
+                instructions.append(f'{start["name"]}候車約 {leg["wait"]} 分')
+            sections.extend(f'<li class="walking-step">{e(instruction)}</li>' for instruction in instructions)
+            instructions = []
+            through_next = index + 1 < len(legs) and legs[index + 1].get('through')
+            last_label = '途經' if through_next else '下車'
+            first_label = '直通' if leg.get('through') else '上車'
+            sections.append(f'''
+              <li class="rail-leg" style="--rail:{e(line["color"])}">
+                <div class="route-station"><span class="station-role">{first_label}</span>{self.station(leg['fromStation'])}</div>
+                <div class="rail-heading"><b>{e(line['name'])}</b><span>約 {leg['minutes']} 分</span></div>
+                <p class="ride-direction">{e(leg.get('direction', '方向待確認'))}</p>
+                <div class="route-station"><span class="station-role">{last_label}</span>{self.station(leg['toStation'])}</div>
+              </li>''')
+            index += 1
+        sections.extend(f'<li class="walking-step">{e(instruction)}</li>' for instruction in instructions)
+        return '<ol class="rail-steps">' + ''.join(sections) + '</ol>' if sections else ''
+
+    def transport(self, origin_key, destination_key, route, sources):
+        destination = self.places[destination_key]
+        origin = self.places.get(origin_key)
+        legs = route.get('legs', [])
+        pending = route.get('pending')
+        mode = route.get('mode', 'transit' if legs else 'walking')
+        if pending:
+            summary = '路線與車程待確認'
+            times = ''
+        else:
+            count = transfers(legs)
+            mode_label = {'walking': '步行', 'transit': '大眾運輸', 'driving': '開車'}.get(mode, '交通')
+            changes = f' · {count} 次轉乘' if legs and count else ' · 免轉乘' if legs else ''
+            summary = f'{mode_label}約 {route["total"]} 分{changes}'
+            depart = route.get('depart')
+            departure = clock(depart)
+            if departure is not None:
+                times = f'{depart} 出發 → 約 {time_label(departure + route["total"])} 抵達'
+            elif depart:
+                times = f'{depart}出發 → 約 {route["total"]} 分抵達'
+            else:
+                times = '出發時間待安排'
+        warning = route.get('luggage_warning')
+        warning_html = ''.join(f'<span class="transport-warning">{e(message)}</span>'
+                               for message in (warning, route.get('conflict')) if message)
+        route_names = ' → '.join(dict.fromkeys(self.lines[leg['line']]['name'] for leg in legs))
+        steps = route.get('steps') or [*route.get('approach', []), *legs]
+        walking = route.get('arrivalWalk') or ([route['walk']] if route.get('walk') else [])
+        walk_html = notes(walking, 'walking-list')
+        arrival_access = route.get('arrivalAccess') or {}
+        exit_rows = ''.join(f'<div><dt>{label}</dt><dd>{e(arrival_access[key])}</dd></div>'
+                            for key, label in (('exit', '出口'), ('elevator', '電梯'), ('escalator', '手扶梯'))
+                            if arrival_access.get(key))
+        exit_info = f'<dl class="arrival-access">{exit_rows}</dl>' if exit_rows else ''
+        route_note = ('這段起訖尚無可用的車程資料，請開啟地圖查詢。' if pending and origin else
+                      '起點待安排，可用卡片右上角開啟目的地導航。' if pending else '')
+        route_link = ''
+        if pending and origin and self.place_url(destination):
+            route_link = external(self.google_url(destination, origin), '查詢本段交通', 'btn primary')
+        origin_name = origin['name'] if origin else '起點待安排'
+        source_links = {arrival_access.get('source'): f'{destination["name"]} · 出口與設備',
+                        route.get('source'): f'{destination["name"]} · 路線或步行指引'}
+        source_links.update((url, label) for label, url in route.get('sources', {}).items())
+        for leg in legs:
+            line = self.lines[leg['line']]
+            source_links.setdefault(line.get('source'), line['name'])
+            for key in ('fromStation', 'toStation'):
+                station = self.stations[leg[key]]
+                source_links.setdefault(station.get('nameSource'), station['name'] + '站')
+        for url, label in source_links.items():
+            if url:
+                sources.setdefault(url, label)
+        times_html = f'<span class="transport-time">{e(times)}</span>' if times else ''
+        lines_html = f'<span class="transport-lines">{e(route_names)}</span>' if route_names else ''
+        note_html = f'<p class="route-note">{e(route_note)}</p>' if route_note else ''
+        return f'''
+            <details class="transport-disclosure">
+              <summary><span class="transport-symbol">{icon('route')}</span><span class="transport-summary">
+                <span class="transport-top"><strong>前往 {e(destination['name'])}</strong><span>{e(summary)}</span></span>
+                {times_html}{lines_html}{warning_html}
+                </span><span class="transport-toggle">{icon('chevron')}</span></summary>
+              <div class="transport-body"><p class="transport-origin">{e(origin_name)} → {e(destination['name'])}</p>
+                {self.rail_steps(legs, steps)}{exit_info}{walk_html}{notes(route.get('notes'), 'route-notes')}{note_html}
+                {route_link}
+              </div>
+            </details>'''
+
+    def activity(self, key, item, label, day, anchor='', alternative=False, route=''):
+        place = self.places[key]
+        kind = place['kind']
+        classes = 'meal food' if kind == 'food' else f'card itinerary-stop {kind}'
+        category = ('備選' if alternative else '主選') if kind == 'food' else TYPES[kind]
+        number = icon('home') if kind == 'stay' else e(str(label))
+        designation = '<span class="designated">指定</span>' if place.get('required') else ''
+        time = e(timing(item)) + ' ' if kind != 'food' else ''
+        reservation = item.get('reservation', {}) if not alternative else {}
+        reservation_html = reservation_disclosure(reservation, day, item.get('start'))
+        reminders = notes(reservation.get('reminders'), 'reservation-highlights')
+        activity_notes = notes(place.get('note'), 'note note-list')
+        if not alternative:
+            activity_notes += notes(item.get('note'), 'note note-list')
+        local = self.local_name(place)
+        hours = place.get('hours') or ('入住與退房時限待確認' if kind == 'stay' else '營業／開放時間待確認')
+        recommend = place.get('recommend')
+        info = '<div class="store-info">'
+        if kind != 'stay' and (place.get('hours') or not item.get('operation')):
+            info += f'<div class="info-row"><span class="info-label">營業</span><span>{e(hours)}</span></div>'
+        info += self.address(place)
+        if recommend and not item.get('operation'):
+            info += (f'<div class="info-row reco"><span class="info-label">{"推薦" if kind == "food" else "重點"}</span>'
+                     f'<span>{e(recommend)}</span></div>')
+        info += '</div>'
+        title = item.get('operation') or place['name']
+        if item.get('operation'):
+            local = f'<p class="local-name">{e(place["name"])}</p>' + local
+        anchor_attr = f' id="{anchor}"' if anchor else ''
+        return f'''
+            <article{anchor_attr} class="{classes}" data-kind="{kind}" data-place="{e(key)}">
+              <div class="activity-content">
+                <div class="place-heading"><div>
+                  <div class="time">{time}<span class="badge">{category}</span>{designation}</div>
+                  <h3><span class="activity-number">{number}</span>{e(title)}</h3>{local}
+                </div>{self.place_navigation(place)}</div>
+                {reservation_html}{reminders}{notes(place.get('highlights'), 'reservation-highlights')}{activity_notes}{info}
+              </div>{route}
+            </article>'''
+
+    def stay(self, booking):
+        place = self.places[booking['place']]
+        dates = f'{booking["checkIn"]} 入住 → {booking["checkOut"]} 退房'
+        address = self.address(place)
+        station = f'<p>{e(booking["station"])}</p>' if booking.get('station') else ''
+        return f'''
+            <article class="card stay-summary" data-kind="stay">
+              <div class="place-heading"><div><h3>{icon('home')} {e(place['name'])}</h3>{self.local_name(place)}</div>{self.place_navigation(place)}</div>
+              <p>{e(dates)}</p><p>{e(place.get('hours') or '入住與退房時限待確認')}</p>
+              {notes(booking.get('notes'), 'note-list')}{station}
+              {address}
+            </article>'''
+
+
+def flight(data):
+    departure = datetime.fromisoformat(data['departure']['at'])
+    arrival = datetime.fromisoformat(data['arrival']['at'])
+    difference = (arrival.date() - departure.date()).days
+    minutes = round((arrival - departure).total_seconds() / 60)
+    hours, remaining = divmod(minutes, 60)
+
+    def airport(endpoint, when, offset=0):
+        date_suffix = f'（{offset:+d} 日）' if offset else ''
+        terminal = e(endpoint.get('terminal') or '航廈待確認')
+        return (f'<div class="airport"><b>{when:%H:%M} {e(endpoint["code"])}{date_suffix}</b>'
+                f'<span>{e(endpoint["name"])}</span><em class="terminal">{terminal}</em></div>')
+
+    title = f'{data["label"]}・{data["airline"]} {data["number"]}'
+    return f'''
+        <article class="flight">
+          <div class="flight-top"><strong class="flight-no">{e(title)}</strong><span class="flight-date">{short_date(departure.date())}</span></div>
+          <div class="flight-route">{airport(data['departure'], departure)}<span class="plane" aria-hidden="true">→</span>
+            {airport(data['arrival'], arrival, difference)}</div>
+          <p class="flight-meta">飛行 {hours} 小時 {remaining} 分 · 起降為機場當地時間</p>
+          <details class="place-details"><summary>座位與行李</summary>
+            {notes(['座位 ' + data.get('seats', '資料未提供'), '行李 ' + data.get('baggage', '資料未提供')])}
+          </details>
+        </article>'''

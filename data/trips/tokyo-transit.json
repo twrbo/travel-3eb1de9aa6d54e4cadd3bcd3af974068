@@ -1,0 +1,1527 @@
+{
+  "lines": {
+    "JK": {
+      "name": "JR 京濱東北線",
+      "color": "#00b2e5",
+      "source": "https://www.jreast.co.jp/press/2016/20160402.pdf"
+    },
+    "JA": {
+      "name": "JR 埼京線",
+      "color": "#00a46a",
+      "source": "https://www.jreast.co.jp/press/2016/20160402.pdf"
+    },
+    "JY": {
+      "name": "JR 山手線",
+      "color": "#80c241",
+      "source": "https://timetables.jreast.co.jp/timetable/list0808.html"
+    },
+    "JU": {
+      "name": "JR 宇都宮線／高崎線",
+      "color": "#f68b1e",
+      "source": "https://www.jreast.co.jp/press/2016/20160402.pdf"
+    },
+    "JS": {
+      "name": "JR 湘南新宿線",
+      "color": "#e21f26",
+      "source": "https://www.jreast.co.jp/press/2016/20160402.pdf"
+    },
+    "JB": {
+      "name": "JR 中央・總武線各站停車",
+      "color": "#ffd400",
+      "source": "https://www.jreast.co.jp/press/2016/20160402.pdf"
+    },
+    "G": {
+      "name": "銀座線",
+      "color": "#f39700",
+      "source": "https://www.tokyometro.jp/lang_en/station/index.html"
+    },
+    "H": {
+      "name": "日比谷線",
+      "color": "#b5b5ac",
+      "source": "https://www.tokyometro.jp/lang_en/station/index.html"
+    },
+    "C": {
+      "name": "千代田線",
+      "color": "#00a650",
+      "source": "https://www.tokyometro.jp/lang_en/station/index.html"
+    },
+    "N": {
+      "name": "南北線",
+      "color": "#00ada9",
+      "source": "https://www.tokyometro.jp/lang_en/station/index.html"
+    },
+    "M": {
+      "name": "丸之內線",
+      "color": "#e60012",
+      "source": "https://www.tokyometro.jp/lang_en/station/index.html"
+    },
+    "KS": {
+      "name": "京成線",
+      "color": "#005aaa",
+      "source": "https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf"
+    },
+    "MG": {
+      "name": "東急目黑線",
+      "color": "#009cd2",
+      "source": "https://www.tokyu.co.jp/railway/mg/"
+    },
+    "U": {
+      "name": "百合海鷗線",
+      "color": "#00a7db",
+      "source": "https://www.yurikamome.co.jp/route_guidance/"
+    },
+    "MM": {
+      "name": "港未來線",
+      "color": "#0b2972",
+      "source": "https://www.mm21railway.co.jp/station/basyamichi/index.html"
+    },
+    "TS": {
+      "name": "東武晴空塔線／大師線",
+      "color": "#0098d8",
+      "source": "https://www.tobu.co.jp/railway/guide/route/"
+    },
+    "TX": {
+      "name": "筑波快線",
+      "color": "#173f70",
+      "source": "https://www.mir.co.jp/route_map/"
+    },
+    "BUS": {
+      "name": "國際興業巴士 赤27",
+      "color": "#26813c",
+      "source": "https://transfer-cloud.navitime.biz/5931bus/courses?busstop=00020451"
+    },
+    "A": {
+      "name": "都營淺草線",
+      "color": "#ec6e65",
+      "source": "https://www.kotsu.metro.tokyo.jp/toei-guide/guide2026.pdf"
+    },
+    "E": {
+      "name": "都營大江戶線",
+      "color": "#b6007a",
+      "source": "https://www.kotsu.metro.tokyo.jp/toei-guide/guide2026.pdf"
+    }
+  },
+  "stations": {
+    "JK38": {
+      "name": "赤羽",
+      "local": "赤羽",
+      "line": "JK",
+      "english": "Akabane",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JK32": {
+      "name": "日暮里",
+      "local": "日暮里",
+      "line": "JK",
+      "english": "Nippori",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JK30": {
+      "name": "上野",
+      "local": "上野",
+      "line": "JK",
+      "english": "Ueno",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JK24": {
+      "name": "新橋",
+      "local": "新橋",
+      "line": "JK",
+      "english": "Shimbashi",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JK23": {
+      "name": "濱松町",
+      "local": "浜松町",
+      "line": "JK",
+      "english": "Hamamatsucho",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JK36": {
+      "name": "王子",
+      "local": "王子",
+      "line": "JK",
+      "english": "Oji",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JA15": {
+      "name": "赤羽",
+      "local": "赤羽",
+      "line": "JA",
+      "english": "Akabane",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JA12": {
+      "name": "池袋",
+      "local": "池袋",
+      "line": "JA",
+      "english": "Ikebukuro",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JA13": {
+      "name": "板橋",
+      "local": "板橋",
+      "line": "JA",
+      "english": "Itabashi",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JA14": {
+      "name": "十條",
+      "local": "十条",
+      "line": "JA",
+      "english": "Jujo",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JA11": {
+      "name": "新宿",
+      "local": "新宿",
+      "line": "JA",
+      "english": "Shinjuku",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JA10": {
+      "name": "澀谷",
+      "local": "渋谷",
+      "line": "JA",
+      "english": "Shibuya",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JA09": {
+      "name": "惠比壽",
+      "local": "恵比寿",
+      "line": "JA",
+      "english": "Ebisu",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JU04": {
+      "name": "赤羽",
+      "local": "赤羽",
+      "line": "JU",
+      "english": "Akabane",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JU02": {
+      "name": "上野",
+      "local": "上野",
+      "line": "JU",
+      "english": "Ueno",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JS22": {
+      "name": "赤羽",
+      "local": "赤羽",
+      "line": "JS",
+      "english": "Akabane",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JS13": {
+      "name": "橫濱",
+      "local": "横浜",
+      "line": "JS",
+      "english": "Yokohama",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JY17": {
+      "name": "新宿",
+      "local": "新宿",
+      "line": "JY",
+      "english": "Shinjuku",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JY18": {
+      "name": "代代木",
+      "local": "代々木",
+      "line": "JY",
+      "english": "Yoyogi",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JY19": {
+      "name": "原宿",
+      "local": "原宿",
+      "line": "JY",
+      "english": "Harajuku",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JY20": {
+      "name": "澀谷",
+      "local": "渋谷",
+      "line": "JY",
+      "english": "Shibuya",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JY21": {
+      "name": "惠比壽",
+      "local": "恵比寿",
+      "line": "JY",
+      "english": "Ebisu",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JY22": {
+      "name": "目黑",
+      "local": "目黒",
+      "line": "JY",
+      "english": "Meguro",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JB10": {
+      "name": "新宿",
+      "local": "新宿",
+      "line": "JB",
+      "english": "Shinjuku",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JB16": {
+      "name": "飯田橋",
+      "local": "飯田橋",
+      "line": "JB",
+      "english": "Iidabashi",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "JB17": {
+      "name": "水道橋",
+      "local": "水道橋",
+      "line": "JB",
+      "english": "Suidobashi",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "G16": {
+      "name": "上野",
+      "local": "上野",
+      "line": "G",
+      "english": "Ueno",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "G19": {
+      "name": "淺草",
+      "local": "浅草",
+      "line": "G",
+      "english": "Asakusa",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "G18": {
+      "name": "田原町",
+      "local": "田原町",
+      "line": "G",
+      "english": "Tawaramachi",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "G08": {
+      "name": "新橋",
+      "local": "新橋",
+      "line": "G",
+      "english": "Shimbashi",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "H18": {
+      "name": "上野",
+      "local": "上野",
+      "line": "H",
+      "english": "Ueno",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "H04": {
+      "name": "六本木",
+      "local": "六本木",
+      "line": "H",
+      "english": "Roppongi",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "H22": {
+      "name": "北千住",
+      "local": "北千住",
+      "line": "H",
+      "english": "Kita-senju",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "H14": {
+      "name": "人形町",
+      "local": "人形町",
+      "line": "H",
+      "english": "Ningyocho",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "H11": {
+      "name": "築地",
+      "local": "築地",
+      "line": "H",
+      "english": "Tsukiji",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "H09": {
+      "name": "銀座",
+      "local": "銀座",
+      "line": "H",
+      "english": "Ginza",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "C19": {
+      "name": "綾瀨",
+      "local": "綾瀬",
+      "line": "C",
+      "english": "Ayase",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "C18": {
+      "name": "北千住",
+      "local": "北千住",
+      "line": "C",
+      "english": "Kita-senju",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "C04": {
+      "name": "表參道",
+      "local": "表参道",
+      "line": "C",
+      "english": "Omote-sando",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "N16": {
+      "name": "王子",
+      "local": "王子",
+      "line": "N",
+      "english": "Oji",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "N10": {
+      "name": "飯田橋",
+      "local": "飯田橋",
+      "line": "N",
+      "english": "Iidabashi",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "N19": {
+      "name": "赤羽岩淵",
+      "local": "赤羽岩淵",
+      "line": "N",
+      "english": "Akabane-iwabuchi",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "N01": {
+      "name": "目黑",
+      "local": "目黒",
+      "line": "N",
+      "english": "Meguro",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "M17": {
+      "name": "東京",
+      "local": "東京",
+      "line": "M",
+      "english": "Tokyo",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "M16": {
+      "name": "銀座",
+      "local": "銀座",
+      "line": "M",
+      "english": "Ginza",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "KS02": {
+      "name": "日暮里",
+      "local": "日暮里",
+      "line": "KS",
+      "english": "Nippori",
+      "nameSource": "https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "KS09": {
+      "name": "青砥",
+      "local": "青砥",
+      "line": "KS",
+      "english": "Aoto",
+      "nameSource": "https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "KS48": {
+      "name": "四木",
+      "local": "四ツ木",
+      "line": "KS",
+      "english": "Yotsugi",
+      "nameSource": "https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "KS41": {
+      "name": "成田機場 T2・T3",
+      "local": "空港第2ビル",
+      "line": "KS",
+      "english": "Narita Airport Terminal 2/3",
+      "nameSource": "https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "KS42": {
+      "name": "成田機場 T1",
+      "local": "成田空港",
+      "line": "KS",
+      "english": "Narita Airport Terminal 1",
+      "nameSource": "https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "MG01": {
+      "name": "目黑",
+      "local": "目黒",
+      "line": "MG",
+      "english": "Meguro",
+      "nameSource": "https://www.tokyu.co.jp/global/railway/ticket/value_ticket/other_train/",
+      "nameChecked": "2026-11-16"
+    },
+    "MG03": {
+      "name": "武藏小山",
+      "local": "武蔵小山",
+      "line": "MG",
+      "english": "Musashi-koyama",
+      "nameSource": "https://www.tokyu.co.jp/global/railway/ticket/value_ticket/other_train/",
+      "nameChecked": "2026-11-16"
+    },
+    "U01": {
+      "name": "新橋",
+      "local": "新橋",
+      "line": "U",
+      "english": "Shimbashi",
+      "nameSource": "https://www.yurikamome.co.jp/th/assets/pdf/station-timetable/required_timetable_en.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "U07": {
+      "name": "台場",
+      "local": "台場",
+      "line": "U",
+      "english": "Daiba",
+      "nameSource": "https://www.yurikamome.co.jp/th/assets/pdf/station-timetable/required_timetable_en.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "MM01": {
+      "name": "橫濱",
+      "local": "横浜",
+      "line": "MM",
+      "english": "Yokohama",
+      "nameSource": "https://www.mm21railway.co.jp/global/english/",
+      "nameChecked": "2026-11-16"
+    },
+    "MM03": {
+      "name": "港未來",
+      "local": "みなとみらい",
+      "line": "MM",
+      "english": "Minatomirai",
+      "nameSource": "https://www.mm21railway.co.jp/global/english/",
+      "nameChecked": "2026-11-16"
+    },
+    "MM04": {
+      "name": "馬車道",
+      "local": "馬車道",
+      "line": "MM",
+      "english": "Bashamichi",
+      "nameSource": "https://www.mm21railway.co.jp/global/english/",
+      "nameChecked": "2026-11-16"
+    },
+    "TS09": {
+      "name": "北千住",
+      "local": "北千住",
+      "line": "TS",
+      "english": "Kita-senju",
+      "nameSource": "https://www.tobu.co.jp/en/delay/",
+      "nameChecked": "2026-11-16"
+    },
+    "TS13": {
+      "name": "西新井",
+      "local": "西新井",
+      "line": "TS",
+      "english": "Nishiarai",
+      "nameSource": "https://www.tobu.co.jp/en/delay/",
+      "nameChecked": "2026-11-16"
+    },
+    "TS51": {
+      "name": "大師前",
+      "local": "大師前",
+      "line": "TS",
+      "english": "Daishimae",
+      "nameSource": "https://www.tobu.co.jp/en/delay/",
+      "nameChecked": "2026-11-16"
+    },
+    "TX05": {
+      "name": "北千住",
+      "local": "北千住",
+      "line": "TX",
+      "english": "Kita-senju",
+      "nameSource": "https://www.mir.co.jp/en/howto/route_map/index.html",
+      "nameChecked": "2026-11-16"
+    },
+    "TX06": {
+      "name": "青井",
+      "local": "青井",
+      "line": "TX",
+      "english": "Aoi",
+      "nameSource": "https://www.mir.co.jp/en/howto/route_map/index.html",
+      "nameChecked": "2026-11-16"
+    },
+    "G02": {
+      "name": "表參道",
+      "local": "表参道",
+      "line": "G",
+      "english": "Omote-sando",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "G01": {
+      "name": "澀谷",
+      "local": "渋谷",
+      "line": "G",
+      "english": "Shibuya",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "JK26": {
+      "name": "東京",
+      "local": "東京",
+      "line": "JK",
+      "english": "Tokyo",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "C12": {
+      "name": "新御茶之水",
+      "local": "新御茶ノ水",
+      "line": "C",
+      "english": "Shin-ochanomizu",
+      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
+      "nameChecked": "2026-11-16"
+    },
+    "JB18": {
+      "name": "御茶之水",
+      "local": "御茶ノ水",
+      "line": "JB",
+      "english": "Ochanomizu",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "bus_akabane": {
+      "name": "赤羽站東口",
+      "local": "赤羽駅東口",
+      "line": "BUS",
+      "displayCode": "赤27",
+      "english": "Akabane Station East Exit",
+      "nameSource": "https://transfer-cloud.navitime.biz/5931bus/courses?busstop=00020451",
+      "nameChecked": "2026-11-16",
+      "englishNote": "輔助譯名，非已確認官方英文站牌"
+    },
+    "bus_daishi": {
+      "name": "西新井大師",
+      "local": "西新井大師",
+      "line": "BUS",
+      "displayCode": "赤27",
+      "english": "Nishiarai Daishi",
+      "nameSource": "https://transfer-cloud.navitime.biz/5931bus/courses?busstop=00020451",
+      "nameChecked": "2026-11-16",
+      "englishNote": "輔助譯名，非已確認官方英文站牌"
+    },
+    "KS10": {
+      "name": "京成高砂",
+      "local": "京成高砂",
+      "line": "KS",
+      "english": "Keisei Takasago",
+      "nameSource": "https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "KS50": {
+      "name": "柴又",
+      "local": "柴又",
+      "line": "KS",
+      "english": "Shibamata",
+      "nameSource": "https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf",
+      "nameChecked": "2026-11-16"
+    },
+    "KS45": {
+      "name": "押上",
+      "local": "押上",
+      "english": "Oshiage",
+      "line": "KS",
+      "nameSource": "https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf",
+      "nameChecked": "2026-11-30"
+    },
+    "A20": {
+      "name": "押上",
+      "local": "押上",
+      "english": "Oshiage",
+      "line": "A",
+      "nameSource": "https://www.kotsu.metro.tokyo.jp/toei-guide/guide2026.pdf",
+      "nameChecked": "2026-11-30"
+    },
+    "A09": {
+      "name": "大門",
+      "local": "大門",
+      "english": "Daimon",
+      "line": "A",
+      "nameSource": "https://www.kotsu.metro.tokyo.jp/toei-guide/guide2026.pdf",
+      "nameChecked": "2026-11-30"
+    },
+    "E20": {
+      "name": "大門",
+      "local": "大門",
+      "english": "Daimon",
+      "line": "E",
+      "nameSource": "https://www.kotsu.metro.tokyo.jp/toei-guide/guide2026.pdf",
+      "nameChecked": "2026-11-30"
+    },
+    "E23": {
+      "name": "六本木",
+      "local": "六本木",
+      "english": "Roppongi",
+      "line": "E",
+      "nameSource": "https://www.kotsu.metro.tokyo.jp/toei-guide/guide2026.pdf",
+      "nameChecked": "2026-11-30"
+    },
+    "N04": {
+      "name": "麻布十番",
+      "local": "麻布十番",
+      "english": "Azabu-juban",
+      "line": "N",
+      "nameSource": "https://www.tokyometro.jp/en/route_station/index.html",
+      "nameChecked": "2026-11-30"
+    },
+    "G06": {
+      "name": "溜池山王",
+      "local": "溜池山王",
+      "english": "Tameike-sanno",
+      "line": "G",
+      "nameSource": "https://www.tokyometro.jp/en/route_station/index.html",
+      "nameChecked": "2026-11-30"
+    },
+    "N06": {
+      "name": "溜池山王",
+      "local": "溜池山王",
+      "english": "Tameike-sanno",
+      "line": "N",
+      "nameSource": "https://www.tokyometro.jp/en/route_station/index.html",
+      "nameChecked": "2026-11-30"
+    }
+  },
+  "routes": [
+    {
+      "from": "uomasa",
+      "to": "tokyo_midtown",
+      "total": 65,
+      "mode": "transit",
+      "estimated": true,
+      "legs": [
+        {
+          "line": "KS",
+          "fromStation": "KS48",
+          "toStation": "KS45",
+          "minutes": 6,
+          "direction": "普通車，往押上並直通都營淺草線"
+        },
+        {
+          "line": "A",
+          "fromStation": "A20",
+          "toStation": "A09",
+          "minutes": 20,
+          "direction": "往西馬込或京急線方向，在大門下車",
+          "through": true
+        },
+        {
+          "line": "E",
+          "fromStation": "E20",
+          "toStation": "E23",
+          "minutes": 8,
+          "direction": "往六本木、都廳前方面",
+          "interchange": [
+            "跟大江戶線指標換乘 · 含候車約 10 分"
+          ]
+        }
+      ],
+      "source": "https://www.tokyo-midtown.com/jp/access/public-transport/",
+      "approach": [
+        "魚政步行到四木站 · 約 5 分",
+        "候車預留約 12 分"
+      ],
+      "arrivalWalk": [
+        "六本木站跟直通標誌進入 Midtown · 約 4 分"
+      ],
+      "arrivalAccess": {
+        "exit": "大江戶線六本木站 8 號口直通 Midtown",
+        "elevator": "如需到地面，走 Midtown 方向改札至 7 號口電梯",
+        "source": "https://www.kotsu.metro.tokyo.jp/subway/kanren/pdf/barrierfree_guide.pdf"
+      }
+    },
+    {
+      "from": "ginza",
+      "to": "imahan_ginza",
+      "total": 10,
+      "walk": "以銀座四丁目交叉口為起點，往銀座六丁目。由銀座站出發時可走 A2，步行到交詢大樓約 5 分，餐廳在 5 樓。",
+      "mode": "walking",
+      "estimated": true,
+      "source": "https://restaurant.imahan.com/ginza/"
+    },
+    {
+      "from": "imahan_ginza",
+      "to": "marunouchi_nakadori",
+      "total": 30,
+      "walk": "從交詢大樓往有樂町，再沿丸之內仲通北走至 KITTE；含路口與大樓出入時間。",
+      "mode": "walking",
+      "estimated": true,
+      "source": "https://www.marunouchi.com/"
+    },
+    {
+      "from": "ginza",
+      "to": "ginza_konoha",
+      "total": 10,
+      "walk": "從銀座四丁目交叉口沿晴海通往有樂町方向，左轉並木通，到 JPR 銀座並木通大樓上 8 樓。步行預算包含路口與上樓時間。",
+      "mode": "walking",
+      "estimated": true,
+      "source": "https://ginza-konoha.com/access/"
+    },
+    {
+      "from": "ginza_konoha",
+      "to": "marunouchi_nakadori",
+      "total": 25,
+      "walk": "從銀座並木通往 JR 有樂町站，經東京國際論壇一帶接丸之內仲通，再走到 KITTE。預留路口及大樓出入時間。",
+      "mode": "walking",
+      "estimated": true,
+      "source": "https://marunouchi.jp-kitte.jp/guide/access.jsp"
+    },
+    {
+      "from": "cosme_tokyo",
+      "to": "takeshita_street",
+      "total": 5,
+      "walk": "從 @cosme TOKYO 往原宿站竹下口、竹下通入口；實際甜點店依當日選擇。",
+      "mode": "walking",
+      "estimated": true,
+      "source": "https://www.cosme.net/store/flagship/tokyo/"
+    },
+    {
+      "from": "takeshita_street",
+      "to": "omotesando",
+      "total": 10,
+      "walk": "從竹下通東端往明治通，再走神宮前交叉口轉表參道；以商店區西端為基準。",
+      "mode": "walking",
+      "estimated": true,
+      "source": "https://www.gotokyo.org/en/story/walks-and-tours/harajuku/index.html"
+    },
+    {
+      "from": "hotel",
+      "total": 60,
+      "legs": [
+        {
+          "line": "JK",
+          "fromStation": "JK38",
+          "toStation": "JK30",
+          "direction": "往大船",
+          "minutes": 17
+        },
+        {
+          "line": "G",
+          "fromStation": "G16",
+          "toStation": "G19",
+          "direction": "往淺草",
+          "minutes": 5,
+          "interchange": [
+            "依東京地鐵銀座線指標換乘 · 約 10 分"
+          ]
+        }
+      ],
+      "to": "asakusa_temple",
+      "approach": [
+        "飯店步行到赤羽站 · 約 5 分"
+      ],
+      "arrivalWalk": [
+        "出站後步行到雷門 · 預留約 10 分"
+      ],
+      "arrivalAccess": {
+        "exit": "淺草站 1 號口（雷門、淺草寺）",
+        "elevator": "雷門方向改札至 1 號口有地面電梯",
+        "escalator": "雷門方向改札至 1、2、3 號出口共用通道部分設有手扶梯",
+        "source": "https://www.tokyometro.jp/lang_tcn/station/asakusa/accessibility/index.html"
+      }
+    },
+    {
+      "from": "asakusa_temple",
+      "total": 20,
+      "walk": "淺草寺向東北步行至花川戶2-16-1；約15–20分。",
+      "to": "chinya_asakusa"
+    },
+    {
+      "from": "chinya_asakusa",
+      "total": 25,
+      "walk": "花川戶往西走至合羽橋道具街；約20–25分。",
+      "to": "kappabashi"
+    },
+    {
+      "from": "kappabashi",
+      "total": 75,
+      "legs": [
+        {
+          "line": "G",
+          "fromStation": "G18",
+          "toStation": "G08",
+          "direction": "往澀谷",
+          "minutes": 20
+        },
+        {
+          "line": "U",
+          "fromStation": "U01",
+          "toStation": "U07",
+          "direction": "往豐洲",
+          "minutes": 15,
+          "interchange": [
+            "跟百合海鷗線指標轉乘 · 約 10–15 分"
+          ]
+        }
+      ],
+      "to": "odaiba_park",
+      "approach": [
+        "合羽橋道具街步行到田原町站 · 約 10–15 分"
+      ],
+      "arrivalWalk": [
+        "台場站步行到公園西側 · 約 5 分"
+      ],
+      "arrivalAccess": {
+        "elevator": "台場站月台到改札、改札到地面皆設有電梯",
+        "source": "https://www.yurikamome.co.jp/station-timetable/u-07.html"
+      },
+      "sources": {
+        "台場海濱公園路線": "https://www.tptc.co.jp/park/01_02/access"
+      }
+    },
+    {
+      "from": "odaiba_park",
+      "total": 75,
+      "legs": [
+        {
+          "line": "U",
+          "fromStation": "U07",
+          "toStation": "U01",
+          "direction": "往新橋",
+          "minutes": 15
+        },
+        {
+          "line": "JK",
+          "fromStation": "JK24",
+          "toStation": "JK38",
+          "direction": "往大宮",
+          "minutes": 35,
+          "interchange": [
+            "百合海鷗線轉 JR · 約 10 分"
+          ]
+        }
+      ],
+      "to": "hotel",
+      "approach": [
+        "公園步行到台場站 · 約 10 分"
+      ],
+      "arrivalWalk": [
+        "赤羽出站後步行至飯店 · 約 5 分"
+      ],
+      "arrivalAccess": {
+        "exit": "赤羽西口",
+        "source": "https://www.jreast.co.jp/estation/stations/34.html"
+      }
+    },
+    {
+      "from": "hotel",
+      "total": 85,
+      "legs": [
+        {
+          "line": "JK",
+          "fromStation": "JK38",
+          "toStation": "JK32",
+          "direction": "往大船",
+          "minutes": 15
+        },
+        {
+          "line": "KS",
+          "fromStation": "KS02",
+          "toStation": "KS09",
+          "direction": "京成本線往成田方向",
+          "minutes": 20,
+          "interchange": [
+            "日暮里跨公司轉乘京成 · 預留 15 分"
+          ]
+        },
+        {
+          "line": "KS",
+          "fromStation": "KS09",
+          "toStation": "KS48",
+          "direction": "押上線普通車往押上",
+          "minutes": 5,
+          "interchange": [
+            "在青砥轉押上方向普通車 · 含候車預留 20 分"
+          ]
+        }
+      ],
+      "to": "uomasa",
+      "approach": [
+        "飯店步行到赤羽站 · 約 5 分"
+      ],
+      "arrivalWalk": [
+        "四木站步行至魚政 · 店家指引約 1 分"
+      ],
+      "arrivalAccess": {
+        "exit": "四木站 2 號口，依店家指引走出站樓梯",
+        "source": "https://unagi-uomasa.jp/tokyo/"
+      }
+    },
+    {
+      "from": "tokyo_midtown",
+      "total": 10,
+      "walk": "Midtown園區步行至Garden Terrace 3F；約5–10分。",
+      "to": "tempura_yamanoue"
+    },
+    {
+      "from": "tempura_yamanoue",
+      "total": 20,
+      "walk": "由東京 Midtown 園區往六本木 Hills 櫸坂步行 · 約 15–20 分",
+      "to": "keyakizaka"
+    },
+    {
+      "from": "keyakizaka",
+      "total": 65,
+      "legs": [
+        {
+          "line": "H",
+          "fromStation": "H04",
+          "toStation": "H18",
+          "direction": "往北千住",
+          "minutes": 35
+        },
+        {
+          "line": "JK",
+          "fromStation": "JK30",
+          "toStation": "JK38",
+          "direction": "往大宮",
+          "minutes": 17,
+          "interchange": [
+            "上野依 JR 指標轉京濱東北線"
+          ]
+        }
+      ],
+      "to": "hotel",
+      "approach": [
+        "櫸坂步行到六本木站 · 約 10 分"
+      ],
+      "arrivalWalk": [
+        "赤羽出站後步行到飯店 · 約 5 分"
+      ],
+      "arrivalAccess": {
+        "exit": "赤羽西口",
+        "source": "https://www.jreast.co.jp/estation/stations/34.html"
+      }
+    },
+    {
+      "from": "hotel",
+      "total": 65,
+      "legs": [
+        {
+          "line": "BUS",
+          "fromStation": "bus_akabane",
+          "toStation": "bus_daishi",
+          "direction": "環七經由西新井站方向",
+          "minutes": 40
+        }
+      ],
+      "to": "nishiarai_daishi",
+      "approach": [
+        "穿過赤羽站通道到東口巴士站 · 約 10 分",
+        "赤27 候車預留約 10 分"
+      ],
+      "arrivalWalk": [
+        "西新井大師站牌下車後步行到寺院 · 約 5 分"
+      ],
+      "notes": [
+        "道路壅塞可能拉長車程。"
+      ]
+    },
+    {
+      "from": "nishiarai_daishi",
+      "total": 30,
+      "legs": [
+        {
+          "line": "TS",
+          "fromStation": "TS51",
+          "toStation": "TS13",
+          "direction": "往西新井",
+          "minutes": 2
+        },
+        {
+          "line": "TS",
+          "fromStation": "TS13",
+          "toStation": "TS09",
+          "direction": "往淺草／北千住",
+          "minutes": 10,
+          "interchange": [
+            "西新井轉東武晴空塔線 · 約 5–10 分"
+          ]
+        }
+      ],
+      "to": "kitasenju_station",
+      "approach": [
+        "參道步行到大師前站 · 約 5 分"
+      ],
+      "arrivalWalk": [
+        "北千住站步行至餐廳 · 約 5 分"
+      ]
+    },
+    {
+      "from": "kitasenju_station",
+      "total": 40,
+      "legs": [
+        {
+          "line": "TX",
+          "fromStation": "TX05",
+          "toStation": "TX06",
+          "direction": "往筑波方向，搭各站停車；快速列車不停青井",
+          "minutes": 3
+        }
+      ],
+      "to": "naps_adachi",
+      "approach": [
+        "步行到北千住站、依 TX 指標進站 · 約 10 分"
+      ],
+      "arrivalWalk": [
+        "青井站步行到店 · 約 15–20 分"
+      ]
+    },
+    {
+      "from": "naps_adachi",
+      "total": 75,
+      "legs": [
+        {
+          "line": "C",
+          "fromStation": "C19",
+          "toStation": "C12",
+          "direction": "往代代木上原",
+          "minutes": 25
+        },
+        {
+          "line": "JB",
+          "fromStation": "JB18",
+          "toStation": "JB17",
+          "direction": "往三鷹",
+          "minutes": 3,
+          "interchange": [
+            "新御茶之水出站，跟 JR 指標步行到御茶之水站 · 約 10 分"
+          ]
+        }
+      ],
+      "to": "tokyo_dome_city",
+      "approach": [
+        "NAPS 步行至綾瀨站 · 約 20 分"
+      ],
+      "arrivalWalk": [
+        "水道橋西口過後樂橋，步行至東京巨蛋城 · 約 5 分"
+      ],
+      "arrivalAccess": {
+        "exit": "JR 水道橋西口",
+        "source": "https://www.tokyo-dome.co.jp/access/index.html"
+      },
+      "sources": {
+        "水道橋東口無障礙路線": "https://www.tokyo-dome.co.jp/access/barrierfree"
+      }
+    },
+    {
+      "from": "tokyo_dome_city",
+      "total": 35,
+      "legs": [
+        {
+          "line": "JB",
+          "fromStation": "JB17",
+          "toStation": "JB16",
+          "direction": "往三鷹",
+          "minutes": 2
+        }
+      ],
+      "to": "sushi_rin",
+      "approach": [
+        "巨蛋城步行到 JR 水道橋站 · 約 10 分"
+      ],
+      "arrivalWalk": [
+        "飯田橋站步行至神樂坂 3 丁目 · 約 10–15 分"
+      ],
+      "arrivalAccess": {
+        "exit": "JR 飯田橋西口",
+        "source": "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=99"
+      }
+    },
+    {
+      "from": "sushi_rin",
+      "total": 45,
+      "legs": [
+        {
+          "line": "N",
+          "fromStation": "N10",
+          "toStation": "N16",
+          "direction": "往赤羽岩淵／浦和美園",
+          "minutes": 17
+        },
+        {
+          "line": "JK",
+          "fromStation": "JK36",
+          "toStation": "JK38",
+          "direction": "往大宮",
+          "minutes": 6,
+          "interchange": [
+            "王子換乘 JR 京濱東北線 · 約 10 分"
+          ]
+        }
+      ],
+      "to": "hotel",
+      "approach": [
+        "餐廳步行到 Metro 飯田橋站 B3 口 · 約 3–5 分"
+      ],
+      "arrivalWalk": [
+        "赤羽出站後步行到飯店 · 約 5 分"
+      ],
+      "arrivalAccess": {
+        "exit": "赤羽西口",
+        "source": "https://www.jreast.co.jp/estation/stations/34.html"
+      },
+      "sources": {
+        "餐廳到飯田橋站指引": "https://k-sushi-rin.com/information/"
+      }
+    },
+    {
+      "from": "hotel",
+      "total": 95,
+      "legs": [
+        {
+          "line": "JS",
+          "fromStation": "JS22",
+          "toStation": "JS13",
+          "direction": "湘南新宿線往逗子／小田原，須停橫濱",
+          "minutes": 55
+        },
+        {
+          "line": "MM",
+          "fromStation": "MM01",
+          "toStation": "MM04",
+          "direction": "往元町・中華街",
+          "minutes": 6,
+          "interchange": [
+            "橫濱依港未來線指標換乘 · 預留 15 分"
+          ]
+        }
+      ],
+      "to": "minatomirai",
+      "approach": [
+        "飯店步行到赤羽站 · 約 5 分"
+      ],
+      "arrivalWalk": [
+        "馬車道出站後步行到萬國橋／新港側 · 約 10 分"
+      ],
+      "arrivalAccess": {
+        "exit": "馬車道站 4 號口（萬國橋、橫濱 Hammerhead）",
+        "elevator": "4 號口設有電梯",
+        "source": "https://www.mm21railway.co.jp/info/safety.html"
+      },
+      "sources": {
+        "馬車道站構內圖": "https://www.mm21railway.co.jp/station/basyamichi/index.html"
+      }
+    },
+    {
+      "from": "minatomirai",
+      "total": 15,
+      "to": "araiya_bankokubashi",
+      "arrivalWalk": [
+        "從新港／馬車道一帶步行到荒井屋 · 約 10–15 分"
+      ],
+      "notes": [
+        "若從馬車道站直接前往，店家指引走 6 號口，約 1 分。"
+      ],
+      "source": "https://www.araiya.co.jp/shop-menu/bankokubashi.html"
+    },
+    {
+      "from": "hotel",
+      "total": 40,
+      "legs": [
+        {
+          "line": "JK",
+          "fromStation": "JK38",
+          "toStation": "JK30",
+          "direction": "往大船",
+          "minutes": 17
+        }
+      ],
+      "to": "ueno_ameyoko",
+      "approach": [
+        "飯店步行到赤羽站 · 約 5 分"
+      ],
+      "arrivalWalk": [
+        "上野出站後步行至阿美橫町 · 約 10 分"
+      ],
+      "arrivalAccess": {
+        "exit": "JR 上野站不忍口",
+        "source": "https://media.jreast.co.jp/articles/1015"
+      }
+    },
+    {
+      "from": "ueno_ameyoko",
+      "total": 15,
+      "walk": "沿阿美橫町向南走至上野廣小路／湯島3-40-7，約10–15分。",
+      "to": "sakura_yoshoku"
+    },
+    {
+      "from": "sakura_yoshoku",
+      "total": 10,
+      "walk": "餐廳步行回御徒町／阿美橫町購物區約5–10分。",
+      "to": "ueno_ameyoko"
+    },
+    {
+      "from": "hotel",
+      "to": "workshop_knuckle",
+      "mode": "transit",
+      "total": 83,
+      "legs": [
+        {
+          "line": "N",
+          "fromStation": "N19",
+          "toStation": "N01",
+          "minutes": 41,
+          "direction": "往目黑，選直通東急目黑線的列車"
+        },
+        {
+          "line": "MG",
+          "fromStation": "MG01",
+          "toStation": "MG03",
+          "minutes": 5,
+          "direction": "沿東急目黑線，在武藏小山下車",
+          "through": true
+        }
+      ],
+      "sources": {
+        "赤羽岩淵站時刻表": "https://www.tokyometro.jp/station/akabane-iwabuchi/timetable/index.html",
+        "目黑線站點與轉乘": "https://www.tokyu.co.jp/railway/mg/"
+      },
+      "approach": [
+        "飯店步行到赤羽岩淵站 · 約 15 分",
+        "直通車候車預留約 10 分"
+      ],
+      "arrivalWalk": [
+        "武藏小山站步行至荏原 2-18-6 · 約 12 分"
+      ],
+      "arrivalAccess": {
+        "exit": "武藏小山站東口（PALM 商店街方向）",
+        "elevator": "月台到改札有電梯，出改札走東口電梯至地面",
+        "source": "https://www.tokyu.co.jp/railway/station_map/pdf/mg03-musashi-koyama.pdf"
+      }
+    }
+  ],
+  "access": {
+    "hotel": [
+      {
+        "station": "JK38",
+        "out": 5,
+        "in": 5
+      },
+      {
+        "station": "JA15",
+        "out": 5,
+        "in": 5
+      }
+    ],
+    "ginza": [
+      {
+        "station": "M16",
+        "out": 5,
+        "in": 5,
+        "arrivalAccess": {
+          "exit": "往銀座四丁目交叉口可走 A1",
+          "elevator": "如需電梯，從丸之內線月台中央到數寄屋橋交叉口改札，再走電梯專用出口",
+          "source": "https://www.tokyometro.jp/safety/barrierfree/progress/marunouchi/index.html"
+        },
+        "arrivalWalk": [
+          "步行至銀座四丁目交叉口 · 約 5 分"
+        ]
+      }
+    ],
+    "workshop_knuckle": [
+      {
+        "station": "MG03",
+        "out": 12,
+        "in": 12
+      }
+    ],
+    "cosme_tokyo": [
+      {
+        "station": "JY19",
+        "out": 4,
+        "in": 4,
+        "arrivalAccess": {
+          "exit": "原宿站表參道改札東口",
+          "elevator": "沿表參道改札方向，可由月台搭電梯出站",
+          "source": "https://www.jreast.co.jp/estation/stations/1256.html"
+        },
+        "arrivalWalk": [
+          "從原宿站東口步行至店門 · 全段出站與步行預留約 4 分"
+        ]
+      }
+    ],
+    "omotesando": [
+      {
+        "station": "G02",
+        "out": 8,
+        "in": 5
+      }
+    ],
+    "sushi_rikaku": [
+      {
+        "station": "N04",
+        "out": 6,
+        "in": 6,
+        "arrivalAccess": {
+          "elevator": "如需由南北線上地面，經月台中央電梯到改札，循 1 號口地面電梯",
+          "source": "https://www.tokyometro.jp/station/azabu-juban/accessibility/index.html"
+        },
+        "arrivalWalk": [
+          "麻布十番站出站後往東麻布 · 步行約 4 分，另留出站時間"
+        ]
+      }
+    ]
+  },
+  "connections": [
+    {
+      "line": "JK",
+      "fromStation": "JK38",
+      "toStation": "JK26",
+      "minutes": 25,
+      "direction": "往東京、品川；確認停靠東京",
+      "wait": 8
+    },
+    {
+      "fromStation": "JK26",
+      "toStation": "M17",
+      "minutes": 10,
+      "walk": "東京站由 JR 丸之內側轉東京地鐵丸之內線"
+    },
+    {
+      "line": "M",
+      "fromStation": "M17",
+      "toStation": "M16",
+      "minutes": 2,
+      "direction": "往荻窪，下一站銀座",
+      "wait": 6
+    },
+    {
+      "line": "JA",
+      "fromStation": "JA15",
+      "toStation": "JA10",
+      "minutes": 25,
+      "direction": "往新宿、大崎，確認行先停澀谷",
+      "wait": 8
+    },
+    {
+      "fromStation": "JA10",
+      "toStation": "JY20",
+      "minutes": 9,
+      "walk": "澀谷站內轉山手線"
+    },
+    {
+      "line": "JY",
+      "fromStation": "JY20",
+      "toStation": "JY22",
+      "minutes": 5,
+      "direction": "內回，往品川、東京",
+      "wait": 5
+    },
+    {
+      "fromStation": "JY22",
+      "toStation": "MG01",
+      "minutes": 8,
+      "walk": "目黑站轉東急目黑線"
+    },
+    {
+      "line": "MG",
+      "fromStation": "MG01",
+      "toStation": "MG03",
+      "minutes": 5,
+      "direction": "往日吉／東急新橫濱線方向，確認停靠武藏小山",
+      "wait": 6
+    },
+    {
+      "line": "MG",
+      "fromStation": "MG03",
+      "toStation": "MG01",
+      "minutes": 5,
+      "direction": "往目黑，確認停靠目黑",
+      "wait": 6
+    },
+    {
+      "fromStation": "MG01",
+      "toStation": "JY22",
+      "minutes": 8,
+      "walk": "目黑站由東急轉 JR 山手線"
+    },
+    {
+      "line": "JY",
+      "fromStation": "JY22",
+      "toStation": "JY19",
+      "minutes": 9,
+      "direction": "外回，往澀谷、新宿",
+      "wait": 5
+    },
+    {
+      "line": "G",
+      "fromStation": "G02",
+      "toStation": "G06",
+      "minutes": 7,
+      "direction": "往淺草",
+      "wait": 6
+    },
+    {
+      "fromStation": "G06",
+      "toStation": "N06",
+      "minutes": 9,
+      "walk": "溜池山王站內轉南北線"
+    },
+    {
+      "line": "N",
+      "fromStation": "N06",
+      "toStation": "N04",
+      "minutes": 4,
+      "direction": "往白金高輪、目黑",
+      "wait": 6
+    }
+  ]
+}

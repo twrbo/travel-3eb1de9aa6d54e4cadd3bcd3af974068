@@ -1,0 +1,387 @@
+﻿"""Build all structured itineraries from the catalog and shared trip template."""
+from datetime import date, datetime, timedelta
+from html import escape
+import json
+from pathlib import Path
+import re
+
+from trip_components import Cards, RESERVATION_LABELS, TYPES, external, flight, notes, short_date, timing
+from trip_routes import RoutePlanner, clock
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / 'data/trips'
+TEMPLATES = ROOT / 'templates'
+NAV_PLACEHOLDER = '<!-- TRIP_NAV_START --><!-- TRIP_NAV_END -->'
+
+
+def read_json(directory, filename):
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]*\.json', filename):
+        raise ValueError(f'Invalid trip data filename: {filename}')
+    return json.loads((directory / filename).read_text(encoding='utf-8'))
+
+
+def template(filename):
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]*\.html', filename):
+        raise ValueError(f'Invalid template filename: {filename}')
+    return (TEMPLATES / filename).read_text(encoding='utf-8-sig')
+
+
+def load(trip):
+    data = read_json(DATA_DIR, trip['data'])
+    if data.get('routingData'):
+        regional = read_json(DATA_DIR, data['routingData'])
+        for key in ('lines', 'stations', 'access'):
+            data[key] = {**regional.get(key, {}), **data.get(key, {})}
+        for key in ('routes', 'connections'):
+            data[key] = regional.get(key, []) + data.get(key, [])
+    return data
+
+
+def validate(trip, data):
+    start, end = date.fromisoformat(trip['startDate']), date.fromisoformat(trip['endDate'])
+    expected = [(start + timedelta(days=offset)).isoformat() for offset in range((end - start).days + 1)]
+    if [day['date'] for day in data['days']] != expected:
+        raise ValueError(f'{trip["id"]}: days must match the catalog in date order')
+    if not re.fullmatch(r'[A-Za-z_+-]+(?:/[A-Za-z0-9_+-]+)*', data['timezone']):
+        raise ValueError(f'{trip["id"]}: invalid timezone')
+    places = data['places']
+    for key, place in places.items():
+        if not re.fullmatch(r'[a-z0-9_-]+', key) or place['kind'] not in TYPES or not place['name'].strip():
+            raise ValueError(f'Invalid place: {key}')
+    stations, lines = data.get('stations', {}), data.get('lines', {})
+    for key, station in stations.items():
+        if station['line'] not in lines:
+            raise ValueError(f'Unknown line for station {key}')
+    for key, line in lines.items():
+        if not re.fullmatch(r'#[a-fA-F0-9]{6}', line['color']):
+            raise ValueError(f'Invalid line color: {key}')
+
+    def validate_leg(leg):
+        for key in ('fromStation', 'toStation'):
+            if leg[key] not in stations or ('line' in leg and stations[leg[key]]['line'] != leg['line']):
+                raise ValueError(f'Invalid station or line for {leg[key]}: {leg}')
+        if type(leg['minutes']) is not int or leg['minutes'] <= 0:
+            raise ValueError(f'Invalid minutes: {leg}')
+
+    def validate_access(data, destination):
+        if data and (not data.get('source') or not any(data.get(key) for key in ('exit', 'elevator', 'escalator'))):
+            raise ValueError(f'Arrival access needs a verified instruction and source: {destination}')
+
+    def validate_route(route, destination):
+        if any(not re.fullmatch(r'[a-z0-9_-]+', key) for key in (route['from'], destination)):
+            raise ValueError(f'Invalid endpoints: {route["from"]} -> {destination}')
+        legs = route.get('legs', [])
+        for leg in legs:
+            validate_leg(leg)
+        validate_access(route.get('arrivalAccess'), destination)
+        if type(route['total']) is not int or route['total'] <= 0 or sum(leg['minutes'] for leg in legs) > route['total']:
+            raise ValueError(f'Invalid route duration: {route["from"]} -> {destination}')
+
+    for route in data.get('routes', []):
+        validate_route(route, route['to'])
+    for edge in data.get('connections', []):
+        validate_leg(edge)
+        if 'line' in edge and (type(edge.get('wait')) is not int or edge['wait'] < 0):
+            raise ValueError(f'Invalid service wait time: {edge}')
+        if 'line' not in edge and not edge.get('walk'):
+            raise ValueError(f'Transfer missing directions: {edge}')
+    for entries in data.get('access', {}).values():
+        for entry in entries:
+            if entry['station'] not in stations or any(type(entry[key]) is not int or entry[key] <= 0 for key in ('in', 'out') if key in entry):
+                raise ValueError(f'Invalid station access: {entry}')
+            validate_access(entry.get('arrivalAccess'), entry['station'])
+    for stay in data.get('stays', []):
+        if places[stay['place']]['kind'] != 'stay' or date.fromisoformat(stay['checkIn']) >= date.fromisoformat(stay['checkOut']):
+            raise ValueError(f'Invalid stay: {stay["place"]}')
+    for segment in data.get('flights', []):
+        departure = datetime.fromisoformat(segment['departure']['at'])
+        arrival = datetime.fromisoformat(segment['arrival']['at'])
+        if departure.utcoffset() is None or arrival.utcoffset() is None or departure >= arrival:
+            raise ValueError(f'Invalid flight dates or offsets: {segment["number"]}')
+    for day in data['days']:
+        if day.get('origin') and day['origin'] not in places:
+            raise ValueError(f'Unknown origin: {day["origin"]}')
+        for item in day['items']:
+            place = places[item['place']]
+            for alternative in item.get('alternatives', []):
+                if alternative == item['place'] or places[alternative]['kind'] != 'food' or place['kind'] != 'food':
+                    raise ValueError(f'Invalid restaurant candidate: {alternative}')
+            if 'reservation' in item:
+                reservation = item['reservation']
+                if (place['kind'] != 'food' or not isinstance(reservation, dict)
+                        or reservation.get('status') not in RESERVATION_LABELS):
+                    raise ValueError(f'Invalid restaurant reservation: {item["place"]}')
+                party = reservation.get('partySize')
+                if party is not None and (type(party) is not int or party < 1):
+                    raise ValueError(f'Invalid reservation party size: {item["place"]}')
+            transport = item.get('transport')
+            if transport:
+                if transport['from'] not in places:
+                    raise ValueError(f'Unknown transport origin: {transport["from"]}')
+                validate_route(transport, item['place'])
+            departure = item.get('departure')
+            if departure and (departure['from'] not in places or clock(departure['at']) is None):
+                raise ValueError(f'Invalid departure: {item["place"]}')
+            if 'arrivalBuffer' in item and (type(item['arrivalBuffer']) is not int or item['arrivalBuffer'] < 0):
+                raise ValueError(f'Invalid arrival buffer: {item["place"]}')
+
+
+def panel_id(day):
+    return f'day-{day}'
+
+
+def source_links(records):
+    links = {}
+    for record in records:
+        if record.get('source'):
+            links.setdefault(record['source'], record.get('name') or record.get('label') or '查證連結')
+        for label, url in record.get('sources', {}).items():
+            if url:
+                links.setdefault(url, label)
+    return links
+
+
+def render_sources(groups, heading='查證資料'):
+    seen = set()
+    sections = []
+    for title, sources in groups:
+        links = []
+        for url, label in sources.items():
+            if url and url not in seen:
+                seen.add(url)
+                links.append(f'<li>{external(url, label, "source-link")}</li>')
+        if links:
+            sections.append(f'<section><h3>{title}</h3><ul>{"".join(links)}</ul></section>')
+    if not sections:
+        return ''
+    return (f'<details class="trip-sources"><summary>{heading}</summary>'
+            f'<div class="source-groups">{"".join(sections)}</div></details>')
+
+
+def render_day(day, data, cards, planner, flights, stays):
+    day_date = date.fromisoformat(day['date'])
+    panel = panel_id(day['date'])
+    previous = day.get('origin')
+    previous_end = day.get('ready')
+    items, map_points, jumps, appointments = [], [], [], []
+    transport_sources = {}
+    map_id = f'map-{panel}'
+    number = 0
+    if previous:
+        map_points.append((previous, '', False))
+    for index, item in enumerate(day['items'], start=1):
+        key = item['place']
+        place = cards.places[key]
+        kind = place['kind']
+        anchor = f'{panel}-stop-{index}'
+        if kind != 'stay':
+            number += 1
+        label = '' if kind == 'stay' else str(number)
+        title = item.get('operation') or place['name']
+        start = item.get('start')
+        when = f'<time>{escape(start)}</time>' if clock(start) is not None else f'<span class="agenda-time">{escape(start or "待安排")}</span>'
+        jumps.append(f'<li><a href="#{anchor}">{when}<span>{escape(title)}</span></a></li>')
+        appointment = item.get('appointment')
+        if not appointment and item.get('reservation', {}).get('status') == 'confirmed':
+            appointment = {'label': f'{title}・{RESERVATION_LABELS["confirmed"]}'}
+        if appointment:
+            time = appointment.get('time', start)
+            appointment_label = appointment.get('label', title)
+            html = f'<span>{escape(time)}</span>' if time else ''
+            appointments.append(f'<li><a href="#{anchor}">{html}<strong>{escape(appointment_label)}</strong></a></li>')
+        route_html = ''
+        luggage = item.get('luggage', False)
+        if previous != key and (previous or day.get('originRequired')):
+            route = planner.resolve(previous, item, day_date, previous_end, luggage)
+            route_html = cards.transport(previous, key, route, transport_sources)
+        if kind == 'food':
+            candidates = [key, *item.get('alternatives', [])]
+            count = len(candidates)
+            controls = ''
+            if count > 1:
+                controls = f'''
+                  <div class="meal-controls">
+                    <button type="button" data-meal-shift="-1" aria-label="上一間餐廳">← 上一間</button>
+                    <span aria-live="polite" data-meal-count>1 / {count}</span>
+                    <button type="button" data-meal-shift="1" aria-label="下一間餐廳">下一間 →</button>
+                  </div>'''
+            meal_label = item.get('mealLabel') or (f'{count} 間餐廳' if count > 1 else '')
+            heading = escape(' · '.join(filter(None, (timing(item), meal_label))))
+            grid = ''.join(cards.activity(candidate, item, label if not offset else f'{label}-{offset}',
+                                          day_date, alternative=bool(offset))
+                           for offset, candidate in enumerate(candidates))
+            items.append(f'''
+              <section id="{anchor}" class="meal-section itinerary-stop" data-kind="food">
+                <h3 class="meal-heading">{heading}</h3>{controls}
+                <div class="meal-grid{' single-meal' if count == 1 else ''}">{grid}</div>
+                {route_html}
+              </section>''')
+            map_points.append((key, label, False))
+            map_points.extend((candidate, f'{label}-{offset}', True) for offset, candidate in enumerate(candidates[1:], start=1))
+        else:
+            items.append(cards.activity(key, item, label, day_date, anchor, route=route_html))
+            map_points.append((key, label, False))
+        previous, previous_end = key, item.get('end')
+    unplaced = [f'{cards.places[item["place"]]["name"]} · {item["reason"]}' for item in day.get('unplaced', [])]
+    unplaced_html = f'<section class="card"><h3>日期待安排</h3>{notes(unplaced)}</section>' if unplaced else ''
+    day_flights, day_stays = [], []
+    if day['date'] not in (data['days'][0]['date'], data['days'][-1]['date']):
+        day_flights = [segment for segment in flights if day['date'] in (
+            segment['departure']['at'][:10], segment['arrival']['at'][:10])]
+        day_stays = [booking for booking in stays if day['date'] in (booking['checkIn'], booking['checkOut'])
+                     or (day.get('showStays') and booking['checkIn'] < day['date'] < booking['checkOut'])]
+    day_stay_html = ''.join(cards.stay(booking) for booking in day_stays)
+    day_flight_cards = ''.join(flight(segment) for segment in day_flights)
+    flight_html = f'<div class="overview-flights">{day_flight_cards}</div>' if day_flight_cards else ''
+
+    place_keys = [key for key, _, _ in map_points]
+    place_keys.extend(booking['place'] for booking in day_stays)
+    place_keys.extend(item['place'] for item in day.get('unplaced', []))
+    if day.get('scheduleSource'):
+        transport_sources.setdefault(day['scheduleSource'], '本日班次')
+    sources = render_sources((
+        ('地點與營業時間', source_links(cards.places[key] for key in dict.fromkeys(place_keys))),
+        ('交通與出口', transport_sources),
+        ('當日補充資料', source_links([day, *day_flights, *day_stays])),
+    ), '本日查證資料')
+    map_html = ''
+    if map_points:
+        map_html = f'''
+          <section class="daily-map" aria-labelledby="map-title-{panel}">
+            <h3 id="map-title-{panel}">本日路線地圖</h3>
+            <p class="map-status" role="status"></p>
+            <button class="btn map-load" type="button" data-map-day="{panel}" aria-controls="{map_id}" hidden>重試載入地圖</button>
+            <div id="{map_id}" class="route-map" hidden></div>
+            <div class="map-legend"><span>住宿</span><span>餐廳</span><span>購物</span><span>景點</span><span>一般地點</span></div>
+            <p>虛線表示行程順序。{escape(data.get('mapChecked', ''))}</p>
+          </section>'''
+    shortcuts = ''.join(jumps)
+    if map_html:
+        shortcuts += f'<li><a href="#map-title-{panel}">本日路線地圖 ↓</a></li>'
+    agenda = f'<details class="agenda"><summary>本日行程速覽</summary><ol>{shortcuts}</ol></details>' if shortcuts else ''
+    fixed = ('<section class="appointments"><h3>本日固定安排</h3><ul>'
+             + ''.join(appointments) + '</ul></section>') if appointments else ''
+    return f'''
+      <section class="panel" id="{panel}" data-date="{day['date']}" hidden>
+        <div class="dayhead"><h2>{short_date(day_date)}｜{escape(day['title'])}</h2></div>
+        <p class="day-reason">{escape(day.get('why', ''))}</p>
+        {fixed}{notes(day.get('notices'), 'day-stay')}{flight_html}{day_stay_html}{agenda}
+        <div class="itinerary-list">{"".join(items) or '<p>行程待安排</p>'}{unplaced_html}</div>
+        {map_html}{sources}
+      </section>''', map_points
+
+
+def map_payload(data, cards, points):
+    coords = data.get('mapPoints', {})
+    if data.get('coordinates'):
+        coords = {**read_json(DATA_DIR, data['coordinates'])['points'], **coords}
+    result = {}
+    for day, entries in points.items():
+        result[day] = []
+        for key, label, alternative in entries:
+            place = cards.places[key]
+            coord = coords.get(key, {})
+            lat, lon = coord.get('lat'), coord.get('lon')
+            position = None
+            if (not coord.get('missing') and type(lat) in (int, float) and type(lon) in (int, float)
+                    and -90 <= lat <= 90 and -180 <= lon <= 180):
+                position = [lat, lon]
+            result[day].append(dict(key=key, label=label, alternative=alternative, name=place['name'],
+                                    kind=place['kind'], url=cards.place_url(place), position=position))
+    return json.dumps(dict(timezone=data['timezone'], maps=result), ensure_ascii=False).replace('<', r'\u003c')
+
+
+def overview(data, cards, flights, stays):
+    flight_html = ''.join(flight(segment) for segment in flights) or '<p>航班資料未提供</p>'
+    stay_html = ''.join(cards.stay(booking) for booking in stays) or '<p>住宿資料未提供</p>'
+    summaries, reservation_notices = [], []
+    for day in data['days']:
+        when = short_date(date.fromisoformat(day['date']))
+        for item in day['items']:
+            status = item.get('reservation', {}).get('status')
+            if status in ('confirmed', 'pending'):
+                name = cards.places[item['place']]['name']
+                reservation_notices.append(' '.join(filter(None, (when, item.get('start'), name, RESERVATION_LABELS[status]))))
+        key_activities = [cards.places[item['place']]['name'] for item in day['items']
+                          if cards.places[item['place']]['kind'] != 'stay']
+        summary = day.get('summary') or '、'.join(key_activities[:2])
+        descriptions = f'<small>{escape(summary)}</small>' if summary else ''
+        summaries.append(f'''
+          <button type="button" data-open-day="{panel_id(day['date'])}">
+            <b>{when}</b><span>{escape(day['title'])}</span>{descriptions}
+            <span class="summary-arrow" aria-hidden="true">→</span>
+          </button>''')
+    trip_notices = data.get('notices') or []
+    if isinstance(trip_notices, str):
+        trip_notices = [trip_notices]
+    conditions = notes(reservation_notices + trip_notices, 'trip-notices') or '<p>目前沒有補充事項。</p>'
+    extras = template(data['extras']) if data.get('extras') else ''
+    lodging_places = [cards.places[booking['place']] for booking in stays]
+    sources = render_sources((
+        ('航班與住宿', source_links([*flights, *stays, *lodging_places])),
+        ('旅程補充資料', source_links([data])),
+    ))
+    return f'''
+      <section class="panel active" id="overview">
+        <h2 class="section-title">往返航班</h2><div class="overview-flights">{flight_html}</div>
+        <h2 class="section-title">住宿</h2>{stay_html}
+        <h2 class="section-title">每日摘要</h2><div class="day-summary">{"".join(summaries)}</div>
+        <h2 class="section-title">注意事項</h2>{conditions}{extras}{sources}
+      </section>'''
+
+
+def required_places(data, cards):
+    schedule = {}
+    for day in data['days']:
+        for index, item in enumerate(day['items'], start=1):
+            schedule.setdefault(item['place'], []).append((day['date'], index))
+    items, places = [], []
+    for key, place in cards.places.items():
+        if not place.get('required'):
+            continue
+        places.append(place)
+        date_links = ''.join(f'<button type="button" class="btn" data-open-day="{panel_id(when)}" '
+                             f'data-stop="{panel_id(when)}-stop-{index}">{short_date(date.fromisoformat(when))}</button>'
+                             for when, index in schedule.get(key, [])) or '<span>尚未排入日程</span>'
+        items.append(f'''
+          <article class="card"><div class="place-heading"><div>
+            <h3>{escape(place['name'])}</h3>{cards.local_name(place)}</div>{cards.place_navigation(place)}</div>
+            <div class="actions">{date_links}</div>
+            {cards.address(place)}
+          </article>''')
+    sources = render_sources((('地點與營業時間', source_links(places)),))
+    return ('<section class="panel" id="places" hidden><h2 class="section-title">指定地點</h2>'
+            + (''.join(items) or '<p>目前沒有指定地點。</p>') + sources + '</section>')
+
+
+def render_trip(trip):
+    data = load(trip)
+    validate(trip, data)
+    cards = Cards(data, trip['country'])
+    planner = RoutePlanner(data)
+    flights, stays = data.get('flights', []), data.get('stays', [])
+    rendered_days = []
+    map_entries = {}
+    tabs = [('overview', '總覽', '總覽')]
+    for day in data['days']:
+        key = panel_id(day['date'])
+        when = short_date(date.fromisoformat(day['date']))
+        title = escape(day['title'])
+        tabs.append((key, f'{when} {title.split("・")[0]}', f'{when} {title}'))
+        html, map_entries[key] = render_day(day, data, cards, planner, flights, stays)
+        rendered_days.append(html)
+    tabs.append(('places', '指定地點', '指定地點'))
+    tab_html = '\n'.join(f'<button class="tab" type="button" data-day="{key}" aria-controls="{key}" '
+                         f'aria-pressed="{str(key == "overview").lower()}">{label}</button>' for key, label, _ in tabs)
+    options = '\n'.join(f'<option value="{key}">{label}</option>' for key, _, label in tabs)
+    date_range = f'{trip["startDate"].replace("-", "/")}–{trip["endDate"].replace("-", "/")}'
+    title = escape(data.get('title', f'{trip["city"]} {len(data["days"])} 日行程'))
+    checked = f'資料查核日 {escape(data["checked"])} · ' if data.get('checked') else ''
+    footer = f'<p>{checked}時間依各地當地時間 · 交通時間為預估</p>'
+    values = {
+        'TITLE': title, 'DATES': date_range, 'NAV': NAV_PLACEHOLDER, 'TABS': tab_html, 'OPTIONS': options,
+        'OVERVIEW': overview(data, cards, flights, stays), 'DAYS': '\n'.join(rendered_days),
+        'PLACES': required_places(data, cards), 'FOOTER': footer, 'PAYLOAD': map_payload(data, cards, map_entries),
+    }
+    html = re.sub(r'\{\{([A-Z]+)\}\}', lambda match: values[match[1]], template('trip.html'))
+    return '\n'.join(line.rstrip() for line in html.splitlines()) + '\n'

@@ -1,752 +1,94 @@
 {
   "timezone": "Asia/Tokyo",
-  "checked": "2026-11-13",
-  "sources": {
-    "jr": "https://www.jreast.co.jp/press/2016/20160402.pdf",
-    "metro": "https://www.tokyometro.jp/lang_en/station/index.html",
-    "keisei": "https://www.keisei.co.jp/keisei/quality/image/youran2023.pdf",
-    "tokyu": "https://www.tokyu.co.jp/global/railway/line/mg/",
-    "yuri": "https://www.yurikamome.co.jp/route_guidance/",
-    "mm": "https://www.mm21railway.co.jp/station/basyamichi/index.html",
-    "tobu": "https://www.tobu.co.jp/railway/guide/route/",
-    "fuji": "https://www.fujikyu-railway.jp/fujikaiyuu/",
-    "bus": "https://transfer-cloud.navitime.biz/5931bus/courses?busstop=00020451"
-  },
-  "lines": {
-    "JK": {
-      "name": "JR 京濱東北線",
-      "color": "#00b2e5",
-      "source": "https://www.jreast.co.jp/press/2016/20160402.pdf"
-    },
-    "JA": {
-      "name": "JR 埼京線",
-      "color": "#00a46a",
-      "source": "https://www.jreast.co.jp/press/2016/20160402.pdf"
-    },
-    "JY": {
-      "name": "JR 山手線",
-      "color": "#80c241",
-      "source": "https://www.jreast.co.jp/press/2016/20160402.pdf"
-    },
-    "JU": {
-      "name": "JR 宇都宮線／高崎線",
-      "color": "#f68b1e",
-      "source": "https://www.jreast.co.jp/press/2016/20160402.pdf"
-    },
-    "JS": {
-      "name": "JR 湘南新宿線",
-      "color": "#e21f26",
-      "source": "https://www.jreast.co.jp/press/2016/20160402.pdf"
-    },
-    "JB": {
-      "name": "JR 中央・總武線各站停車",
-      "color": "#ffd400",
-      "source": "https://www.jreast.co.jp/press/2016/20160402.pdf"
-    },
-    "G": {
-      "name": "銀座線",
-      "color": "#f39700",
-      "source": "https://www.tokyometro.jp/lang_en/station/index.html"
-    },
-    "H": {
-      "name": "日比谷線",
-      "color": "#b5b5ac",
-      "source": "https://www.tokyometro.jp/lang_en/station/index.html"
-    },
-    "C": {
-      "name": "千代田線",
-      "color": "#00a650",
-      "source": "https://www.tokyometro.jp/lang_en/station/index.html"
-    },
-    "N": {
-      "name": "南北線",
-      "color": "#00ada9",
-      "source": "https://www.tokyometro.jp/lang_en/station/index.html"
-    },
-    "M": {
-      "name": "丸之內線",
-      "color": "#e60012",
-      "source": "https://www.tokyometro.jp/lang_en/station/index.html"
-    },
-    "KS": {
-      "name": "京成線",
-      "color": "#005aaa",
-      "source": "https://www.keisei.co.jp/keisei/quality/image/youran2023.pdf"
-    },
-    "MG": {
-      "name": "東急目黑線",
-      "color": "#009cd2",
-      "source": "https://www.tokyu.co.jp/global/railway/line/mg/"
-    },
-    "U": {
-      "name": "百合海鷗線",
-      "color": "#00a7db",
-      "source": "https://www.yurikamome.co.jp/route_guidance/"
-    },
-    "MM": {
-      "name": "港未來線",
-      "color": "#0b2972",
-      "source": "https://www.mm21railway.co.jp/station/basyamichi/index.html"
-    },
-    "TS": {
-      "name": "東武晴空塔線／大師線",
-      "color": "#0098d8",
-      "source": "https://www.tobu.co.jp/railway/guide/route/"
-    },
-    "TX": {
-      "name": "筑波快線",
-      "color": "#173f70",
-      "source": "https://www.tokyometro.jp/lang_en/station/index.html"
-    },
-    "BUS": {
-      "name": "國際興業巴士 赤27",
-      "color": "#26813c",
-      "source": "https://transfer-cloud.navitime.biz/5931bus/courses?busstop=00020451"
-    }
-  },
-  "stations": {
-    "JK38": {
-      "name": "赤羽",
-      "local": "赤羽",
-      "line": "JK",
-      "english": "Akabane",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JK32": {
-      "name": "日暮里",
-      "local": "日暮里",
-      "line": "JK",
-      "english": "Nippori",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JK30": {
-      "name": "上野",
-      "local": "上野",
-      "line": "JK",
-      "english": "Ueno",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JK24": {
-      "name": "新橋",
-      "local": "新橋",
-      "line": "JK",
-      "english": "Shimbashi",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JK23": {
-      "name": "濱松町",
-      "local": "浜松町",
-      "line": "JK",
-      "english": "Hamamatsucho",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JK36": {
-      "name": "王子",
-      "local": "王子",
-      "line": "JK",
-      "english": "Oji",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JA15": {
-      "name": "赤羽",
-      "local": "赤羽",
-      "line": "JA",
-      "english": "Akabane",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JA12": {
-      "name": "池袋",
-      "local": "池袋",
-      "line": "JA",
-      "english": "Ikebukuro",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JA13": {
-      "name": "板橋",
-      "local": "板橋",
-      "line": "JA",
-      "english": "Itabashi",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JA14": {
-      "name": "十條",
-      "local": "十条",
-      "line": "JA",
-      "english": "Jujo",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JA11": {
-      "name": "新宿",
-      "local": "新宿",
-      "line": "JA",
-      "english": "Shinjuku",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JA10": {
-      "name": "澀谷",
-      "local": "渋谷",
-      "line": "JA",
-      "english": "Shibuya",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JA09": {
-      "name": "惠比壽",
-      "local": "恵比寿",
-      "line": "JA",
-      "english": "Ebisu",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JU04": {
-      "name": "赤羽",
-      "local": "赤羽",
-      "line": "JU",
-      "english": "Akabane",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JU02": {
-      "name": "上野",
-      "local": "上野",
-      "line": "JU",
-      "english": "Ueno",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JS22": {
-      "name": "赤羽",
-      "local": "赤羽",
-      "line": "JS",
-      "english": "Akabane",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JS13": {
-      "name": "橫濱",
-      "local": "横浜",
-      "line": "JS",
-      "english": "Yokohama",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JY17": {
-      "name": "新宿",
-      "local": "新宿",
-      "line": "JY",
-      "english": "Shinjuku",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JY18": {
-      "name": "代代木",
-      "local": "代々木",
-      "line": "JY",
-      "english": "Yoyogi",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JY19": {
-      "name": "原宿",
-      "local": "原宿",
-      "line": "JY",
-      "english": "Harajuku",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JY20": {
-      "name": "澀谷",
-      "local": "渋谷",
-      "line": "JY",
-      "english": "Shibuya",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JY21": {
-      "name": "惠比壽",
-      "local": "恵比寿",
-      "line": "JY",
-      "english": "Ebisu",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JY22": {
-      "name": "目黑",
-      "local": "目黒",
-      "line": "JY",
-      "english": "Meguro",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JB10": {
-      "name": "新宿",
-      "local": "新宿",
-      "line": "JB",
-      "english": "Shinjuku",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JB16": {
-      "name": "飯田橋",
-      "local": "飯田橋",
-      "line": "JB",
-      "english": "Iidabashi",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "JB17": {
-      "name": "水道橋",
-      "local": "水道橋",
-      "line": "JB",
-      "english": "Suidobashi",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "G16": {
-      "name": "上野",
-      "local": "上野",
-      "line": "G",
-      "english": "Ueno",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "G19": {
-      "name": "淺草",
-      "local": "浅草",
-      "line": "G",
-      "english": "Asakusa",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "G18": {
-      "name": "田原町",
-      "local": "田原町",
-      "line": "G",
-      "english": "Tawaramachi",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "G08": {
-      "name": "新橋",
-      "local": "新橋",
-      "line": "G",
-      "english": "Shimbashi",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "H18": {
-      "name": "上野",
-      "local": "上野",
-      "line": "H",
-      "english": "Ueno",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "H04": {
-      "name": "六本木",
-      "local": "六本木",
-      "line": "H",
-      "english": "Roppongi",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "H22": {
-      "name": "北千住",
-      "local": "北千住",
-      "line": "H",
-      "english": "Kita-senju",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "H14": {
-      "name": "人形町",
-      "local": "人形町",
-      "line": "H",
-      "english": "Ningyocho",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "H11": {
-      "name": "築地",
-      "local": "築地",
-      "line": "H",
-      "english": "Tsukiji",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "H09": {
-      "name": "銀座",
-      "local": "銀座",
-      "line": "H",
-      "english": "Ginza",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "C19": {
-      "name": "綾瀨",
-      "local": "綾瀬",
-      "line": "C",
-      "english": "Ayase",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "C18": {
-      "name": "北千住",
-      "local": "北千住",
-      "line": "C",
-      "english": "Kita-senju",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "C04": {
-      "name": "表參道",
-      "local": "表参道",
-      "line": "C",
-      "english": "Omote-sando",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "N16": {
-      "name": "王子",
-      "local": "王子",
-      "line": "N",
-      "english": "Oji",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "N10": {
-      "name": "飯田橋",
-      "local": "飯田橋",
-      "line": "N",
-      "english": "Iidabashi",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "N19": {
-      "name": "赤羽岩淵",
-      "local": "赤羽岩淵",
-      "line": "N",
-      "english": "Akabane-iwabuchi",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "N01": {
-      "name": "目黑",
-      "local": "目黒",
-      "line": "N",
-      "english": "Meguro",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "M17": {
-      "name": "東京",
-      "local": "東京",
-      "line": "M",
-      "english": "Tokyo",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "M16": {
-      "name": "銀座",
-      "local": "銀座",
-      "line": "M",
-      "english": "Ginza",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "KS02": {
-      "name": "日暮里",
-      "local": "日暮里",
-      "line": "KS",
-      "english": "Nippori",
-      "nameSource": "https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "KS09": {
-      "name": "青砥",
-      "local": "青砥",
-      "line": "KS",
-      "english": "Aoto",
-      "nameSource": "https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "KS48": {
-      "name": "四木",
-      "local": "四ツ木",
-      "line": "KS",
-      "english": "Yotsugi",
-      "nameSource": "https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "KS50": {
-      "name": "京成高砂",
-      "local": "京成高砂",
-      "line": "KS",
-      "english": "Keisei Takasago",
-      "nameSource": "https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "KS51": {
-      "name": "柴又",
-      "local": "柴又",
-      "line": "KS",
-      "english": "Shibamata",
-      "nameSource": "https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "KS41": {
-      "name": "成田機場 T2・T3",
-      "local": "空港第2ビル",
-      "line": "KS",
-      "english": "Narita Airport Terminal 2/3",
-      "nameSource": "https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "KS42": {
-      "name": "成田機場 T1",
-      "local": "成田空港",
-      "line": "KS",
-      "english": "Narita Airport Terminal 1",
-      "nameSource": "https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "MG01": {
-      "name": "目黑",
-      "local": "目黒",
-      "line": "MG",
-      "english": "Meguro",
-      "nameSource": "https://www.tokyu.co.jp/global/railway/ticket/value_ticket/other_train/",
-      "nameChecked": "2026-11-16"
-    },
-    "MG03": {
-      "name": "武藏小山",
-      "local": "武蔵小山",
-      "line": "MG",
-      "english": "Musashi-koyama",
-      "nameSource": "https://www.tokyu.co.jp/global/railway/ticket/value_ticket/other_train/",
-      "nameChecked": "2026-11-16"
-    },
-    "U01": {
-      "name": "新橋",
-      "local": "新橋",
-      "line": "U",
-      "english": "Shimbashi",
-      "nameSource": "https://www.yurikamome.co.jp/th/assets/pdf/station-timetable/required_timetable_en.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "U07": {
-      "name": "台場",
-      "local": "台場",
-      "line": "U",
-      "english": "Daiba",
-      "nameSource": "https://www.yurikamome.co.jp/th/assets/pdf/station-timetable/required_timetable_en.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "MM01": {
-      "name": "橫濱",
-      "local": "横浜",
-      "line": "MM",
-      "english": "Yokohama",
-      "nameSource": "https://www.mm21railway.co.jp/global/english/",
-      "nameChecked": "2026-11-16"
-    },
-    "MM03": {
-      "name": "港未來",
-      "local": "みなとみらい",
-      "line": "MM",
-      "english": "Minatomirai",
-      "nameSource": "https://www.mm21railway.co.jp/global/english/",
-      "nameChecked": "2026-11-16"
-    },
-    "MM04": {
-      "name": "馬車道",
-      "local": "馬車道",
-      "line": "MM",
-      "english": "Bashamichi",
-      "nameSource": "https://www.mm21railway.co.jp/global/english/",
-      "nameChecked": "2026-11-16"
-    },
-    "TS09": {
-      "name": "北千住",
-      "local": "北千住",
-      "line": "TS",
-      "english": "Kita-senju",
-      "nameSource": "https://www.tobu.co.jp/en/delay/",
-      "nameChecked": "2026-11-16"
-    },
-    "TS13": {
-      "name": "西新井",
-      "local": "西新井",
-      "line": "TS",
-      "english": "Nishiarai",
-      "nameSource": "https://www.tobu.co.jp/en/delay/",
-      "nameChecked": "2026-11-16"
-    },
-    "TS51": {
-      "name": "大師前",
-      "local": "大師前",
-      "line": "TS",
-      "english": "Daishimae",
-      "nameSource": "https://www.tobu.co.jp/en/delay/",
-      "nameChecked": "2026-11-16"
-    },
-    "TX05": {
-      "name": "北千住",
-      "local": "北千住",
-      "line": "TX",
-      "english": "Kita-senju",
-      "nameSource": "https://www.mir.co.jp/en/howto/route_map/index.html",
-      "nameChecked": "2026-11-16"
-    },
-    "TX06": {
-      "name": "青井",
-      "local": "青井",
-      "line": "TX",
-      "english": "Aoi",
-      "nameSource": "https://www.mir.co.jp/en/howto/route_map/index.html",
-      "nameChecked": "2026-11-16"
-    },
-    "G02": {
-      "name": "表參道",
-      "local": "表参道",
-      "line": "G",
-      "english": "Omote-sando",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "G01": {
-      "name": "澀谷",
-      "local": "渋谷",
-      "line": "G",
-      "english": "Shibuya",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "JK26": {
-      "name": "東京",
-      "local": "東京",
-      "line": "JK",
-      "english": "Tokyo",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "C12": {
-      "name": "新御茶之水",
-      "local": "新御茶ノ水",
-      "line": "C",
-      "english": "Shin-ochanomizu",
-      "nameSource": "https://www.tokyometro.jp/lang_en/station/index03.html",
-      "nameChecked": "2026-11-16"
-    },
-    "JB18": {
-      "name": "御茶之水",
-      "local": "御茶ノ水",
-      "line": "JB",
-      "english": "Ochanomizu",
-      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
-      "nameChecked": "2026-11-16"
-    },
-    "bus_akabane": {
-      "name": "赤羽站東口",
-      "local": "赤羽駅東口",
-      "line": "BUS",
-      "displayCode": "赤27",
-      "english": "Akabane Station East Exit",
-      "nameSource": "https://transfer-cloud.navitime.biz/5931bus/courses?busstop=00020451",
-      "nameChecked": "2026-11-16",
-      "englishNote": "輔助譯名，非已確認官方英文站牌"
-    },
-    "bus_daishi": {
-      "name": "西新井大師",
-      "local": "西新井大師",
-      "line": "BUS",
-      "displayCode": "赤27",
-      "english": "Nishiarai Daishi",
-      "nameSource": "https://transfer-cloud.navitime.biz/5931bus/courses?busstop=00020451",
-      "nameChecked": "2026-11-16",
-      "englishNote": "輔助譯名，非已確認官方英文站牌"
-    }
-  },
+  "checked": "2026-11-30",
   "places": {
     "hotel": {
       "name": "KOKO HOTEL 赤羽駅前",
       "kind": "stay",
       "address": "東京都北区赤羽西1-39-17",
-      "hours": "入住／退房時間未提供",
+      "hours": "飯店公開標準為 15:00 起入住、11:00 前退房，實際依訂房方案",
       "recommend": "赤羽站西口步行約 2 分",
       "source": "https://www.tokyotouristinfo.com/cn/detail/M0490",
-      "note": ""
+      "note": "",
+      "sources": {
+        "KOKO 赤羽站前・入住與退房": "https://travel.rakuten.co.jp/HOTEL/172058/172058_std.html",
+        "JR 赤羽站構內圖": "https://www.jreast.co.jp/estation/stations/34.html"
+      }
     },
     "narita_t1": {
       "name": "成田機場 T1",
       "kind": "other",
-      "address": "",
-      "hours": "營業／開放時間待確認",
+      "address": "千葉県成田市三里塚字御料牧場1-1 成田国際空港 第1ターミナル",
+      "hours": "1F 國際線抵達區與 B1 鐵路層可 24 小時使用",
       "recommend": "",
-      "source": "",
-      "note": "18:30 TR874 抵達；入境與領行李預留 75 分鐘。"
+      "source": "https://www.narita-airport.jp/ja/access/early-morning/",
+      "note": "18:30 TR874 抵達；入境與領行李預留 75 分鐘。",
+      "mapName": "成田国際空港 第1ターミナル",
+      "sources": {
+        "成田機場第一航廈地址": "https://www.narita-airport.jp/files/ae4f0e5a9c5c19b9dc628dbe07c98593fa26254dd44316c8f9f79ad3d92b425a"
+      }
     },
     "narita_t2": {
       "name": "成田機場 T2",
       "kind": "other",
-      "address": "",
-      "hours": "營業／開放時間待確認",
+      "address": "千葉県成田市古込字古込1-1 成田国際空港 第2ターミナル",
+      "hours": "3F 國際線出境大廳 05:00–24:00，航空公司報到依航班",
       "recommend": "",
-      "source": "",
-      "note": "20:10 JX805 起飛；以 17:15 前到機場為目標，預留報到與安檢。"
+      "source": "https://www.narita-airport.jp/ja/access/early-morning/",
+      "note": "20:10 JX805 起飛；以 17:15 前到機場為目標，預留報到與安檢。",
+      "mapName": "成田国際空港 第2ターミナル",
+      "sources": {
+        "京成空港第 2 大樓站與航廈位置": "https://www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php"
+      }
     },
     "asakusa_temple": {
       "name": "淺草寺・雷門",
       "kind": "spot",
       "address": "東京都台東区浅草2-3-1",
-      "hours": "營業／開放時間待確認",
-      "recommend": "雷門、仲見世與羽子板市；市集確切 2026 時段待確認",
-      "source": "https://www.senso-ji.jp/",
-      "note": ""
+      "hours": "本堂 06:30–17:00（10 月至翌年 3 月）。12/19 毽子板市集 09:00–19:00。",
+      "recommend": "雷門、仲見世與境內的江戶押繪毽子板攤位",
+      "source": "https://www.senso-ji.jp/access/",
+      "note": "",
+      "sources": {
+        "2026 淺草寺毽子板市集": "https://www.gotokyo.org/jp/spot/ev152/index.html"
+      }
     },
     "chinya_asakusa": {
       "name": "ちんや 浅草本店",
       "kind": "food",
       "address": "東京都台東区花川戸2-16-1",
-      "hours": "週六 11:00–21:30；L.O.20:00",
+      "hours": "週六 11:00–21:30（L.O. 20:00），午晚連續營業",
       "recommend": "熟成和牛壽喜燒；套餐依訂位菜單選擇",
       "source": "https://chinya.co.jp/location/",
-      "note": "已透過 TableCheck 預約：12/19 12:00，2 位。用餐結束時間為預估；現址在花川戶。"
+      "note": "現址在花川戶。",
+      "required": true
     },
     "kappabashi": {
       "name": "合羽橋道具街",
       "kind": "shop",
       "address": "東京都台東区松が谷・西浅草",
-      "hours": "各店不同；以白天採買為主",
+      "hours": "商店街多數店舖約 10:00–17:00，各店時段不同。",
       "recommend": "柳宗理、SUNAO、LUCKYWOOD、日本製不鏽鋼餐具",
-      "source": "https://www.kappabashi.or.jp/",
+      "source": "https://www.kappabashi.or.jp/news/1637/",
       "note": ""
     },
     "odaiba_park": {
       "name": "台場海濱公園",
       "kind": "spot",
       "address": "東京都港区台場1丁目",
-      "hours": "營業／開放時間待確認",
-      "recommend": "海景、傍晚散步；19:00 煙火僅保留為草案，須確認 2026 公告",
-      "source": "https://www.tptc.co.jp/park/01_02",
-      "note": ""
+      "hours": "公園全年開放。12/19 彩虹煙火預定 19:00–19:05，遇強風等情況可能取消。",
+      "recommend": "傍晚看海、拍彩虹大橋，19:00 在台場海濱公園觀賞煙火",
+      "source": "https://www.tptc.co.jp/park/01_02/qa",
+      "note": "",
+      "sources": {
+        "2026 台場彩虹煙火公告": "https://www.tokyo-odaiba.net/rainbow2026/"
+      }
     },
     "uomasa": {
       "name": "うなぎ 魚政",
       "kind": "food",
       "address": "東京都葛飾区東四つ木4-14-4",
-      "hours": "11:30–14:00／17:30–21:00；午 L.O.12:30、晚 L.O.19:00；週二三休",
+      "hours": "午 11:30–14:00（L.O. 12:30），晚 17:30–21:00（L.O. 19:00），週二、三休",
       "recommend": "鰻重／國產鰻魚；種類依預約庫存選擇",
       "source": "https://unagi-uomasa.jp/tokyo/",
       "note": "完全預約制、僅網路預約；晚餐最晚預約時間18:30。"
@@ -755,64 +97,76 @@
       "name": "柴又帝釋天・參道",
       "kind": "spot",
       "address": "東京都葛飾区柴又7-10-3",
-      "hours": "營業／開放時間待確認",
+      "hours": "彫刻藝廊與邃溪園 09:00–16:00。參道店家各有營業時間。",
       "recommend": "帝釋天、參道草糰子；庭園末入場待確認",
-      "source": "https://www.taishakuten.or.jp/",
-      "note": ""
+      "source": "https://www.gotokyo.org/book/wp-content/uploads/2026/04/AO2_2604_tbf2026_low_JP.pdf",
+      "note": "",
+      "sources": {
+        "柴又帝釋天寺方": "https://www.taishakuten.or.jp/"
+      }
     },
     "tokyo_midtown": {
       "name": "東京 Midtown 聖誕燈飾",
       "kind": "spot",
       "address": "東京都港区赤坂9-7-1",
-      "hours": "營業／開放時間待確認",
-      "recommend": "冬季燈飾；2026 裝置、泡泡秀與時段待公告核對",
-      "source": "https://www.tokyo-midtown.com/jp/",
+      "hours": "2026 MIDWINTER LIGHTS 17:00–23:00，12/20 是泡泡演出最後一天。",
+      "recommend": "17:00 到 Midtown Garden 看光影與泡泡秀，再走同園區到晚餐店",
+      "source": "https://www.tokyo-midtown.com/jp/event/8187/",
       "note": ""
     },
     "tempura_yamanoue": {
       "name": "てんぷら山の上 Roppongi",
       "kind": "food",
       "address": "東京都港区赤坂9-7-4 ガーデンテラス3F",
-      "hours": "週日官網舊版頁列 11:00–21:00 L.O.；現行晚餐 L.O.須向店確認",
+      "hours": "週日午餐 11:00–15:30（L.O. 14:30），晚餐 16:00–23:00（L.O. 21:00）。",
       "recommend": "季節天婦羅套餐；預算約 ¥25,000／人為使用者草案",
-      "source": "https://www.yamanoue-hotel.co.jp/tempurayamanoue/roppongi/map.html",
-      "note": "主選未訂位；與 Midtown 同棟區域，避免另跨區吃飯。"
+      "source": "https://www.tokyo-midtown.com/jp/shops/info/morning-night/",
+      "note": "與 Midtown 同棟區域，避免另跨區吃飯。",
+      "sources": {
+        "山之上天婦羅六本木店家頁": "https://www.yamanoue-hotel.co.jp/tempurayamanoue/roppongi/map.html"
+      }
     },
     "iruca_roppongi": {
       "name": "入鹿TOKYO",
       "kind": "food",
-      "address": "東京都港区六本木4-12-12",
-      "hours": "當日營業與 L.O.待確認",
+      "address": "東京都港区六本木4-12-12 穂高ビル1F",
+      "hours": "食べログ列週日 11:00–20:00（L.O. 19:40），週一休。店方未查到近期公告，時段待核對。",
       "recommend": "醬油拉麵（使用者指定品項）",
-      "source": "https://guide.michelin.com/en/tokyo-region/tokyo/restaurant/iruca-tokyo",
-      "note": "六本木晚餐備選，取代原本第二次跨區前往六本木。"
+      "source": "https://tabelog.com/tokyo/A1307/A130701/13264260/",
+      "note": "六本木晚餐備選，取代原本第二次跨區前往六本木。",
+      "sources": {
+        "入鹿 TOKYO 店家公告": "https://www.instagram.com/malbo4649/"
+      }
     },
     "keyakizaka": {
       "name": "六本木 Hills 櫸坂",
       "kind": "spot",
       "address": "東京都港区六本木6丁目",
-      "hours": "營業／開放時間待確認",
-      "recommend": "櫸坂燈飾；2026 點燈時間待核對",
-      "source": "https://www.roppongihills.com/",
+      "hours": "2026 櫸坂燈飾 17:00–22:00（11/5–12/25）。",
+      "recommend": "沿六本木櫸坂拍燈飾與東京鐵塔",
+      "source": "https://www.roppongihills.com/sp/christmashills/102/",
       "note": ""
     },
     "nishiarai_daishi": {
       "name": "西新井大師・熊手市",
       "kind": "spot",
       "address": "東京都足立区西新井1-15-1",
-      "hours": "營業／開放時間待確認",
-      "recommend": "歲末參拜、熊手與草糰子；市集攤位時間待確認",
-      "source": "https://www.nishiaraidaishi.or.jp/",
-      "note": ""
+      "hours": "境內 06:00–20:00，本堂 08:00–18:00。12/21 熊手市 09:00 至約 20:00。",
+      "recommend": "歲末參拜、看開運熊手、買參道草糰子",
+      "source": "https://www.nishiaraidaishi.or.jp/event-seasons/",
+      "note": "",
+      "sources": {
+        "西新井大師參拜時間": "https://www.nishiaraidaishi.or.jp/about/"
+      }
     },
     "kitasenju_station": {
       "name": "ここのつ 北千住本店",
       "kind": "food",
       "address": "東京都足立区千住旭町43-13",
-      "hours": "平日／週六11:00–15:00、17:30–22:00；L.O.與臨休待確認",
+      "hours": "週一午餐 11:00–15:00，晚餐 17:30–22:00。官網未列 L.O.。",
       "recommend": "韭菜炒雞肝定食、雞肉定食",
-      "source": "https://kitasenju9.com/",
-      "note": "由原候選選為動線主選，尚未訂位；大はし不排為午餐。"
+      "source": "https://kitasenju9.com/menu/",
+      "note": "由原候選選為動線主選；大はし不排為午餐。"
     },
     "naps_adachi": {
       "name": "NAPS 足立店",
@@ -827,9 +181,9 @@
       "name": "東京巨蛋城燈飾",
       "kind": "spot",
       "address": "東京都文京区後楽1-3-61",
-      "hours": "營業／開放時間待確認",
-      "recommend": "冬季燈飾；不沿用往年 Snow Dome／喜拿主題為已確認資訊",
-      "source": "https://www.tokyo-dome.co.jp/",
+      "hours": "TOKYO SNOW DOME CITY 冬季燈飾 17:00–24:00（11/19–2027/2/28）。",
+      "recommend": "17:00 起看東京巨蛋城燈飾，依當晚動線前往神樂坂",
+      "source": "https://www.tokyo-dome.co.jp/illumination/",
       "note": ""
     },
     "sushi_rin": {
@@ -839,43 +193,57 @@
       "hours": "12:00–14:00（L.O.13:30）／17:30–22:30（L.O.22:00）；臨休見官方 SNS",
       "recommend": "江戶前壽司 OMAKASE；依預約選套餐",
       "source": "https://k-sushi-rin.com/information/",
-      "note": "主選未訂位；另計10%服務費。飯田橋 B3 徒步3分。"
+      "note": "另計10%服務費。飯田橋 B3 徒步3分。"
     },
     "kawaguchiko_station": {
       "name": "河口湖站",
       "kind": "other",
       "address": "山梨県南都留郡富士河口湖町船津3641",
-      "hours": "營業／開放時間待確認",
+      "hours": "改札窗口 06:40–22:10，售票窗口 06:45–19:00。",
       "recommend": "",
-      "source": "https://www.fujikyu-railway.jp/fujikaiyuu/",
-      "note": ""
+      "source": "https://www.fujikyu-railway.jp/news/info.php?no=425",
+      "note": "",
+      "required": true,
+      "sources": {
+        "河口湖站時刻表": "https://www.fujikyu-railway.jp/station/timetable.php?no=18"
+      }
     },
     "fuji_ropeway": {
       "name": "富士山全景纜車・湖畔",
       "kind": "spot",
       "address": "山梨県南都留郡富士河口湖町浅川1163-1",
-      "hours": "營業／開放時間待確認",
+      "hours": "通常 08:30 開始，12 月冬季上行末班 16:20、下行 16:40。實際依當日運行公告。",
       "recommend": "先看天候與纜車排隊；強風停駛時改湖畔散步",
-      "source": "https://www.mtfujiropeway.jp/",
-      "note": ""
+      "source": "https://www.mtfujiropeway.jp/faq/",
+      "note": "",
+      "sources": {
+        "纜車通常營業時段": "https://fujisan.ne.jp/sightseeing/1521/",
+        "纜車當日運行公告": "https://www.mtfujiropeway.jp/"
+      }
     },
     "hoto_fudo": {
       "name": "ほうとう不動 河口湖駅前店",
       "kind": "food",
       "address": "山梨県南都留郡富士河口湖町船津3631-2",
-      "hours": "觀光機關手冊列11:00–20:00（L.O.19:00），可能調整／售完提早結束",
+      "hours": "11:00 開店，售完可能提早打烊。河口湖町手冊列 20:00 關店（L.O. 19:00），食べログ列 19:00 關店，晚間時段有出入。",
       "recommend": "不動ほうとう：南瓜蔬菜味噌餺飥",
       "source": "https://www.town.fujikawaguchiko.lg.jp/upload/file/kanko/gourmet%20guide2025_J.pdf",
-      "note": "午餐安排在搭周遊巴士前。"
+      "note": "午餐安排在搭周遊巴士前。",
+      "sources": {
+        "餺飥不動河口湖站前店・營業時間對照": "https://tabelog.com/yamanashi/A1903/A190303/19004308/"
+      }
     },
     "oishi_park": {
       "name": "大石公園",
       "kind": "spot",
       "address": "山梨県南都留郡富士河口湖町大石2585",
-      "hours": "營業／開放時間待確認",
+      "hours": "公園常時開放。自然生活館冬季賣店 09:00–17:15，咖啡與霜淇淋 09:15–16:15。",
       "recommend": "北岸看富士山；巴士延誤時優先確保回程列車",
-      "source": "https://www.fujisan.ne.jp/",
-      "note": ""
+      "source": "https://fujisan.ne.jp/sightseeing/1652/",
+      "note": "",
+      "sources": {
+        "河口湖自然生活館・冬季時段": "https://www.fkchannel.jp/facility-03"
+      }
     },
     "menya_sho": {
       "name": "麺屋 翔 西新宿本店",
@@ -890,10 +258,10 @@
       "name": "ワークショップナックル 武蔵小山店",
       "kind": "shop",
       "address": "東京都品川区荏原2-18-6",
-      "hours": "營業／開放時間待確認",
+      "hours": "週五 06:00–20:00，臨休依門市公告",
       "recommend": "BURTLE AIRCRAFT 衣服、電池、風扇與充電器；先確認冬季庫存及套組相容性",
-      "source": "https://workshopknuckle.com/shopnews/monthlycampaign.html",
-      "note": "官方近期公告仍列此門市；冬季空調服庫存與營業時間須先詢問。"
+      "source": "https://workshopknuckle.com/shop/",
+      "note": "冬季空調服庫存與套組相容性可向門市確認。"
     },
     "tonkatsu_taiyo": {
       "name": "もち豚とんかつ たいよう",
@@ -908,45 +276,49 @@
       "name": "@cosme TOKYO",
       "kind": "shop",
       "address": "東京都渋谷区神宮前1-14-27",
-      "hours": "平日11:00–21:00；週末10:30–21:00",
+      "hours": "11:00–21:00；臨休依門市公告",
       "recommend": "保養、彩妝、防曬與美妝採買",
-      "source": "https://www.cosme.net/store/shop/tokyo/",
+      "source": "https://www.cosme.net/store/flagship/tokyo/",
       "note": ""
     },
     "takeshita_street": {
       "name": "原宿竹下通・可麗餅",
       "kind": "shop",
       "address": "東京都渋谷区神宮前1丁目",
-      "hours": "各店不同；SWEET BOX／Marion Crepes 當日時間待確認",
+      "hours": "SWEET BOX 10:00–21:00，Marion Crepes 竹下通店官方 LINE 列 10:00–20:00。",
       "recommend": "SWEET BOX 主選、Marion Crepes 備選；鮮奶油水果可麗餅",
-      "source": "",
-      "note": ""
+      "source": "https://www.crepes.jp/map/",
+      "note": "",
+      "sources": {
+        "Marion Crepes 原宿竹下通店": "https://page.line.me/xat.0000156147.evo"
+      }
     },
     "omotesando": {
       "name": "表參道購物・燈飾",
       "kind": "shop",
       "address": "東京都渋谷区神宮前4丁目",
-      "hours": "營業／開放時間待確認",
-      "recommend": "下午沿竹下通→表參道單向逛；2026 燈飾時段待確認",
-      "source": "",
-      "note": ""
+      "hours": "12/25 表參道 Hills 商店及咖啡 11:00–21:00、餐廳 11:00–23:00。戶外並木燈飾日落至 22:00。",
+      "recommend": "14:10–15:10 逛街購物，離開時並木燈飾尚未點亮",
+      "source": "https://www.omotesandohills.com/press_release/pdf/press_release261125.pdf",
+      "note": "",
+      "mapName": "表参道駅"
     },
     "ebisu_garden_place": {
       "name": "惠比壽花園廣場・Baccarat",
       "kind": "spot",
       "address": "東京都渋谷区恵比寿4-20",
-      "hours": "營業／開放時間待確認",
+      "hours": "Baccarat 吊燈 11:00–23:00（2026/11/14–2027/1/11，首日 17:00 起）。",
       "recommend": "水晶吊燈與冬季裝置；2026 活動檔期待確認",
-      "source": "https://gardenplace.jp/",
+      "source": "https://event.gardenplace.jp/special/2026baccarat/",
       "note": ""
     },
     "minatomirai": {
       "name": "橫濱港未來",
       "kind": "spot",
       "address": "神奈川県横浜市西区みなとみらい",
-      "hours": "營業／開放時間待確認",
+      "hours": "此站安排萬國橋與新港側戶外散步。若入館，橫濱紅磚倉庫 1 號館 10:00–19:00、2 號館 11:00–20:00，個別店舖依各自時段。",
       "recommend": "先在馬車道／新港側散步，再用餐，餐後一路往 Pacifico。",
-      "source": "",
+      "source": "https://www.welcome.city.yokohama.jp/spot/details.php?bbid=184",
       "note": ""
     },
     "araiya_bankokubashi": {
@@ -956,31 +328,35 @@
       "hours": "11:00–14:30（L.O.14:00）／17:00–22:00（L.O.21:00）；週一休",
       "recommend": "名代牛鍋／壽喜燒套餐；訂位時要求12:45前結束",
       "source": "https://www.araiya.co.jp/shop-menu/bankokubashi.html",
-      "note": "主選未訂位；會席須事先確認供餐時間，另計10%服務費。"
+      "note": "會席須事先確認供餐時間，另計10%服務費。"
     },
     "pacifico_yokohama": {
       "name": "Pacifico Yokohama 國立大廳",
       "kind": "spot",
       "address": "神奈川県横浜市西区みなとみらい1-1-1",
-      "hours": "依演唱會票券／主辦公告",
+      "hours": "12/24 午場 14:00 入場、15:00 開演，晚場 18:00 入場、19:00 開演。",
       "recommend": "FTISLAND 下午與晚上兩場",
-      "source": "https://www.pacifico.co.jp/",
-      "note": "14:00入場／15:00開演；18:00入場／19:00開演，為使用者提供安排，票券資料未提供。"
+      "source": "https://www.ftisland-official.jp/post/261006",
+      "note": "兩場之間留在會場附近，票券資料未提供。",
+      "required": true,
+      "sources": {
+        "PACIFICO 橫濱國立大廳": "https://www.pacifico.co.jp/access"
+      }
     },
     "tsukiji_market": {
       "name": "築地場外市場",
       "kind": "spot",
       "address": "東京都中央区築地4丁目",
-      "hours": "各店營業與休市不同",
+      "hours": "一般販售時段 09:00–14:00，14:00 後各店自訂時段，休息日依各店。",
       "recommend": "少量早餐，保留今半午餐食量；きつねや／鳥藤／築地すし大列候選",
-      "source": "https://www.tsukiji.or.jp/",
+      "source": "https://www.tsukiji.or.jp/calendar/",
       "note": ""
     },
     "imahan_ningyocho": {
       "name": "人形町今半 人形町本店",
       "kind": "food",
       "address": "東京都中央区日本橋人形町2-9-12",
-      "hours": "週五11:00–15:00／17:00–22:00（晚L.O.21:00）；不定休",
+      "hours": "平日 11:00–15:00、17:00–22:00。週末與國定假日 11:00–22:00（晚 L.O. 21:00）。",
       "recommend": "午間壽喜燒「上／特上」、ふわ玉御飯",
       "source": "https://restaurant.imahan.com/honten/",
       "note": "主選未訂位；官網現列人形町A2出口，A1施工，不沿用舊出口。"
@@ -989,366 +365,280 @@
       "name": "銀座購物",
       "kind": "shop",
       "address": "東京都中央区銀座",
-      "hours": "百貨／店家各異",
+      "hours": "銀座三越 10:00–20:00，11–12F 餐廳 11:00–21:00。其他百貨與店家依各自時段。",
       "recommend": "百貨、生活用品；依採購清單挑店，避免無目的繞路",
-      "source": "",
-      "note": ""
+      "source": "https://www.ginza.jp/landmark/119",
+      "note": "",
+      "mapName": "銀座四丁目交差点"
     },
     "marunouchi_nakadori": {
       "name": "丸之內仲通・KITTE",
       "kind": "spot",
-      "address": "東京都千代田区丸の内",
-      "hours": "營業／開放時間待確認",
-      "recommend": "香檳金燈飾、KITTE聖誕樹；Harry Potter主題未核實，不標為2026確定活動",
-      "source": "https://www.marunouchi.com/",
-      "note": ""
+      "address": "東京都千代田区丸の内2-7-2",
+      "hours": "12 月仲通燈飾 16:00–24:00。KITTE 商店 11:00–20:00、餐廳與咖啡 11:00–22:00。",
+      "recommend": "丸之內仲通的香檳金燈飾、KITTE 中庭的 WHITE KITTE 聖誕樹",
+      "source": "https://marunouchi.jp-kitte.jp/guide/",
+      "note": "",
+      "mapName": "KITTE 丸の内",
+      "sources": {
+        "2026 丸之內仲通點燈": "https://www.marunouchi.com/lp/brightholiday2026/illumination/marunouchi_illumination_2026.pdf",
+        "2026 WHITE KITTE 聖誕樹": "https://marunouchi.jp-kitte.jp/shop/white_kitte2026/"
+      }
     },
     "ueno_ameyoko": {
       "name": "上野・阿美橫町",
       "kind": "shop",
       "address": "東京都台東区上野6丁目",
-      "hours": "各店不同，上午10:00後採買",
+      "hours": "各店時間不同。二木菓子第一營業所 10:00–19:00，浜屋食品上野店 09:30–19:00。",
       "recommend": "伴手禮與最後採買",
-      "source": "",
+      "source": "https://www.ameyoko.net/shop/list.php?category=all&online=no",
       "note": ""
     },
     "sakura_yoshoku": {
       "name": "厳選洋食さくらい",
       "kind": "food",
       "address": "東京都文京区湯島3-40-7 受付7F",
-      "hours": "週六11:30–14:30／17:00–21:45（晚L.O.21:00）；週一休",
+      "hours": "週六午餐 11:30–14:30，晚餐 17:00–21:45（L.O. 21:00），週一休。",
       "recommend": "日式漢堡排；可選半份洋食搭配",
       "source": "https://www.yoshoku-sakurai.com/access/",
-      "note": "主選未訂位；土日午餐可能限時90分。御徒町站步行3分。"
+      "note": "土日午餐可能限時90分。御徒町站步行3分。"
     },
     "sushi_rikaku": {
       "name": "鮨りかく",
       "kind": "food",
       "address": "東京都港区東麻布2-33-4 1F",
-      "hours": "12/25 17:00 已預約，2 位",
+      "hours": "週五 17:00–22:00（17:00、19:30 兩場）；週日、週一休",
       "recommend": "主廚推薦套餐；每位須選飲品搭配。",
       "source": "https://sushi-rikaku-azabu.com/",
       "note": "",
-      "highlights": [
-        "已預約 12/25 17:00，2 位；主廚推薦套餐。",
-        "分場制，無法提前入內等候；請於預約時間前一刻到店，出示預約確認書。",
-        "兩位套餐各 40,000 日圓含稅，其中一位免費；每位另須選 11,000 日圓含稅的暢飲或茶飲搭配，或 16,500 日圓含稅的酒精飲品搭配；有無酒精選擇。",
-        "按用餐人數另收套餐未稅價的 10% 加消費稅服務費；實際金額以店家確認為準。",
-        "確認信列兩天前、前一天及當天取消費 100%；定休日不計入起算，實際期限請向招待日和確認。",
-        "避免短褲、涼鞋及濃烈香水；遲到 30 分鐘將取消並依規定收費。"
-      ]
+      "required": true
     },
-    "imahan_ginza": {
-      "name": "人形町今半 銀座店",
+    "ginza_konoha": {
+      "name": "銀座幸之羽",
+      "local": "銀座 幸の羽",
       "kind": "food",
-      "address": "東京都中央区銀座6-8-7 交詢ビル5F",
-      "hours": "午餐 11:30–15:00；12/23 13:00 暫定，訂位狀態待確認",
-      "recommend": "午間壽喜燒；套餐內容依店家現行菜單",
-      "source": "https://restaurant.imahan.com/ginza/",
-      "note": "13:00 為使用者選定的安排，尚未提供訂位完成確認。"
+      "address": "東京都中央区銀座5-5-14 JPR銀座並木通りビル 8F",
+      "hours": "午餐 11:30–15:00（L.O. 13:30），晚餐 18:00–23:00（L.O. 21:00）。年末年初休。",
+      "recommend": "近江牛搭配季節食材，已選套餐見預約詳情。",
+      "source": "https://ginza-konoha.com/access/",
+      "sources": {
+        "銀座幸之羽午餐菜單": "https://ginza-konoha.com/menu/lunch/",
+        "銀座幸之羽訂位與費用": "https://ginza-konoha.com/reservation/",
+        "招待日和優惠時段與訂位規則": "https://syotaibiyori.com/restaurant/jp_ja/detail/10104"
+      }
     }
   },
   "days": [
     {
-      "id": "d1",
       "date": "2026-12-18",
       "title": "抵達東京・赤羽",
       "why": "抵達後直接回飯店，晚餐以附近為主。",
       "items": [
         {
-          "place": "narita_t1",
-          "start": "18:30",
-          "end": "19:45",
-          "depart": null,
-          "total": 0,
-          "legs": [],
-          "walk": "",
-          "exit": "",
-          "alternatives": [],
-          "note": ""
-        },
-        {
           "place": "hotel",
           "start": "21:30",
           "end": "",
-          "depart": "19:45",
-          "total": 95,
-          "legs": [
-            {
-              "line": "KS",
-              "fromStation": "KS42",
-              "toStation": "KS02",
-              "direction": "Skyliner 往京成上野",
-              "minutes": 40
-            },
-            {
-              "line": "JK",
-              "fromStation": "JK32",
-              "toStation": "JK38",
-              "direction": "往大宮",
-              "minutes": 15
-            }
-          ],
-          "walk": "入境大廳→京成月台約10分；日暮里轉JR預留15分；赤羽出站至飯店約5分；另留候車10分。",
-          "exit": "赤羽西口；電梯連續路徑未確認",
           "alternatives": [],
           "note": "晚餐在赤羽站周邊彈性處理，店家待選。",
-          "luggage_warning": "攜行李：電梯路徑未確認"
+          "transport": {
+            "from": "narita_t1",
+            "depart": "19:45",
+            "total": 95,
+            "legs": [
+              {
+                "line": "KS",
+                "fromStation": "KS42",
+                "toStation": "KS02",
+                "direction": "Skyliner 往京成上野",
+                "minutes": 40
+              },
+              {
+                "line": "JK",
+                "fromStation": "JK32",
+                "toStation": "JK38",
+                "direction": "往大宮",
+                "minutes": 15,
+                "interchange": [
+                  "依 JR 轉乘指標走日暮里轉乘改札 · 預留 15 分"
+                ]
+              }
+            ],
+            "luggage_warning": "Skyliner 全車指定席，乘車前請確認車票與座位。",
+            "sources": {
+              "日暮里京成轉乘圖": "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/traffic/nippori.php",
+              "Skyliner 全車指定席": "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/skyliner/",
+              "JR 赤羽構內圖": "https://www.jreast.co.jp/estation/stations/34.html"
+            },
+            "approach": [
+              "入境大廳步行至京成月台 · 約 10 分",
+              "候車預留約 10 分"
+            ],
+            "arrivalWalk": [
+              "赤羽出站後步行到飯店 · 約 5 分"
+            ],
+            "arrivalAccess": {
+              "exit": "赤羽西口往飯店",
+              "elevator": "攜行李走月台電梯至南改札，再往西側出站",
+              "source": "https://www.jreast.co.jp/estation/stations/34.html"
+            }
+          },
+          "luggage": true,
+          "operation": "抵達飯店・辦理入住"
         }
+      ],
+      "origin": "narita_t1",
+      "ready": "19:45",
+      "notices": [
+        "入境與領行李預留至約 19:45。"
       ]
     },
     {
-      "id": "d2",
       "date": "2026-12-19",
       "title": "淺草・合羽橋・台場",
-      "why": "先參拜→花川戶午餐→合羽橋採買，再搭車往台場；煙火未成行仍可看夜景。",
+      "why": "上午淺草參拜與毽子板市集，中午花川戶用餐，下午合羽橋採買，傍晚到台場看夜景與煙火。",
       "items": [
         {
           "place": "asakusa_temple",
           "start": "09:00",
           "end": "11:20",
-          "depart": "08:00",
-          "total": 60,
-          "legs": [
-            {
-              "line": "JK",
-              "fromStation": "JK38",
-              "toStation": "JK30",
-              "direction": "往大船",
-              "minutes": 17
-            },
-            {
-              "line": "G",
-              "fromStation": "G16",
-              "toStation": "G19",
-              "direction": "往淺草",
-              "minutes": 5
-            }
-          ],
-          "walk": "飯店至車站5分；上野換線10分；淺草站至雷門10分；其餘候車緩衝。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "departure": {
+            "from": "hotel",
+            "at": "08:00"
+          },
+          "arrivalBuffer": 0
         },
         {
           "place": "chinya_asakusa",
           "start": "12:00",
           "end": "13:30",
-          "depart": "11:25",
-          "total": 20,
-          "legs": [],
-          "walk": "淺草寺向東北步行至花川戶2-16-1；約15–20分。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "arrivalBuffer": 15,
+          "departure": {
+            "from": "asakusa_temple",
+            "at": "11:25"
+          },
+          "reservation": {
+            "status": "confirmed",
+            "partySize": 2,
+            "channel": "TableCheck",
+            "details": ["用餐結束時間為預估。"]
+          }
         },
         {
           "place": "kappabashi",
           "start": "14:00",
           "end": "15:30",
-          "depart": "13:35",
-          "total": 25,
-          "legs": [],
-          "walk": "花川戶往西走至合羽橋道具街；約20–25分。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "departure": {
+            "from": "chinya_asakusa",
+            "at": "13:35"
+          },
+          "arrivalBuffer": 0
         },
         {
           "place": "odaiba_park",
           "start": "17:00",
           "end": "19:15",
-          "depart": "15:40",
-          "total": 75,
-          "legs": [
-            {
-              "line": "G",
-              "fromStation": "G18",
-              "toStation": "G08",
-              "direction": "往澀谷",
-              "minutes": 20
-            },
-            {
-              "line": "U",
-              "fromStation": "U01",
-              "toStation": "U07",
-              "direction": "往豐洲",
-              "minutes": 15
-            }
-          ],
-          "walk": "道具街至田原町10–15分；新橋換線10–15分；台場站至公園5分，另候車。",
-          "exit": "",
           "alternatives": [],
-          "note": "17:30–18:15 晚餐留在台場；商場餐廳待選。若煙火有舉行，提早就定位。"
+          "note": "17:30–18:15 在台場用晚餐，餐廳待選。煙火預定 19:00，晚餐後留時間找觀賞位置。",
+          "departure": {
+            "from": "kappabashi",
+            "at": "15:40"
+          },
+          "arrivalBuffer": 0,
+          "appointment": {
+            "time": "19:00",
+            "label": "台場彩虹煙火・主辦方預定"
+          }
         },
         {
           "place": "hotel",
           "start": "20:45",
           "end": "",
-          "depart": "19:30",
-          "total": 75,
-          "legs": [
-            {
-              "line": "U",
-              "fromStation": "U07",
-              "toStation": "U01",
-              "direction": "往新橋",
-              "minutes": 15
-            },
-            {
-              "line": "JK",
-              "fromStation": "JK24",
-              "toStation": "JK38",
-              "direction": "往大宮",
-              "minutes": 35
-            }
-          ],
-          "walk": "公園至台場站10分；新橋換JR10分；飯店5分，另候車。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "departure": {
+            "from": "odaiba_park",
+            "at": "19:30"
+          },
+          "arrivalBuffer": 0
         }
-      ]
+      ],
+      "origin": "hotel",
+      "ready": null
     },
     {
-      "id": "d3",
       "date": "2026-12-20",
       "title": "四木・六本木",
-      "why": "四木午餐後前往六本木；午後空檔與交通待重新規劃。",
+      "why": "四木用餐後搭京成普通車直通都營淺草線，在大門轉往六本木；午後空檔保留。",
       "items": [
         {
           "place": "uomasa",
           "start": "11:30",
           "end": "13:00",
-          "depart": "09:45",
-          "total": 85,
-          "legs": [
-            {
-              "line": "JK",
-              "fromStation": "JK38",
-              "toStation": "JK32",
-              "direction": "往大船",
-              "minutes": 15
-            },
-            {
-              "line": "KS",
-              "fromStation": "KS02",
-              "toStation": "KS09",
-              "direction": "京成本線往成田方向",
-              "minutes": 20
-            },
-            {
-              "line": "KS",
-              "fromStation": "KS09",
-              "toStation": "KS48",
-              "direction": "押上線普通車往押上",
-              "minutes": 5
-            }
-          ],
-          "walk": "飯店至車站5分；日暮里跨公司換線15分；青砥換線與候車20分；魚政步行1–5分。",
-          "exit": "",
           "alternatives": [],
-          "note": "青砥必須換成會停四ツ木的普通車；不是一站，途中經京成立石。"
+          "note": "青砥必須換成會停四ツ木的普通車；不是一站，途中經京成立石。",
+          "departure": {
+            "from": "hotel",
+            "at": "09:45"
+          },
+          "arrivalBuffer": 0
         },
         {
           "place": "tokyo_midtown",
           "start": "17:00",
           "end": "17:45",
-          "depart": "15:10",
-          "total": 100,
-          "legs": [
-            {
-              "line": "KS",
-              "fromStation": "KS51",
-              "toStation": "KS50",
-              "direction": "往京成高砂",
-              "minutes": 3
-            },
-            {
-              "line": "KS",
-              "fromStation": "KS50",
-              "toStation": "KS02",
-              "direction": "京成本線往京成上野，選停日暮里班次",
-              "minutes": 25
-            },
-            {
-              "line": "JK",
-              "fromStation": "JK32",
-              "toStation": "JK30",
-              "direction": "往大船",
-              "minutes": 5
-            },
-            {
-              "line": "H",
-              "fromStation": "H18",
-              "toStation": "H04",
-              "direction": "往中目黑",
-              "minutes": 35
-            }
-          ],
-          "walk": "柴又至車站5分；高砂、日暮里、上野合計換車候車約20分；六本木至Midtown10分。",
-          "exit": "",
           "alternatives": [],
-          "note": "",
-          "route_pending": true
+          "note": ""
         },
         {
           "place": "tempura_yamanoue",
           "start": "18:00",
           "end": "19:30",
-          "depart": "17:45",
-          "total": 10,
-          "legs": [],
-          "walk": "Midtown園區步行至Garden Terrace 3F；約5–10分。",
-          "exit": "",
+          "reservation": {"status": "unbooked"},
           "alternatives": [
             "iruca_roppongi"
           ],
-          "note": ""
+          "note": "",
+          "departure": {
+            "from": "tokyo_midtown",
+            "at": "17:45"
+          },
+          "arrivalBuffer": 0
         },
         {
           "place": "keyakizaka",
           "start": "20:00",
           "end": "20:30",
-          "depart": "19:35",
-          "total": 20,
-          "legs": [],
-          "walk": "由Midtown往六本木Hills櫸坂步行約15–20分。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "departure": {
+            "from": "tempura_yamanoue",
+            "at": "19:35"
+          },
+          "arrivalBuffer": 0
         },
         {
           "place": "hotel",
           "start": "21:45",
           "end": "",
-          "depart": "20:40",
-          "total": 65,
-          "legs": [
-            {
-              "line": "H",
-              "fromStation": "H04",
-              "toStation": "H18",
-              "direction": "往北千住",
-              "minutes": 35
-            },
-            {
-              "line": "JK",
-              "fromStation": "JK30",
-              "toStation": "JK38",
-              "direction": "往大宮",
-              "minutes": 17
-            }
-          ],
-          "walk": "櫸坂至六本木站約10分；上野換線10分；返飯店5分；視實際候車延後。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "departure": {
+            "from": "keyakizaka",
+            "at": "20:40"
+          },
+          "arrivalBuffer": 0
         }
-      ]
+      ],
+      "origin": "hotel",
+      "ready": null
     },
     {
-      "id": "d4",
       "date": "2026-12-21",
       "title": "西新井・足立採買・神樂坂",
       "why": "西新井大師→北千住午餐→NAPS，再往文京區與神樂坂，購物後留用餐緩衝。",
@@ -1357,147 +647,81 @@
           "place": "nishiarai_daishi",
           "start": "09:30",
           "end": "11:00",
-          "depart": "08:15",
-          "total": 65,
-          "legs": [
-            {
-              "line": "BUS",
-              "fromStation": "bus_akabane",
-              "toStation": "bus_daishi",
-              "direction": "環七經由西新井站方向",
-              "minutes": 40
-            }
-          ],
-          "walk": "飯店經赤羽站通道走到東口約10分；赤27候車10分；西新井大師站牌至寺院約5分。道路壅塞時可能延誤；站牌乘車處號碼待確認。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "departure": {
+            "from": "hotel",
+            "at": "08:15"
+          },
+          "arrivalBuffer": 0
         },
         {
           "place": "kitasenju_station",
           "start": "11:45",
           "end": "12:45",
-          "depart": "11:10",
-          "total": 30,
-          "legs": [
-            {
-              "line": "TS",
-              "fromStation": "TS51",
-              "toStation": "TS13",
-              "direction": "往西新井",
-              "minutes": 2
-            },
-            {
-              "line": "TS",
-              "fromStation": "TS13",
-              "toStation": "TS09",
-              "direction": "往淺草／北千住",
-              "minutes": 10
-            }
-          ],
-          "walk": "參道至車站5分；西新井轉車5–10分；北千住出站步行5分。",
-          "exit": "",
+          "reservation": {"status": "unbooked"},
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "departure": {
+            "from": "nishiarai_daishi",
+            "at": "11:10"
+          },
+          "arrivalBuffer": 0
         },
         {
           "place": "naps_adachi",
           "start": "13:30",
           "end": "15:30",
-          "depart": "12:50",
-          "total": 40,
-          "legs": [
-            {
-              "line": "TX",
-              "fromStation": "TX05",
-              "toStation": "TX06",
-              "direction": "往筑波，普通車",
-              "minutes": 3
-            }
-          ],
-          "walk": "北千住站內進TX預留10分；青井站至店約15–20分；含候車。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "departure": {
+            "from": "kitasenju_station",
+            "at": "12:50"
+          },
+          "arrivalBuffer": 0
         },
         {
           "place": "tokyo_dome_city",
           "start": "17:00",
           "end": "17:40",
-          "depart": "15:40",
-          "total": 75,
-          "legs": [
-            {
-              "line": "C",
-              "fromStation": "C19",
-              "toStation": "C12",
-              "direction": "往代代木上原",
-              "minutes": 25
-            },
-            {
-              "line": "JB",
-              "fromStation": "JB18",
-              "toStation": "JB17",
-              "direction": "往三鷹",
-              "minutes": 3
-            }
-          ],
-          "walk": "NAPS步行至綾瀨約20分；新御茶之水依JR指標站外步行至御茶之水約10分；水道橋出站至巨蛋城約5分；另候車。",
-          "exit": "",
           "alternatives": [],
-          "note": "新御茶之水→御茶之水是站外步行換車，需出Metro閘門再進JR。"
+          "note": "新御茶之水→御茶之水是站外步行換車，需出Metro閘門再進JR。",
+          "departure": {
+            "from": "naps_adachi",
+            "at": "15:40"
+          },
+          "arrivalBuffer": 0
         },
         {
           "place": "sushi_rin",
           "start": "19:00",
           "end": "21:00",
-          "depart": "17:50",
-          "total": 35,
-          "legs": [
-            {
-              "line": "JB",
-              "fromStation": "JB17",
-              "toStation": "JB16",
-              "direction": "往三鷹",
-              "minutes": 2
-            }
-          ],
-          "walk": "巨蛋城至水道橋站10分；飯田橋西口至神樂坂餐廳10–15分；另候車。",
-          "exit": "JR飯田橋西口；若由Metro到達可用店家指引B3",
+          "reservation": {"status": "unbooked"},
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "departure": {
+            "from": "tokyo_dome_city",
+            "at": "17:50"
+          },
+          "arrivalBuffer": 0
         },
         {
           "place": "hotel",
           "start": "22:00",
           "end": "",
-          "depart": "21:10",
-          "total": 45,
-          "legs": [
-            {
-              "line": "N",
-              "fromStation": "N10",
-              "toStation": "N16",
-              "direction": "往赤羽岩淵／浦和美園",
-              "minutes": 17
-            },
-            {
-              "line": "JK",
-              "fromStation": "JK36",
-              "toStation": "JK38",
-              "direction": "往大宮",
-              "minutes": 6
-            }
-          ],
-          "walk": "餐廳至Metro飯田橋B3約3–5分；王子轉JR約10分；赤羽至飯店5分。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "departure": {
+            "from": "sushi_rin",
+            "at": "21:10"
+          },
+          "arrivalBuffer": 0
         }
-      ]
+      ],
+      "origin": "hotel",
+      "ready": null
     },
     {
-      "id": "d5",
       "date": "2026-12-22",
       "title": "河口湖・富士山",
       "why": "固定12/22；去程搭富士回遊首班3號07:30新宿→09:28河口湖，回程搭末班48號17:41河口湖→19:48新宿。下午保留回站緩衝。",
@@ -1506,72 +730,92 @@
           "place": "kawaguchiko_station",
           "start": "09:28",
           "end": "09:40",
-          "depart": "06:20",
-          "total": 188,
-          "legs": [
-            {
-              "line": "JA",
-              "fromStation": "JA15",
-              "toStation": "JA11",
-              "direction": "往新宿",
-              "minutes": 15
-            }
-          ],
-          "walk": "06:20離開赤羽飯店，步行至赤羽站約5分；搭JR埼京線至新宿約15–20分，另留候車與轉乘特急月台至少20分。07:10前到特急月台候車，搭富士回遊3號（首班）07:30新宿→09:28河口湖；新宿上車後直達，不必在大月換車。",
-          "exit": "",
           "alternatives": [],
           "note": [
             "去程車票已購買：富士回遊3號",
             "乘車日：2026/12/22",
             "路線：新宿07:30 → 河口湖09:28",
             "座位：3號車 3番 A、B 席"
-          ]
+          ],
+          "transport": {
+            "from": "hotel",
+            "depart": "06:20",
+            "total": 188,
+            "legs": [
+              {
+                "line": "JA",
+                "fromStation": "JA15",
+                "toStation": "JA11",
+                "direction": "往新宿",
+                "minutes": 15
+              }
+            ],
+            "mode": "transit",
+            "approach": [
+              "飯店步行到赤羽站 · 約 5 分"
+            ],
+            "arrivalWalk": [
+              "新宿下車後跟中央本線特急指標走 · 07:10 前到月台",
+              "富士回遊 3 號 · 新宿 07:30 → 河口湖 09:28"
+            ],
+            "notes": [
+              "全車指定席，去程已購票。新宿上車後直達河口湖，在大月留在車上。"
+            ],
+            "source": "https://www.jreast.co.jp/multi/traininformation/azusa_kaiji/index.html"
+          },
+          "appointment": {
+            "time": "07:30",
+            "label": "富士回遊 3 號・新宿出發"
+          }
         },
         {
           "place": "fuji_ropeway",
           "start": "10:00",
           "end": "11:15",
-          "depart": "09:40",
-          "total": 20,
-          "legs": [],
-          "walk": "河口湖站步行至纜車山麓約15–20分；另留現場排隊時間。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "transport": {
+            "from": "kawaguchiko_station",
+            "depart": "09:40",
+            "total": 20,
+            "walk": "河口湖站步行至纜車山麓約15–20分；另留現場排隊時間。"
+          }
         },
         {
           "place": "hoto_fudo",
           "start": "11:45",
           "end": "12:45",
-          "depart": "11:20",
-          "total": 20,
-          "legs": [],
-          "walk": "由纜車區步行回河口湖站前店，約15–20分。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "transport": {
+            "from": "fuji_ropeway",
+            "depart": "11:20",
+            "total": 20,
+            "walk": "由纜車區步行回河口湖站前店，約15–20分。"
+          }
         },
         {
           "place": "oishi_park",
           "start": "13:30",
           "end": "15:10",
-          "depart": "12:50",
-          "total": 40,
-          "legs": [],
-          "walk": "河口湖站搭紅線周遊巴士往河口湖自然生活館；車程約30分、候車約10分。站牌號與2026冬季班表待確認；在自然生活館下車即大石公園。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "transport": {
+            "from": "hoto_fudo",
+            "depart": "12:50",
+            "total": 40,
+            "mode": "transit",
+            "arrivalWalk": [
+              "到河口湖站前 1 號乘車處，候車預留約 10 分",
+              "搭富士急周遊巴士紅線，在河口湖自然生活館（大石公園）下車 · 約 30 分"
+            ],
+            "source": "https://bus.fujikyu.co.jp/column/fuji-modelcourse.html"
+          }
         },
         {
           "place": "kawaguchiko_station",
           "start": "16:20",
           "end": "17:15",
-          "depart": "15:20",
-          "total": 60,
-          "legs": [],
-          "walk": "15:20左右由自然生活館站搭紅線周遊巴士回河口湖站；車程約30–40分，另留候車20分。目標16:20抵達，最晚17:10前回站，17:20前到月台；17:41末班富士回遊48號開車。巴士班次仍待核對，延誤時提早離開大石公園。",
-          "exit": "",
           "alternatives": [],
           "note": [
             "回程車票已購買：富士回遊48號",
@@ -1579,93 +823,133 @@
             "路線：河口湖17:41 → 新宿19:48",
             "座位：3號車 4番 C、D 席",
             "回站後休息、購買伴手禮並準備上車；此為當日最後一班直達新宿的富士回遊。"
-          ]
+          ],
+          "transport": {
+            "from": "oishi_park",
+            "depart": "15:20",
+            "total": 60,
+            "mode": "transit",
+            "arrivalWalk": [
+              "在河口湖自然生活館站牌候車 · 預留約 20 分",
+              "搭紅線往河口湖站 · 約 30–40 分"
+            ],
+            "notes": [
+              "目標 16:20 回到河口湖站。最晚 17:10 回站、17:20 到月台，搭 17:41 富士回遊 48 號。",
+              "依當日紅線班次與路況提早離開大石公園。"
+            ],
+            "source": "https://bus.fujikyu.co.jp/fujitour/kawaguchiko/"
+          },
+          "operation": "回河口湖站・準備搭車",
+          "appointment": {
+            "time": "17:41",
+            "label": "富士回遊 48 號・河口湖出發"
+          }
         },
         {
           "place": "menya_sho",
           "start": "20:15",
           "end": "21:00",
-          "depart": "17:41",
-          "total": 154,
-          "legs": [],
-          "walk": "搭富士回遊48號（末班）17:41河口湖→19:48新宿；乘車2小時7分。新宿出站及步行至麺屋翔西新宿本店約15–25分，安排20:15用餐。新宿下車後換回市區交通，途中不必在大月下車。",
-          "exit": "",
           "alternatives": [],
-          "note": "若返程延誤或體力不足，可取消拉麵直接回赤羽；麺屋翔週二晚餐L.O.21:45，仍以店家當日狀況為準。"
+          "note": "若返程延誤或體力不足，可取消拉麵直接回赤羽；麺屋翔週二晚餐L.O.21:45，仍以店家當日狀況為準。",
+          "transport": {
+            "from": "kawaguchiko_station",
+            "depart": "17:41",
+            "total": 154,
+            "mode": "transit",
+            "arrivalWalk": [
+              "富士回遊 48 號 · 河口湖 17:41 → 新宿 19:48",
+              "新宿出站後步行至麺屋翔西新宿本店 · 約 15–25 分"
+            ],
+            "notes": [
+              "全車指定席，回程已購票。途中在大月留在車上。"
+            ],
+            "source": "https://www.jreast.co.jp/multi/traininformation/azusa_kaiji/index.html"
+          }
         },
         {
           "place": "hotel",
           "start": "22:00",
           "end": "",
-          "depart": "21:10",
-          "total": 45,
-          "legs": [
-            {
-              "line": "JA",
-              "fromStation": "JA11",
-              "toStation": "JA15",
-              "direction": "往大宮／川越",
-              "minutes": 15
-            }
-          ],
-          "walk": "餐廳回新宿站15分；候車10分；赤羽至飯店5分。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "transport": {
+            "from": "menya_sho",
+            "depart": "21:10",
+            "total": 45,
+            "legs": [
+              {
+                "line": "JA",
+                "fromStation": "JA11",
+                "toStation": "JA15",
+                "direction": "往大宮／川越",
+                "minutes": 15
+              }
+            ],
+            "approach": [
+              "餐廳步行到新宿站 · 約 15 分",
+              "候車預留約 10 分"
+            ],
+            "arrivalWalk": [
+              "赤羽出站後步行到飯店 · 約 5 分"
+            ],
+            "arrivalAccess": {
+              "exit": "赤羽西口",
+              "source": "https://www.jreast.co.jp/estation/stations/34.html"
+            }
+          }
         }
       ],
       "scheduleSource": "https://www.fujikyu-railway.jp/fujikaiyuu/",
-      "scheduleChecked": "2026-11-16"
+      "scheduleChecked": "2026-11-16",
+      "origin": "hotel",
+      "ready": null
     },
     {
-      "id": "d6",
       "date": "2026-12-23",
       "title": "銀座・丸之內",
-      "why": "銀座購物與今半午餐集中同區，之後往丸之內；今半 13:00 為暫定，訂位狀態待確認。",
+      "why": "上午先逛銀座，中午在幸之羽用餐；餐後留時間在銀座，傍晚步行往丸之內看點燈。",
       "items": [
         {
           "place": "ginza",
           "start": "11:00",
           "end": "12:30",
-          "depart": "",
-          "total": 0,
-          "legs": [],
-          "walk": "",
-          "exit": "",
           "alternatives": [],
-          "note": "",
-          "route_pending": true
+          "note": ""
         },
         {
-          "place": "imahan_ginza",
+          "place": "ginza_konoha",
           "start": "13:00",
-          "end": "14:30",
-          "depart": "",
-          "total": 0,
-          "legs": [],
-          "walk": "",
-          "exit": "",
+          "end": "14:45",
+          "arrivalBuffer": 10,
+          "mealLabel": "午餐",
+          "reservation": {
+            "status": "confirmed",
+            "partySize": 2,
+            "channel": "JCB 招待日和",
+            "course": "奇蹟近江牛與季節精選套餐（奇跡の近江牛と季節のプレミアムコース）",
+            "reminders": ["行程預排 12:50 到店。"],
+            "details": [
+              "套餐原價每位 33,000 日圓（含稅）。本次 2 位用餐，其中 1 位套餐免費。",
+              "服務費依用餐人數另計，為套餐未稅價的 10% 加消費稅。",
+              "確認書列可選吧台或包廂，實際座位由餐廳安排。使用手機通話時請留意音量。",
+              "餐廳電話 03-6264-6177。"
+            ]
+          },
           "alternatives": [],
-          "note": "",
-          "route_pending": true
+          "note": ""
         },
         {
           "place": "marunouchi_nakadori",
           "start": "16:30",
           "end": "19:00",
-          "depart": "",
-          "total": 0,
-          "legs": [],
-          "walk": "",
-          "exit": "",
           "alternatives": [],
-          "note": "晚餐與實際停留時間待安排。",
-          "route_pending": true
+          "note": "晚餐與實際停留時間待安排。"
         }
-      ]
+      ],
+      "origin": "hotel",
+      "ready": null
     },
     {
-      "id": "d7",
       "date": "2026-12-24",
       "title": "橫濱・FTISLAND兩場",
       "why": "上午在馬車道／新港側散步，用餐後沿港邊往國立大廳；兩場中間留在會場附近。",
@@ -1674,152 +958,154 @@
           "place": "minatomirai",
           "start": "10:00",
           "end": "10:40",
-          "depart": "08:20",
-          "total": 95,
-          "legs": [
-            {
-              "line": "JS",
-              "fromStation": "JS22",
-              "toStation": "JS13",
-              "direction": "湘南新宿線往逗子／小田原，須停橫濱",
-              "minutes": 55
-            },
-            {
-              "line": "MM",
-              "fromStation": "MM01",
-              "toStation": "MM04",
-              "direction": "往元町・中華街",
-              "minutes": 6
-            }
-          ],
-          "walk": "飯店進站5分；橫濱換港未來線15分；馬車道出站與步行10分；另候車。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "departure": {
+            "from": "hotel",
+            "at": "08:20"
+          },
+          "arrivalBuffer": 0
         },
         {
           "place": "araiya_bankokubashi",
           "start": "11:00",
           "end": "12:45",
-          "depart": "10:40",
-          "total": 15,
-          "legs": [],
-          "walk": "新港／馬車道一帶步行到荒井屋；約10–15分。",
-          "exit": "馬車道6號赤レンガ倉庫口；店家官方指引步行1分",
+          "reservation": {"status": "unbooked"},
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "departure": {
+            "from": "minatomirai",
+            "at": "10:40"
+          },
+          "arrivalBuffer": 0
         },
         {
           "place": "pacifico_yokohama",
           "start": "13:30",
           "end": "演唱會結束",
-          "depart": "12:50",
-          "total": 35,
-          "legs": [],
-          "walk": "從荒井屋沿港邊往Pacifico國立大廳步行約25–35分；不需要回橫濱站搭車。",
-          "exit": "",
           "alternatives": [],
-          "note": "14:00／18:00入場，15:00／19:00開演；中場休息、補給與排隊都留在會場附近。"
+          "note": "中場休息、補給與排隊都留在會場附近。",
+          "transport": {
+            "from": "araiya_bankokubashi",
+            "depart": "12:50",
+            "total": 35,
+            "walk": "從荒井屋沿港邊往Pacifico國立大廳步行約25–35分；不需要回橫濱站搭車。"
+          },
+          "appointment": {
+            "time": "15:00／19:00",
+            "label": "FTISLAND 兩場開演"
+          }
         },
         {
           "place": "hotel",
           "start": "結束後約95分鐘",
           "end": "",
-          "depart": "演唱會結束後",
-          "total": 95,
-          "legs": [
-            {
-              "line": "MM",
-              "fromStation": "MM03",
-              "toStation": "MM01",
-              "direction": "往橫濱／澀谷方向",
-              "minutes": 3
-            },
-            {
-              "line": "JS",
-              "fromStation": "JS13",
-              "toStation": "JS22",
-              "direction": "湘南新宿線往大宮，確認停赤羽",
-              "minutes": 55
-            }
-          ],
-          "walk": "國立大廳至港未來站約15分；橫濱換JR10–15分；赤羽到飯店5分。末班需依演唱會實際結束時間確認。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "transport": {
+            "from": "pacifico_yokohama",
+            "depart": "演唱會結束後",
+            "total": 95,
+            "legs": [
+              {
+                "line": "MM",
+                "fromStation": "MM03",
+                "toStation": "MM01",
+                "direction": "往橫濱／澀谷方向",
+                "minutes": 3
+              },
+              {
+                "line": "JS",
+                "fromStation": "JS13",
+                "toStation": "JS22",
+                "direction": "湘南新宿線往大宮，確認停赤羽",
+                "minutes": 55,
+                "interchange": [
+                  "在橫濱轉 JR 湘南新宿線 · 約 10–15 分"
+                ]
+              }
+            ],
+            "approach": [
+              "國立大廳步行到港未來站 · 約 15 分",
+              "從 Queen’s Square 連絡口進站"
+            ],
+            "arrivalWalk": [
+              "赤羽出站後步行到飯店 · 約 5 分"
+            ],
+            "notes": [
+              "末班車依當天演出結束時間核對。"
+            ],
+            "arrivalAccess": {
+              "exit": "赤羽西口",
+              "source": "https://www.jreast.co.jp/estation/stations/34.html"
+            },
+            "source": "https://www.pacifico.co.jp/access"
+          }
         }
-      ]
+      ],
+      "origin": "hotel",
+      "ready": null
     },
     {
-      "id": "d8",
       "date": "2026-12-25",
       "title": "武藏小山・原宿・麻布十番",
-      "why": "上午武藏小山採買，下午原宿、表參道，再往麻布十番；17:00 鮨りかく為已確認預約。交通與各店營業時間待核對。",
+      "why": "武藏小山採買後往原宿、表參道，最後到麻布十番用餐。",
       "items": [
         {
           "place": "workshop_knuckle",
           "start": "10:00",
           "end": "11:00",
-          "depart": "",
-          "total": 0,
-          "legs": [],
-          "walk": "",
-          "exit": "",
           "alternatives": [],
-          "note": "",
-          "route_pending": true
+          "note": ""
         },
         {
           "place": "cosme_tokyo",
           "start": "12:00",
           "end": "13:00",
-          "depart": "",
-          "total": 0,
-          "legs": [],
-          "walk": "",
-          "exit": "",
           "alternatives": [],
-          "note": "",
-          "route_pending": true
+          "note": ""
         },
         {
           "place": "takeshita_street",
           "start": "13:10",
           "end": "14:00",
-          "depart": "",
-          "total": 0,
-          "legs": [],
-          "walk": "",
-          "exit": "",
           "alternatives": [],
           "note": "",
-          "route_pending": true
+          "arrivalBuffer": 0
         },
         {
           "place": "omotesando",
           "start": "14:10",
           "end": "15:10",
-          "depart": "",
-          "total": 0,
-          "legs": [],
-          "walk": "",
-          "exit": "",
           "alternatives": [],
           "note": "",
-          "route_pending": true
+          "arrivalBuffer": 0
         },
         {
           "place": "sushi_rikaku",
           "start": "17:00",
           "end": "",
-          "depart": "",
-          "total": 0,
-          "legs": [],
-          "walk": "",
-          "exit": "",
           "alternatives": [],
           "note": "",
-          "route_pending": true
+          "arrivalBuffer": 15,
+          "reservation": {
+            "status": "confirmed",
+            "partySize": 2,
+            "channel": "招待日和",
+            "course": "主廚推薦套餐",
+            "reminders": [
+              "餐廳採分場制，營業期間入口上鎖，無法提前入內等候。請在預約時間前一刻到店，備妥預約確認書。",
+              "避免短褲、涼鞋及濃烈香水。遲到 30 分鐘將取消並依規定收費。"
+            ],
+            "details": [
+              "套餐原價每位 40,000 日圓（含稅）。本次 2 位用餐，其中 1 位套餐免費。",
+              "每位須加選 11,000 日圓的暢飲或茶飲搭配，或 16,500 日圓的酒精飲品搭配。兩種方案均含稅，不飲酒者可選無酒精飲品。",
+              "按用餐人數另收套餐未稅價的 10% 加消費稅服務費。實際金額以店家確認為準。",
+              "確認書列每日僅接待 1 組賓客。座位由餐廳安排，可能安排包廂。",
+              "確認信列兩天前、前一天及當天取消費 100%。定休日不計入起算，實際期限請向招待日和確認。",
+              "餐廳電話 03-6426-5422。"
+            ]
+          }
         }
       ],
       "unplaced": [
@@ -1831,10 +1117,11 @@
           "place": "ebisu_garden_place",
           "reason": "原定惠比壽燈飾保留；須視晚餐結束時間及交通重新安排。"
         }
-      ]
+      ],
+      "origin": "hotel",
+      "ready": null
     },
     {
-      "id": "d9",
       "date": "2026-12-26",
       "title": "上野採買・取行李・返台",
       "why": "行李留赤羽飯店；上野輕裝採買，回飯店領行李後搭Skyliner，避免在購物區拖行李。",
@@ -1843,95 +1130,194 @@
           "place": "ueno_ameyoko",
           "start": "10:00",
           "end": "11:00",
-          "depart": "09:15",
-          "total": 40,
-          "legs": [
-            {
-              "line": "JK",
-              "fromStation": "JK38",
-              "toStation": "JK30",
-              "direction": "往大船",
-              "minutes": 17
-            }
-          ],
-          "walk": "09:00退房並寄放行李；飯店進站5分；上野站至阿美橫町約10分；另候車。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "departure": {
+            "from": "hotel",
+            "at": "09:15"
+          },
+          "arrivalBuffer": 0
         },
         {
           "place": "sakura_yoshoku",
           "start": "11:30",
           "end": "12:45",
-          "depart": "11:10",
-          "total": 15,
-          "legs": [],
-          "walk": "沿阿美橫町向南走至上野廣小路／湯島3-40-7，約10–15分。",
-          "exit": "",
+          "reservation": {"status": "unbooked"},
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "departure": {
+            "from": "ueno_ameyoko",
+            "at": "11:10"
+          },
+          "arrivalBuffer": 0
         },
         {
           "place": "ueno_ameyoko",
           "start": "13:00",
           "end": "14:00",
-          "depart": "12:45",
-          "total": 10,
-          "legs": [],
-          "walk": "餐廳步行回御徒町／阿美橫町購物區約5–10分。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "departure": {
+            "from": "sakura_yoshoku",
+            "at": "12:45"
+          },
+          "arrivalBuffer": 0
         },
         {
           "place": "hotel",
           "start": "14:45",
           "end": "15:15",
-          "depart": "14:05",
-          "total": 35,
-          "legs": [
-            {
-              "line": "JK",
-              "fromStation": "JK30",
-              "toStation": "JK38",
-              "direction": "往大宮",
-              "minutes": 17
-            }
-          ],
-          "walk": "採買區至上野站約10分；候車3分；飯店5分；預留30分領行李與整理。",
-          "exit": "",
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "transport": {
+            "from": "ueno_ameyoko",
+            "depart": "14:05",
+            "total": 35,
+            "legs": [
+              {
+                "line": "JK",
+                "fromStation": "JK30",
+                "toStation": "JK38",
+                "direction": "往大宮",
+                "minutes": 17
+              }
+            ],
+            "approach": [
+              "從採買區步行到 JR 上野站 · 約 10 分",
+              "候車約 3 分"
+            ],
+            "arrivalWalk": [
+              "赤羽出站後步行至飯店 · 約 5 分"
+            ],
+            "notes": [
+              "領行李與整理預留 30 分。"
+            ],
+            "arrivalAccess": {
+              "exit": "赤羽西口",
+              "source": "https://www.jreast.co.jp/estation/stations/34.html"
+            }
+          },
+          "operation": "回飯店領行李"
         },
         {
           "place": "narita_t2",
-          "start": "17:00",
+          "start": "17:15",
           "end": "20:10",
-          "depart": "15:15",
-          "total": 100,
-          "legs": [
-            {
-              "line": "JK",
-              "fromStation": "JK38",
-              "toStation": "JK32",
-              "direction": "往大船",
-              "minutes": 15
-            },
-            {
-              "line": "KS",
-              "fromStation": "KS02",
-              "toStation": "KS41",
-              "direction": "Skyliner 往成田機場，在T2・T3下車",
-              "minutes": 40
-            }
-          ],
-          "walk": "飯店進站5分；日暮里換京成預留15分；候車與指定席15分；機場站至T2出境大廳10分。",
-          "exit": "成田空港第2・3航廈站→T2出境；電梯路徑待逐段確認",
           "alternatives": [],
           "note": "",
-          "luggage_warning": "攜行李：電梯路徑未確認"
+          "transport": {
+            "from": "hotel",
+            "depart": "15:15",
+            "total": 100,
+            "legs": [
+              {
+                "line": "JK",
+                "fromStation": "JK38",
+                "toStation": "JK32",
+                "direction": "往上野、東京方向，搭各站停車；快速不停日暮里",
+                "minutes": 15
+              },
+              {
+                "line": "KS",
+                "fromStation": "KS02",
+                "toStation": "KS41",
+                "direction": "Skyliner 往成田機場，在T2・T3下車",
+                "minutes": 40,
+                "interchange": [
+                  "依京成轉乘指標走日暮里轉乘改札 · 預留 15 分",
+                  "指定席與候車預留約 15 分"
+                ]
+              }
+            ],
+            "luggage_warning": "赤羽搭 JR 各站停車，日暮里轉全車指定席的 Skyliner。",
+            "sources": {
+              "赤羽站京濱東北線週末時刻表": "https://timetables.jreast.co.jp/2612/timetable/tt0034/0034081.html",
+              "日暮里京成轉乘圖": "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/traffic/nippori.php",
+              "Skyliner 全車指定席": "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/skyliner/",
+              "空港第 2 大樓站構內圖": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/narita-airport-terminal2-3.php",
+              "第 2 航廈樓層圖": "https://www.narita-airport.jp/files/c671afdbb9b9bda79be14d28ba4641657a8484d6ab23561033801a60334ebff7"
+            },
+            "approach": [
+              "由飯店到 JR 赤羽站進站 · 約 5 分"
+            ],
+            "arrivalWalk": [
+              "跟第 2 航廈指標走到本館 3F 國際線出境大廳 · 約 10 分"
+            ],
+            "arrivalAccess": {
+              "exit": "空港第 2 大樓站改札出站，往第 2 航廈本館",
+              "elevator": "搭月台電梯到京成驗票層，出站後依本館指標搭電梯上 3F",
+              "source": "https://www.narita-airport.jp/ja/access/train/railway-route-2/"
+            }
+          },
+          "luggage": true,
+          "operation": "成田 T2 報到與行李托運"
         }
+      ],
+      "origin": "hotel",
+      "ready": "09:15",
+      "notices": [
+        "09:00 退房、寄放行李。"
       ]
+    }
+  ],
+  "routingData": "tokyo-transit.json",
+  "coordinates": "tokyo-2026-12-18-map-points.json",
+  "mapChecked": "座標最近補核日 2026-11-30。",
+  "extras": "tokyo-extras.html",
+  "notices": [
+    "12/24 FTISLAND 兩場開演 15:00、19:00，入場時間及散場交通請見當日。",
+    "12/22 河口湖富士山一日遊；富士回遊去回程均已購票。",
+    "出發前再次查詢交通班次、活動及店家的臨時異動。"
+  ],
+  "stays": [
+    {
+      "place": "hotel",
+      "checkIn": "2026-12-18",
+      "checkOut": "2026-12-26",
+      "station": "JR 赤羽站西口步行約 2 分；攜行李可走月台電梯至南改札，再往西側出站。",
+      "notes": [
+        "免費取消期限 2026/11/18（依確認信）。"
+      ]
+    }
+  ],
+  "flights": [
+    {
+      "label": "去程",
+      "airline": "酷航",
+      "number": "TR874",
+      "seats": "8A、8B",
+      "baggage": "托運行李 30 kg（其中一位旅客）",
+      "departure": {
+        "at": "2026-12-18T14:25:00+08:00",
+        "code": "TPE",
+        "name": "桃園國際機場",
+        "terminal": "第 1 航廈 T1"
+      },
+      "arrival": {
+        "at": "2026-12-18T18:30:00+09:00",
+        "code": "NRT",
+        "name": "東京成田國際機場",
+        "terminal": "第 1 航廈 T1"
+      }
+    },
+    {
+      "label": "回程",
+      "airline": "星宇航空",
+      "number": "JX805",
+      "seats": "60K、60J",
+      "baggage": "每位旅客托運行李 2 件",
+      "departure": {
+        "at": "2026-12-26T20:10:00+09:00",
+        "code": "NRT",
+        "name": "東京成田國際機場",
+        "terminal": "第 2 航廈 T2"
+      },
+      "arrival": {
+        "at": "2026-12-26T23:20:00+08:00",
+        "code": "TPE",
+        "name": "桃園國際機場",
+        "terminal": "第 1 航廈 T1"
+      }
     }
   ]
 }

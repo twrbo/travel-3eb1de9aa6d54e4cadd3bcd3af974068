@@ -1,250 +1,342 @@
-/* Dark route handbook. Design pass informed by unslop by Damir Sokolovsky
-   (@heydamir, https://heydamir.design/unslop), CC BY 4.0. */
-:is(.itinerary-trip,.tokyo-trip) {
-  --bg:#111315; --panel:#191c1f; --panel2:#22262a; --line:#33383d;
-  --text:#f0f1f2; --soft:#ccd1d5; --muted:#a2aab1; --accent:#b7d9c1;
-  margin:0; background:var(--bg); color:var(--text); font-size:16px;
-  font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;
-  font-weight:400; line-height:1.6; font-variant-numeric:tabular-nums;
+﻿/* Travel itinerary layout and category colors shared across destinations. */
+.itinerary-trip {
+  --bg: #090b10;
+  --panel: #11151d;
+  --panel2: #171c26;
+  --line: #28303c;
+  --text: #f5f7fa;
+  --soft: #cfd6df;
+  --muted: #a8b3c2;
+  --accent: #bde8c8;
+  --gold: #f4ce83;
+  --food: #ffb078;
+  --shop: #76b8ff;
+  --spot: #7cdbbf;
+  --inset: 20px;
+  --radius: 16px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.65 "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
 }
-:is(.itinerary-trip,.tokyo-trip) *, :is(.itinerary-trip,.tokyo-trip) *::before, :is(.itinerary-trip,.tokyo-trip) *::after {box-sizing:border-box}
-:is(.itinerary-trip,.tokyo-trip) .shell {max-width:980px;padding:0 24px calc(48px + env(safe-area-inset-bottom))}
-:is(.itinerary-trip,.tokyo-trip) h1,:is(.itinerary-trip,.tokyo-trip) h2,:is(.itinerary-trip,.tokyo-trip) h3,:is(.itinerary-trip,.tokyo-trip) b,:is(.itinerary-trip,.tokyo-trip) strong {font-weight:600}
-:is(.itinerary-trip,.tokyo-trip) h1 {font-size:32px;line-height:1.25}
-:is(.itinerary-trip,.tokyo-trip) h2 {font-size:24px;line-height:1.4}
-:is(.itinerary-trip,.tokyo-trip) h3 {font-size:19px;line-height:1.5}
-:is(.itinerary-trip,.tokyo-trip) p {line-height:1.7}
-:is(.itinerary-trip,.tokyo-trip) a {text-underline-offset:4px}
-:is(.itinerary-trip,.tokyo-trip) :focus-visible {outline:2px solid var(--accent);outline-offset:4px}
-:is(.itinerary-trip,.tokyo-trip) .topnav {padding:16px 0 8px;color:var(--muted);font-size:13px}
-:is(.itinerary-trip,.tokyo-trip) .trip-switch {gap:8px;margin:8px 0}
-:is(.itinerary-trip,.tokyo-trip) .trip-switch a {padding:8px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--soft);font-weight:500;font-size:14px}
-:is(.itinerary-trip,.tokyo-trip) .trip-switch a[aria-current=page] {background:var(--panel2);color:var(--text)}
-:is(.itinerary-trip,.tokyo-trip) .hero {padding:24px 0}
-:is(.itinerary-trip,.tokyo-trip) .hero h1 {margin:4px 0 8px}
-:is(.itinerary-trip,.tokyo-trip) .hero p {font-size:14px;color:var(--muted)}
-:is(.itinerary-trip,.tokyo-trip) .hero .eyebrow {font-family:inherit;font-size:14px;line-height:1.5;font-weight:400;letter-spacing:0;text-transform:none;color:var(--soft)}
-:is(.itinerary-trip,.tokyo-trip) .legend,:is(.itinerary-trip,.tokyo-trip) .map-legend {display:flex;flex-wrap:wrap;gap:8px 16px;margin:16px 0 0}
-:is(.itinerary-trip,.tokyo-trip) .legend span,:is(.itinerary-trip,.tokyo-trip) .map-legend span {padding:0;border:0;background:none;border-radius:0;color:var(--muted);font-size:13px}
-:is(.itinerary-trip,.tokyo-trip) .legend span::before,:is(.itinerary-trip,.tokyo-trip) .map-legend span::before {content:"";display:inline-block;width:6px;height:6px;margin-right:6px;vertical-align:2px;border-radius:50%;background:#ffb078}
-:is(.itinerary-trip,.tokyo-trip) .legend span:nth-child(2)::before {background:#5aa7ff}
-:is(.itinerary-trip,.tokyo-trip) .legend span:nth-child(3)::before {background:#7cdbbf}
-:is(.itinerary-trip,.tokyo-trip) .map-legend span:first-child::before {background:var(--muted)}
-:is(.itinerary-trip,.tokyo-trip) .map-legend span:nth-child(2)::before {background:#ffb078}
-:is(.itinerary-trip,.tokyo-trip) .map-legend span:nth-child(3)::before {background:#5aa7ff}
-:is(.itinerary-trip,.tokyo-trip) .map-legend span:nth-child(4)::before {background:#7cdbbf}
-:is(.itinerary-trip,.tokyo-trip) .tabs {display:flex;gap:4px;position:sticky;top:0;z-index:90;margin:0 -24px;padding:8px 24px;border-bottom:1px solid var(--line);background:var(--bg);backdrop-filter:none;overflow:auto;scrollbar-width:thin}
-:is(.itinerary-trip,.tokyo-trip) .tab {flex:0 0 auto;min-height:44px;padding:8px 12px;margin:0;border:1px solid transparent;border-radius:8px;font-size:14px;font-weight:500;background:transparent;color:var(--muted)}
-:is(.itinerary-trip,.tokyo-trip) .tab.active {border-color:var(--line);background:var(--panel2);color:var(--text)}
-:is(.itinerary-trip,.tokyo-trip) .day-picker {display:flex;align-items:center;gap:12px;margin:16px 0 24px;white-space:nowrap;font-size:14px;color:var(--muted)}
-:is(.itinerary-trip,.tokyo-trip) .day-picker select {flex:1;min-width:0;max-width:480px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit}
-:is(.itinerary-trip,.tokyo-trip) .dayhead {display:block;margin:32px 0 12px}
-:is(.itinerary-trip,.tokyo-trip) .dayhead h2 {margin:0}
-:is(.itinerary-trip,.tokyo-trip) .day-reason {margin:0 0 12px;padding:0;border:0;background:none;color:var(--soft);font-size:16px}
-:is(.itinerary-trip,.tokyo-trip) .day-stay {margin:0 0 24px;padding:12px 16px;border:0;border-left:2px solid var(--line);border-radius:0;background:transparent;font-size:14px;color:var(--muted)}
-:is(.itinerary-trip,.tokyo-trip) .day-stay b {color:var(--soft);margin-right:8px}
-:is(.itinerary-trip,.tokyo-trip) .itinerary-list {position:relative;padding-left:24px}
-:is(.itinerary-trip,.tokyo-trip) .itinerary-list::before {content:"";position:absolute;left:4px;top:24px;bottom:24px;width:1px;background:var(--line)}
-:is(.itinerary-trip,.tokyo-trip) .itinerary-stop {--category:#a2aab1;position:relative;margin:0 0 20px;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:none}
-:is(.itinerary-trip,.tokyo-trip) .itinerary-stop::before {content:"";position:absolute;top:24px;left:-24px;width:8px;height:8px;background:var(--category);border-radius:50%;outline:4px solid var(--bg)}
-:is(.itinerary-trip,.tokyo-trip) [data-kind=food] {--category:#ffb078}
-:is(.itinerary-trip,.tokyo-trip) [data-kind=shop] {--category:#5aa7ff}
-:is(.itinerary-trip,.tokyo-trip) [data-kind=spot] {--category:#7cdbbf}
 
-:is(.itinerary-trip,.tokyo-trip) .card,:is(.itinerary-trip,.tokyo-trip) .meal,:is(.itinerary-trip,.tokyo-trip) .flight,:is(.itinerary-trip,.tokyo-trip) .coupon-card,:is(.itinerary-trip,.tokyo-trip) .check,:is(.itinerary-trip,.tokyo-trip) .plan-extras {background:var(--panel);background-image:none;border:1px solid var(--line);box-shadow:none;border-radius:16px}
-:is(.itinerary-trip,.tokyo-trip) .card {padding:20px;margin:12px 0}
-:is(.itinerary-trip,.tokyo-trip) .card p {font-size:16px;line-height:1.7;color:var(--soft)}
-:is(.itinerary-trip,.tokyo-trip) .card.itinerary-stop {padding:0;margin:0 0 20px;border:1px solid var(--line)}
-:is(.itinerary-trip,.tokyo-trip) .activity-content {padding:20px}
-:is(.itinerary-trip,.tokyo-trip) .activity-content h3 {display:flex;align-items:flex-start;gap:12px;margin:8px 0 16px;font-size:19px;overflow-wrap:anywhere}
-:is(.itinerary-trip,.tokyo-trip) .activity-number {display:inline-flex;flex:0 0 28px;justify-content:center;align-items:center;min-width:28px;height:28px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--soft);margin:0;font-weight:500}
-:is(.itinerary-trip,.tokyo-trip) .time {display:flex;align-items:center;gap:12px;margin:0;font-size:14px;font-weight:500;color:var(--soft)}
-:is(.itinerary-trip,.tokyo-trip) .badge {padding:0;margin:0;background:transparent;border:0;border-radius:0;font-size:13px;color:var(--category,var(--muted));font-weight:400}
-:is(.itinerary-trip,.tokyo-trip) .info-row {display:grid;grid-template-columns:3em minmax(0,1fr);gap:12px;padding:8px 0;border:0;border-radius:0;background:none;font-size:16px;line-height:1.65;color:var(--soft)}
-:is(.itinerary-trip,.tokyo-trip) .info-row .info-label {min-width:0;color:var(--muted);font-size:14px;font-weight:400;letter-spacing:0}
-:is(.itinerary-trip,.tokyo-trip) .info-row.reco .info-label {color:var(--muted)}
-:is(.itinerary-trip,.tokyo-trip) .reco {background:none;color:var(--text)}
-:is(.itinerary-trip,.tokyo-trip) .note {padding:12px 0 0;margin:8px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;font-size:14px;line-height:1.65;color:var(--soft)}
-:is(.itinerary-trip,.tokyo-trip) .actions {display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
-:is(.itinerary-trip,.tokyo-trip) .btn,:is(.itinerary-trip,.tokyo-trip) [data-open-day],:is(.itinerary-trip,.tokyo-trip) .meal-controls button {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font-family:inherit;font-size:14px;line-height:1.5;font-weight:500;text-decoration:none;cursor:pointer}
-:is(.itinerary-trip,.tokyo-trip) .btn.primary {background:#e7eae8;border-color:#e7eae8;color:#17201b}
-:is(.itinerary-trip,.tokyo-trip) .copy-address {background:transparent;border-color:transparent;color:var(--soft)}
-:is(.itinerary-trip,.tokyo-trip) .ui-icon {width:18px;height:18px;flex:0 0 18px;vertical-align:middle}
-:is(.itinerary-trip,.tokyo-trip) details {padding:0;margin:0;background:none;border:0;border-radius:0}
-:is(.itinerary-trip,.tokyo-trip) summary {font-weight:500;cursor:pointer}
-:is(.itinerary-trip,.tokyo-trip) .place-details {margin-top:4px}
-:is(.itinerary-trip,.tokyo-trip) .place-details>summary {display:flex;align-items:center;min-height:44px;padding:8px 0;color:var(--muted);font-size:13px}
-:is(.itinerary-trip,.tokyo-trip) .addr {padding:8px 0;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
-:is(.itinerary-trip,.tokyo-trip) .source-link {display:inline-flex;align-items:center;min-height:44px;padding:8px 0;margin:0 16px 0 0;color:var(--muted);font-size:13px;font-weight:400}
-:is(.itinerary-trip,.tokyo-trip) .transport-disclosure {border-top:1px solid #3b5244;border-radius:0 0 16px 16px;background:#181d1a}
-:is(.itinerary-trip,.tokyo-trip) .transport-disclosure>summary {list-style:none;display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:12px;align-items:start;min-height:76px;padding:12px 20px;color:var(--accent)}
-:is(.itinerary-trip,.tokyo-trip) .transport-disclosure>summary::-webkit-details-marker {display:none}
-:is(.itinerary-trip,.tokyo-trip) .transport-symbol {padding-top:2px}
-:is(.itinerary-trip,.tokyo-trip) .transport-summary {display:grid;gap:4px;min-width:0}
-:is(.itinerary-trip,.tokyo-trip) .transport-top {display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;font-size:14px;line-height:1.5}
-:is(.itinerary-trip,.tokyo-trip) .transport-top>span:last-child {color:var(--soft);font-weight:400}
-:is(.itinerary-trip,.tokyo-trip) .transport-time {color:var(--text);font-size:16px;font-weight:500}
-:is(.itinerary-trip,.tokyo-trip) .transport-time>span {margin:0 4px;color:var(--muted)}
-:is(.itinerary-trip,.tokyo-trip) .transport-lines {font-size:13px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
-:is(.itinerary-trip,.tokyo-trip) .transport-warning {font-size:14px;color:#e1c587}
-:is(.itinerary-trip,.tokyo-trip) .transport-toggle {display:flex;gap:4px;align-items:center;font-size:13px;color:var(--muted)}
-:is(.itinerary-trip,.tokyo-trip) .transport-toggle .ui-icon {transition:transform 160ms cubic-bezier(.22,1,.36,1)}
-:is(.itinerary-trip,.tokyo-trip) .when-open {display:none}
-:is(.itinerary-trip,.tokyo-trip) .transport-disclosure[open]>summary .when-closed {display:none}
-:is(.itinerary-trip,.tokyo-trip) .transport-disclosure[open]>summary .when-open {display:inline}
-:is(.itinerary-trip,.tokyo-trip) .transport-disclosure[open]>summary .ui-icon:last-child {transform:rotate(180deg)}
-:is(.itinerary-trip,.tokyo-trip) .transport-disclosure[open]>summary .transport-symbol .ui-icon {transform:none}
-:is(.itinerary-trip,.tokyo-trip) .transport-body {padding:4px 20px 20px;border-top:1px solid var(--line)}
-:is(.itinerary-trip,.tokyo-trip) .transport-origin {margin:12px 0;color:var(--muted);font-size:14px}
-:is(.itinerary-trip,.tokyo-trip) .rail-steps {list-style:none;padding:0;margin:16px 0}
-:is(.itinerary-trip,.tokyo-trip) .rail-leg {padding:12px 0;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
-:is(.itinerary-trip,.tokyo-trip) .rail-heading {display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:16px}
-:is(.itinerary-trip,.tokyo-trip) .rail-heading span,:is(.itinerary-trip,.tokyo-trip) .rail-leg>p {color:var(--muted);font-size:14px;margin:4px 0 12px}
-:is(.itinerary-trip,.tokyo-trip) .sign-pair {display:flex;align-items:center;gap:12px;margin:8px 0}
-:is(.itinerary-trip,.tokyo-trip) .sign-pair>div {flex:1;min-width:0}
-:is(.itinerary-trip,.tokyo-trip) .sign-pair>div>small {display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
-:is(.itinerary-trip,.tokyo-trip) .station-sign {display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 12px;border:1px solid var(--line);border-left:3px solid var(--rail);border-radius:8px;background:var(--panel2);color:var(--text);font-size:16px;font-weight:500;text-decoration:none}
-:is(.itinerary-trip,.tokyo-trip) .station-sign>b {display:flex;align-items:center;justify-content:center;flex:0 0 44px;height:44px;border:3px solid var(--rail);border-radius:50%;background:#f3f4f2;color:#181b1e;font-size:14px;font-weight:600}
-:is(.itinerary-trip,.tokyo-trip) .station-sign small {display:block;color:var(--muted);font-size:13px;font-weight:400}
-:is(.itinerary-trip,.tokyo-trip) .ride-arrow {font-size:20px;color:var(--muted)}
-:is(.itinerary-trip,.tokyo-trip) .transfer-label {padding:12px 0;color:var(--accent);font-size:14px;font-weight:500}
-:is(.itinerary-trip,.tokyo-trip) .walking,:is(.itinerary-trip,.tokyo-trip) .access-info {margin:16px 0 0;padding:0;border:0;background:none;color:var(--soft);font-size:14px}
-:is(.itinerary-trip,.tokyo-trip) .access-info p {margin:4px 0;font-size:14px}
-:is(.itinerary-trip,.tokyo-trip) .route-link {margin-top:16px;color:var(--accent);background:none;border-color:#46604f}
-:is(.itinerary-trip,.tokyo-trip) .meal-section {margin:0 0 20px}
-:is(.itinerary-trip,.tokyo-trip) .meal-grid {gap:0;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
-:is(.itinerary-trip,.tokyo-trip) .single-meal {grid-template-columns:1fr}
-:is(.itinerary-trip,.tokyo-trip) .meal {min-width:0;padding:0;border:0;border-radius:0;background:none}
-:is(.itinerary-trip,.tokyo-trip) .meal+.meal {border-left:1px solid var(--line)}
-:is(.itinerary-trip,.tokyo-trip) .meal-controls {display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 20px 0;color:var(--muted);font-size:13px}
-:is(.itinerary-trip,.tokyo-trip) .meal-controls button {padding:8px 12px;background:transparent}
-:is(.itinerary-trip,.tokyo-trip) .daily-map {padding:20px;margin:32px 0;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
-:is(.itinerary-trip,.tokyo-trip) .daily-map h3 {margin:0 0 8px}
-:is(.itinerary-trip,.tokyo-trip) .daily-map>p {font-size:14px;color:var(--muted)}
-:is(.itinerary-trip,.tokyo-trip) .daily-map .map-legend {margin:12px 0}
-:is(.itinerary-trip,.tokyo-trip) .tokyo-map {height:432px;margin-top:16px;border-radius:8px}
-:is(.itinerary-trip,.tokyo-trip) .tokyo-map[hidden] {display:none}
-:is(.itinerary-trip,.tokyo-trip) .tokyo-pin {display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:2px solid #fafafa;border-radius:50%;background:var(--pin);color:#161b20;font-size:14px;font-weight:600}
-:is(.itinerary-trip,.tokyo-trip) .section-title {margin:32px 0 12px;font-size:20px}
-:is(.itinerary-trip,.tokyo-trip) .day-summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-:is(.itinerary-trip,.tokyo-trip) .day-summary button {display:block;min-width:0;min-height:80px;padding:16px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;cursor:pointer}
-:is(.itinerary-trip,.tokyo-trip) .day-summary b,:is(.itinerary-trip,.tokyo-trip) .day-summary span {display:block}
-:is(.itinerary-trip,.tokyo-trip) .day-summary b {font-size:14px;color:var(--accent);font-weight:500}
-:is(.itinerary-trip,.tokyo-trip) .day-summary span {margin-top:4px;font-size:14px}
-:is(.itinerary-trip,.tokyo-trip) .check {padding:16px;font-size:14px}
-:is(.itinerary-trip,.tokyo-trip) .flight {padding:20px;min-width:0}
-:is(.itinerary-trip,.tokyo-trip) .flight-no {font-size:16px;font-weight:500}
-:is(.itinerary-trip,.tokyo-trip) .flight-meta,:is(.itinerary-trip,.tokyo-trip) .flight-note {font-size:14px;color:var(--muted)}
-:is(.itinerary-trip,.tokyo-trip) .terminal {box-shadow:none;background:var(--panel2);border-color:var(--line);color:var(--soft);font-size:13px}
-:is(.itinerary-trip,.tokyo-trip) .coupon-grid {gap:12px}
-:is(.itinerary-trip,.tokyo-trip) .coupon-card {padding:20px}
-:is(.itinerary-trip,.tokyo-trip) .coupon-card h3 {font-size:19px}
-:is(.itinerary-trip,.tokyo-trip) .coupon-card p,:is(.itinerary-trip,.tokyo-trip) .coupon-card a,:is(.itinerary-trip,.tokyo-trip) .coupon-intro {font-size:14px}
-:is(.itinerary-trip,.tokyo-trip) .coupon-card strong {color:var(--text);font-size:20px;font-weight:500}
-:is(.itinerary-trip,.tokyo-trip) .coupon-card a {color:var(--soft);font-weight:400}
-:is(.itinerary-trip,.tokyo-trip) .foot {padding:20px 0;margin:32px 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-:is(.itinerary-trip,.tokyo-trip) textarea {width:100%;font:inherit;background:var(--panel2);color:var(--text)}
-@media(hover:hover) {:is(.itinerary-trip,.tokyo-trip) .tab:hover,:is(.itinerary-trip,.tokyo-trip) .btn:hover,:is(.itinerary-trip,.tokyo-trip) .day-summary button:hover {background:var(--panel2);color:var(--text)}:is(.itinerary-trip,.tokyo-trip) .transport-disclosure>summary:hover {background:#202923}}
-@media(max-width:600px) {
- :is(.itinerary-trip,.tokyo-trip) .shell {padding-left:16px;padding-right:16px}
- :is(.itinerary-trip,.tokyo-trip) .hero {padding:20px 0}:is(.itinerary-trip,.tokyo-trip) .hero h1 {font-size:28px}
- :is(.itinerary-trip,.tokyo-trip) .tabs {margin:0 -16px;padding:8px 16px}
- :is(.itinerary-trip,.tokyo-trip) .day-picker {margin:12px 0 24px}
- :is(.itinerary-trip,.tokyo-trip) .dayhead {margin-top:24px}:is(.itinerary-trip,.tokyo-trip) .dayhead h2 {font-size:22px}
- :is(.itinerary-trip,.tokyo-trip) .itinerary-list {padding-left:16px}:is(.itinerary-trip,.tokyo-trip) .itinerary-list::before {left:0}
- :is(.itinerary-trip,.tokyo-trip) .itinerary-stop::before {left:-20px;width:6px;height:6px}
- :is(.itinerary-trip,.tokyo-trip) .activity-content {padding:16px}
- :is(.itinerary-trip,.tokyo-trip) .transport-disclosure>summary {grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 16px}
- :is(.itinerary-trip,.tokyo-trip) .transport-symbol {display:none}:is(.itinerary-trip,.tokyo-trip) .transport-body {padding:4px 16px 16px}
- :is(.itinerary-trip,.tokyo-trip) .transport-top {justify-content:flex-start;gap:4px 12px}
- :is(.itinerary-trip,.tokyo-trip) .transport-toggle .when-closed,:is(.itinerary-trip,.tokyo-trip) .transport-toggle .when-open {display:none}
- :is(.itinerary-trip,.tokyo-trip) .transport-disclosure[open]>summary .when-open {display:none}
- :is(.itinerary-trip,.tokyo-trip) .sign-pair {flex-direction:column;align-items:stretch;gap:4px}
- :is(.itinerary-trip,.tokyo-trip) .ride-arrow {align-self:center;line-height:1}
- :is(.itinerary-trip,.tokyo-trip) .meal-grid:not(.single-meal) {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0}
- :is(.itinerary-trip,.tokyo-trip) .meal-grid:not(.single-meal)>.meal {flex:0 0 100%;scroll-snap-align:start}
- :is(.itinerary-trip,.tokyo-trip) .meal+.meal {border-left:0}:is(.itinerary-trip,.tokyo-trip) .meal-controls {padding:12px 16px 0}
- :is(.itinerary-trip,.tokyo-trip) .info-row {grid-template-columns:2.5em minmax(0,1fr);gap:8px}
- :is(.itinerary-trip,.tokyo-trip) .day-summary {grid-template-columns:1fr}:is(.itinerary-trip,.tokyo-trip) .day-summary button {min-height:64px}
- :is(.itinerary-trip,.tokyo-trip) .daily-map {padding:16px}:is(.itinerary-trip,.tokyo-trip) .tokyo-map {height:352px}
- :is(.itinerary-trip,.tokyo-trip) .flight {padding:16px}
+.itinerary-trip *, .itinerary-trip *::before, .itinerary-trip *::after { box-sizing: border-box; }
+.itinerary-trip [hidden] { display: none !important; }
+.itinerary-trip a { color: inherit; text-underline-offset: 3px; }
+.itinerary-trip button, .itinerary-trip select { font: inherit; }
+.itinerary-trip button, .itinerary-trip summary { cursor: pointer; }
+.itinerary-trip button:disabled { opacity: .55; cursor: default; }
+.itinerary-trip :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.itinerary-trip h1, .itinerary-trip h2, .itinerary-trip h3, .itinerary-trip p { margin: 0; }
+.itinerary-trip h2, .itinerary-trip h3 { line-height: 1.45; overflow-wrap: anywhere; }
+.itinerary-trip h2 { font-size: 21px; }
+.itinerary-trip h3 { font-size: 17px; }
+.itinerary-trip .shell {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  padding: env(safe-area-inset-top) max(var(--inset), env(safe-area-inset-right))
+    calc(36px + env(safe-area-inset-bottom)) max(var(--inset), env(safe-area-inset-left));
 }
-@media(prefers-reduced-motion:reduce) {:is(.itinerary-trip,.tokyo-trip) * {scroll-behavior:auto!important;transition:none!important}}
+.itinerary-trip .topnav { padding: 0; }
+.itinerary-trip .topnav a { display: inline-flex; min-height: 44px; align-items: center; }
+.itinerary-trip .hero { padding: 2px 0 8px; }
+.itinerary-trip .hero h1 {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+  font-size: clamp(23px, 3.5vw, 32px); line-height: 1.25;
+}
+.itinerary-trip .trip-dates { color: var(--muted); font-size: 13px; font-weight: 400; }
 
-/* Mobile reading density: category landmarks and a connected transit diagram. */
-:is(.itinerary-trip,.tokyo-trip) {font-size:14px}
-:is(.itinerary-trip,.tokyo-trip) .card {position:relative}
-:is(.itinerary-trip,.tokyo-trip) .card p,:is(.itinerary-trip,.tokyo-trip) .info-row {font-size:14px;line-height:1.6}
-:is(.itinerary-trip,.tokyo-trip) .activity-content {position:relative;padding:16px}
-:is(.itinerary-trip,.tokyo-trip) .activity-content h3 {font-size:17px;gap:8px;margin:6px 0 10px;padding-right:32px}
-:is(.itinerary-trip,.tokyo-trip) .activity-content>.time {padding-right:40px;font-size:13px}
-:is(.itinerary-trip,.tokyo-trip) .activity-number {flex-basis:24px;min-width:24px;height:24px;border-color:var(--category,var(--line));color:var(--category,var(--soft));font-size:12px}
-:is(.itinerary-trip,.tokyo-trip) .itinerary-stop {border-top:2px solid var(--category);border-radius:12px;margin-bottom:16px}
-:is(.itinerary-trip,.tokyo-trip) .card.itinerary-stop {border-top:2px solid var(--category);border-radius:12px;margin-bottom:16px}
-:is(.itinerary-trip,.tokyo-trip) [data-kind=food]>.meal-grid,:is(.itinerary-trip,.tokyo-trip) .card[data-kind=shop],:is(.itinerary-trip,.tokyo-trip) .card[data-kind=spot] {background:color-mix(in srgb,var(--category) 5%,var(--panel))}
-:is(.itinerary-trip,.tokyo-trip) .badge {font-size:12px;font-weight:500}
-:is(.itinerary-trip,.tokyo-trip) .meal-section .meal.food {background:none;background-image:none;border:0}
-:is(.itinerary-trip,.tokyo-trip) .reco>span:last-child {color:var(--category,var(--text))}
-:is(.itinerary-trip,.tokyo-trip) .info-row {padding:5px 0;gap:8px}
-:is(.itinerary-trip,.tokyo-trip) .info-row .info-label {font-size:13px}
-:is(.itinerary-trip,.tokyo-trip) .store-info {gap:2px;margin-top:4px}
-:is(.itinerary-trip,.tokyo-trip) .note {font-size:13px;padding-top:8px;line-height:1.6}
-:is(.itinerary-trip,.tokyo-trip) .map-icon {position:absolute;right:8px;top:8px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#a9d8fb;text-decoration:none;z-index:1}
-:is(.itinerary-trip,.tokyo-trip) .map-icon .ui-icon {width:20px;height:20px}
-:is(.itinerary-trip,.tokyo-trip) .map-icon:hover {background:#294454;color:#d5edff}
-:is(.itinerary-trip,.tokyo-trip) .place-details>summary {font-size:12px;min-height:36px;padding:6px 0}
-:is(.itinerary-trip,.tokyo-trip) .place-details .actions {margin:4px 0}
-:is(.itinerary-trip,.tokyo-trip) .transport-disclosure {border-radius:0 0 12px 12px}
-:is(.itinerary-trip,.tokyo-trip) .transport-disclosure>summary {padding:10px 16px;min-height:64px;gap:8px}
-:is(.itinerary-trip,.tokyo-trip) .transport-top {font-size:13px;gap:4px 8px}
-:is(.itinerary-trip,.tokyo-trip) .transport-time {font-size:14px}
-:is(.itinerary-trip,.tokyo-trip) .transport-lines {font-size:12px}
-:is(.itinerary-trip,.tokyo-trip) .transport-body {position:relative;padding:8px 16px 12px}
-:is(.itinerary-trip,.tokyo-trip) .transport-body>.map-icon {top:4px;right:4px}
-:is(.itinerary-trip,.tokyo-trip) .transport-origin {margin:4px 36px 12px 0;font-size:12px;line-height:1.6}
-:is(.itinerary-trip,.tokyo-trip) .rail-steps {padding:0;margin:8px 0 12px}
-:is(.itinerary-trip,.tokyo-trip) .rail-leg {position:relative;margin:0;padding:0 0 0 24px;border:0}
-:is(.itinerary-trip,.tokyo-trip) .rail-leg::before {content:"";position:absolute;left:4px;top:16px;bottom:0;width:3px;background:var(--rail)}
-:is(.itinerary-trip,.tokyo-trip) .route-station {position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px;align-items:start;padding:3px 0}
-:is(.itinerary-trip,.tokyo-trip) .route-station::before {content:"";position:absolute;left:-24px;top:14px;width:11px;height:11px;border:2px solid var(--rail);border-radius:50%;background:var(--panel);z-index:1}
-:is(.itinerary-trip,.tokyo-trip) .station-role {font-size:11px;color:var(--muted);padding-top:5px}
-:is(.itinerary-trip,.tokyo-trip) .station-sign {display:flex;align-items:flex-start;gap:8px;min-height:44px;padding:2px 0;border:0;background:none;border-radius:0;font-size:14px}
-:is(.itinerary-trip,.tokyo-trip) .station-sign>b {display:flex;align-items:center;justify-content:center;flex:0 0 42px;min-width:42px;height:24px;min-height:24px;border:1px solid var(--rail);border-radius:5px;background:var(--panel2);color:var(--text);font-size:11px}
-:is(.itinerary-trip,.tokyo-trip) .station-sign>span {display:block;min-width:0;line-height:1.5}
-:is(.itinerary-trip,.tokyo-trip) .station-zh {display:inline;font-weight:500}
-:is(.itinerary-trip,.tokyo-trip) .station-jp {display:inline;margin-left:6px;color:var(--soft);font-size:12px;font-weight:400}
-:is(.itinerary-trip,.tokyo-trip) .station-sign .station-en {display:block;margin:0;font-size:12px;line-height:1.5;color:var(--muted);font-weight:400;letter-spacing:0;opacity:1}
-:is(.itinerary-trip,.tokyo-trip) .station-sign .translation-note {font-size:11px;line-height:1.5}
-:is(.itinerary-trip,.tokyo-trip) .rail-heading {display:flex;gap:4px 8px;justify-content:flex-start;align-items:baseline;margin:2px 0 0 32px;font-size:13px}
-:is(.itinerary-trip,.tokyo-trip) .rail-heading b {color:var(--text);font-weight:500}
-:is(.itinerary-trip,.tokyo-trip) .rail-heading span {margin:0;font-size:12px}
-:is(.itinerary-trip,.tokyo-trip) .ride-direction {margin:0 0 4px 32px!important;font-size:12px!important;line-height:1.5}
-:is(.itinerary-trip,.tokyo-trip) .rail-source {margin-left:32px}
-:is(.itinerary-trip,.tokyo-trip) .rail-source summary {font-size:11px;line-height:1.5;color:var(--muted);padding:2px 0}
-:is(.itinerary-trip,.tokyo-trip) .rail-source .source-link {min-height:32px;font-size:12px;padding:4px 0}
-:is(.itinerary-trip,.tokyo-trip) .transfer-label {position:relative;margin:0;padding:6px 0 6px 24px;font-size:12px;line-height:1.5;color:#e3c687}
-:is(.itinerary-trip,.tokyo-trip) .transfer-label::before {content:"";position:absolute;left:5px;top:0;bottom:0;border-left:2px dotted #8c969e}
-:is(.itinerary-trip,.tokyo-trip) .walking,:is(.itinerary-trip,.tokyo-trip) .access-info,:is(.itinerary-trip,.tokyo-trip) .access-info p {font-size:12px;line-height:1.65;margin-top:8px}
-:is(.itinerary-trip,.tokyo-trip) .day-reason {font-size:14px;line-height:1.6}
-:is(.itinerary-trip,.tokyo-trip) .day-stay {font-size:12px;padding:8px 12px;margin-bottom:16px}
-:is(.itinerary-trip,.tokyo-trip) .dayhead h2 {font-size:20px}
-:is(.itinerary-trip,.tokyo-trip) .tab {font-size:13px;padding:8px 10px}
-:is(.itinerary-trip,.tokyo-trip) .tab.active {color:#d1edda;border-color:#557961;background:#26372d}
-:is(.itinerary-trip,.tokyo-trip) .hero {padding:16px 0}
-:is(.itinerary-trip,.tokyo-trip) .hero h1 {font-size:26px}
-:is(.itinerary-trip,.tokyo-trip) .day-picker {margin:12px 0 16px;font-size:13px}
-@media(max-width:600px) {
- :is(.itinerary-trip,.tokyo-trip) .shell {padding-left:12px;padding-right:12px}
- :is(.itinerary-trip,.tokyo-trip) .tabs {margin:0 -12px;padding:6px 12px}
- :is(.itinerary-trip,.tokyo-trip) .itinerary-list {padding-left:12px}
- :is(.itinerary-trip,.tokyo-trip) .itinerary-stop::before {left:-16px;top:20px}
- :is(.itinerary-trip,.tokyo-trip) .activity-content {padding:12px}
- :is(.itinerary-trip,.tokyo-trip) .activity-content h3 {font-size:16px}
- :is(.itinerary-trip,.tokyo-trip) .activity-content .info-row {font-size:14px;grid-template-columns:2.4em minmax(0,1fr)}
- :is(.itinerary-trip,.tokyo-trip) .transport-disclosure>summary {padding:8px 12px}
- :is(.itinerary-trip,.tokyo-trip) .transport-body {padding:8px 12px 12px}
- :is(.itinerary-trip,.tokyo-trip) .hero h1 {font-size:24px}
- :is(.itinerary-trip,.tokyo-trip) .dayhead {margin-top:20px}:is(.itinerary-trip,.tokyo-trip) .dayhead h2 {font-size:19px}
- :is(.itinerary-trip,.tokyo-trip) .meal-controls {padding:8px 12px 0}
- :is(.itinerary-trip,.tokyo-trip) .meal-controls button {font-size:12px;padding:6px 8px}
+.itinerary-trip .legend, .itinerary-trip .map-legend {
+  display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0; color: var(--muted); font-size: 13px;
+}
+.itinerary-trip :is(.legend, .map-legend) span::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px;
+  border-radius: 50%; vertical-align: 2px; background: var(--category, var(--muted));
+}
+.itinerary-trip :is(.legend span:nth-child(1), .map-legend span:nth-child(2), [data-kind="food"]) { --category: var(--food); }
+.itinerary-trip :is(.legend span:nth-child(2), .map-legend span:nth-child(3), [data-kind="shop"]) { --category: var(--shop); }
+.itinerary-trip :is(.legend span:nth-child(3), .map-legend span:nth-child(4), [data-kind="spot"]) { --category: var(--spot); }
+.itinerary-trip .trip-controls {
+  display: grid; gap: 6px; position: sticky; top: 0; z-index: 600;
+  margin: 0 calc(-1 * var(--inset)) 16px; padding: max(6px, env(safe-area-inset-top)) var(--inset) 6px;
+  border-bottom: 1px solid var(--line); background: var(--bg);
+}
+.itinerary-trip nav.tabs {
+  display: flex; align-items: center; flex: 1; min-width: 0; gap: 4px; padding: 2px;
+  overflow: auto hidden; overscroll-behavior-inline: contain; scrollbar-width: thin;
+  scrollbar-color: #465469 var(--bg);
+}
+.itinerary-trip .tab {
+  flex: none; min-height: 44px; padding: 8px 12px; border: 1px solid transparent; border-radius: 8px;
+  background: transparent; color: var(--muted); font-size: 13px; white-space: nowrap;
+}
+.itinerary-trip .tab.active { color: #0b2114; background: var(--accent); font-weight: 700; }
+.itinerary-trip .picker-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.itinerary-trip .picker-row .legend { flex-wrap: nowrap; margin: 0; white-space: nowrap; }
+.itinerary-trip .day-picker { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.itinerary-trip .day-picker span { flex: none; }
+.itinerary-trip .day-picker select {
+  width: 100%; min-width: 0; max-width: 28rem; min-height: 44px; padding: 6px 10px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text);
+  color-scheme: dark; text-overflow: ellipsis;
+}
+
+.itinerary-trip .section-title { margin: 18px 0 10px; }
+.itinerary-trip .dayhead h2 { margin: 0 0 4px; }
+.itinerary-trip .day-reason { margin-bottom: 12px; color: var(--soft); }
+.itinerary-trip .day-reason:empty { display: none; }
+.itinerary-trip :is(.day-stay, .trip-notices, .note-list, .reservation-highlights) {
+  padding-inline-start: 1.5em; color: var(--soft);
+}
+.itinerary-trip :is(.day-stay, .reservation-highlights) {
+  padding: 10px 14px 10px 30px; border-inline-start: 2px solid var(--gold);
+  border-radius: 4px; background: #241e16; color: #f8dfb4;
+}
+.itinerary-trip :is(.trip-notices, .note-list, .reservation-highlights) li + li { margin-top: 4px; }
+
+.itinerary-trip :is(.card, .meal-section, .flight, .daily-map, .agenda, .plan-extras) {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+}
+.itinerary-trip .card, .itinerary-trip .daily-map, .itinerary-trip .flight { padding: 16px; margin: 0 0 12px; }
+.itinerary-trip .overview-flights { margin: 0 0 12px; }
+.itinerary-trip .overview-flights:has(> :only-child) { grid-template-columns: 1fr; }
+.itinerary-trip .overview-flights .flight { margin: 0; }
+.itinerary-trip .flight-no { font-size: 15px; }
+.itinerary-trip .flight-date, .itinerary-trip .airport span { font-size: 13px; }
+.itinerary-trip .flight-meta { margin-top: 10px; font-size: 13px; }
+.itinerary-trip .terminal { box-shadow: none; color: var(--soft); background: var(--panel2); border-color: var(--line); }
+
+.itinerary-trip .agenda { margin: 0 0 14px; overflow: hidden; }
+.itinerary-trip .agenda summary, .itinerary-trip .plan-extras > summary { padding: 10px 16px; min-height: 44px; font-weight: 700; }
+.itinerary-trip .agenda ol { list-style: none; margin: 0; padding: 0 12px 8px; }
+.itinerary-trip .agenda li + li { border-top: 1px solid var(--line); }
+.itinerary-trip .agenda a {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 5px 4px;
+  color: var(--soft); text-decoration: none;
+}
+.itinerary-trip .agenda :is(time, .agenda-time) { min-width: 5ch; color: var(--accent); }
+.itinerary-trip .agenda a:hover, .itinerary-trip .agenda a:focus-visible { color: var(--text); background: var(--panel2); }
+.itinerary-trip :is(.itinerary-stop, .daily-map h3) { scroll-margin-top: var(--trip-controls-height, 128px); }
+.itinerary-trip .appointments { margin: 0 0 12px; padding: 10px 14px 4px; border: 1px solid #56452f; border-radius: 12px; background: #1e1913; }
+.itinerary-trip .appointments h3 { color: var(--gold); font-size: 14px; }
+.itinerary-trip .appointments ul { display: flex; flex-wrap: wrap; gap: 0 16px; list-style: none; margin: 0; padding: 0; }
+.itinerary-trip .appointments a { display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; }
+.itinerary-trip .appointments a span { color: var(--gold); flex: none; }
+.itinerary-trip .appointments a strong { overflow-wrap: anywhere; }
+.itinerary-trip .appointments a:hover strong { text-decoration: underline; }
+
+.itinerary-trip .itinerary-list { position: relative; margin-top: 16px; padding-inline-start: 12px; }
+.itinerary-trip .itinerary-list::before {
+  content: ""; position: absolute; inset: 14px auto 14px 2px; width: 1px; background: var(--line);
+}
+.itinerary-trip .itinerary-stop {
+  position: relative; margin: 0 0 12px; padding: 0;
+  border-top: 2px solid var(--category, #7b899b);
+}
+.itinerary-trip .itinerary-stop::before {
+  content: ""; position: absolute; top: 21px; left: -14px; width: 7px; height: 7px;
+  border-radius: 50%; background: var(--category, #7b899b); outline: 3px solid var(--bg);
+}
+.itinerary-trip .activity-content { padding: 14px 16px; min-width: 0; }
+.itinerary-trip .place-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.itinerary-trip .place-heading > div { min-width: 0; }
+.itinerary-trip .place-navigation {
+  display: grid; place-items: center; flex: 0 0 44px; height: 44px;
+  border: 1px solid #416752; border-radius: 10px; background: #1e3428; color: var(--accent);
+}
+.itinerary-trip .place-navigation:hover { background: #2a4735; }
+.itinerary-trip .place-navigation .ui-icon { width: 21px; height: 21px; }
+.itinerary-trip .activity-content h3 { display: flex; align-items: flex-start; gap: 8px; margin: 6px 0; }
+.itinerary-trip .activity-number {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  min-width: 24px; height: 24px; padding: 0 4px; border: 1px solid var(--line); border-radius: 6px;
+  color: var(--category, var(--soft)); font-size: 12px;
+}
+.itinerary-trip .time { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; color: var(--soft); }
+.itinerary-trip .badge { color: var(--category, var(--muted)); font-size: 13px; }
+.itinerary-trip .designated { color: var(--gold); padding: 0 6px; border: 1px solid #725a31; border-radius: 6px; font-size: 12px; }
+.itinerary-trip .local-name { color: var(--muted); overflow-wrap: anywhere; }
+.itinerary-trip .store-info { display: grid; gap: 5px; margin-top: 8px; }
+.itinerary-trip .store-info:empty { display: none; }
+.itinerary-trip .info-row { display: grid; grid-template-columns: 2em minmax(0, 1fr); gap: 8px; color: var(--soft); }
+.itinerary-trip .info-row .info-label { color: var(--muted); }
+.itinerary-trip .reco > span:last-child { color: var(--category, var(--soft)); }
+.itinerary-trip .note { margin-block: 8px; }
+.itinerary-trip .stay-summary :is(p,.note-list) { margin-top: 4px; color: var(--soft); }
+
+.itinerary-trip .actions { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 8px; }
+.itinerary-trip .actions:empty { display: none; }
+.itinerary-trip :is(.btn, .meal-controls button) {
+  display: inline-flex; justify-content: center; align-items: center; min-height: 44px; min-width: 44px;
+  padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel2); color: var(--text); text-decoration: none;
+}
+.itinerary-trip .btn.primary { border-color: #3e5646; background: #23382b; color: #e3f8e8; font-weight: 600; }
+.itinerary-trip .btn.primary:hover { background: #2a4735; }
+.itinerary-trip .ui-icon { width: 18px; height: 18px; vertical-align: -4px; }
+.itinerary-trip :is(.place-details, .trip-sources) > summary {
+  min-height: 44px; padding: 11px 0; color: var(--muted);
+}
+.itinerary-trip .address-row { align-items: baseline; }
+.itinerary-trip .copy-address {
+  justify-self: start; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none;
+  font: inherit; color: inherit; text-align: start; overflow-wrap: anywhere;
+}
+.itinerary-trip .address-row :is(.address-copy-status, textarea) { grid-column: 2; }
+.itinerary-trip .address-copy-status { color: var(--muted); font-size: 13px; }
+.itinerary-trip .address-copy-status:empty { position: absolute; }
+.itinerary-trip textarea { width: 100%; font: inherit; background: var(--panel2); color: var(--text); }
+.itinerary-trip .source-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
+.itinerary-trip .trip-sources { margin-top: 16px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; }
+
+.itinerary-trip .transport-disclosure {
+  border-top: 1px solid #3b5947; border-radius: 0 0 var(--radius) var(--radius); background: #131e18;
+}
+.itinerary-trip .transport-disclosure > summary {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr) 18px; gap: 8px; align-items: start;
+  list-style: none; min-height: 62px; padding: 10px 16px; color: var(--accent);
+}
+.itinerary-trip .transport-disclosure > summary::-webkit-details-marker { display: none; }
+.itinerary-trip .transport-summary { display: grid; gap: 2px; min-width: 0; }
+.itinerary-trip .transport-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.itinerary-trip .transport-top strong { overflow-wrap: anywhere; }
+.itinerary-trip :is(.transport-top > span, .transport-lines, .transport-origin, .route-note) { color: var(--soft); font-size: 13px; }
+.itinerary-trip .transport-time { color: var(--text); }
+.itinerary-trip .transport-warning { color: var(--gold); font-size: 13px; }
+.itinerary-trip .transport-disclosure[open] .transport-toggle { transform: rotate(180deg); }
+.itinerary-trip .transport-body { padding: 10px 16px 14px; border-top: 1px solid #3b5947; }
+.itinerary-trip .transport-body .route-note { margin: 8px 0; }
+.itinerary-trip .arrival-access {
+  display: grid; gap: 6px; margin: 10px 0; padding: 9px 12px;
+  border: 1px solid #365340; border-radius: 8px; background: #172820;
+}
+.itinerary-trip .arrival-access > div { display: grid; grid-template-columns: 3em minmax(0, 1fr); gap: 8px; }
+.itinerary-trip .arrival-access dt { color: var(--accent); font-weight: 600; }
+.itinerary-trip .arrival-access dd { margin: 0; }
+.itinerary-trip :is(.walking-list, .route-notes) { margin: 8px 0; padding-inline-start: 1.4em; color: var(--soft); }
+.itinerary-trip :is(.walking-list, .route-notes) li + li { margin-top: 4px; }
+.itinerary-trip .source-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.itinerary-trip .source-groups ul { margin-top: 4px; padding-inline-start: 1.4em; }
+.itinerary-trip .transport-disclosure summary:hover { background: #192a20; border-radius: inherit; }
+
+.itinerary-trip .rail-steps { list-style: none; margin: 10px 0; padding: 0; }
+.itinerary-trip .rail-leg { position: relative; padding: 0 0 0 16px; }
+.itinerary-trip .rail-leg::before {
+  content: ""; position: absolute; left: 4px; top: 11px; bottom: 0;
+  width: 3px; background: var(--rail);
+}
+.itinerary-trip .route-station { position: relative; display: grid; grid-template-columns: 2.3em minmax(0, 1fr); gap: 4px; }
+.itinerary-trip .route-station::before {
+  content: ""; position: absolute; left: -16px; top: 10px; width: 11px; height: 11px;
+  border: 2px solid var(--rail); border-radius: 50%; background: var(--panel);
+}
+.itinerary-trip .station-role { padding-top: 5px; font-size: 12px; color: var(--muted); }
+.itinerary-trip .station-sign {
+  min-height: 44px; display: flex; align-items: flex-start; gap: 8px;
+  padding: 2px 0; font-weight: 600; text-decoration: none;
+}
+.itinerary-trip .station-sign > b {
+  flex: 0 0 3.4em; text-align: center; min-height: 24px; padding: 1px 3px;
+  border: 1px solid var(--rail); border-radius: 5px; background: var(--panel2); font-size: 12px;
+}
+.itinerary-trip .station-sign > span { min-width: 0; overflow-wrap: anywhere; }
+.itinerary-trip .station-local { margin-left: 5px; color: var(--soft); font-weight: 400; }
+.itinerary-trip .station-sign small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.itinerary-trip .rail-heading { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-left: 2.3em; }
+.itinerary-trip .rail-heading span, .itinerary-trip .ride-direction { color: var(--muted); }
+.itinerary-trip .ride-direction { margin-left: 2.5em; font-size: 13px; }
+.itinerary-trip .transfer-label { border-left: 2px dotted #8c969e; margin-left: 4px; padding: 5px 0 8px 10px; color: var(--gold); }
+.itinerary-trip .transfer-instructions { margin: 2px 0 0; padding-inline-start: 1.25em; color: var(--soft); font-size: 13px; }
+.itinerary-trip .through-service { border-left-style: solid; color: var(--accent); }
+.itinerary-trip .walking-step { padding: 3px 0 7px 16px; color: var(--soft); font-size: 13px; }
+
+.itinerary-trip .meal-heading { margin: 12px 16px 4px; color: var(--food); font-size: 14px; }
+.itinerary-trip .meal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr)); }
+.itinerary-trip .meal-grid .meal + .meal { border-inline-start: 1px solid var(--line); }
+.itinerary-trip .meal-controls { display: none; }
+.itinerary-trip .meal-reservation { margin-block: 8px; color: var(--muted); font-size: 13px; }
+.itinerary-trip .meal-reservation[data-reservation="confirmed"] { --reservation-color: var(--accent); }
+.itinerary-trip .meal-reservation[data-reservation="pending"] { --reservation-color: var(--gold); }
+.itinerary-trip .reservation-badge {
+  display: inline-block; padding: 2px 7px; border: 1px solid currentColor; border-radius: 6px;
+  color: var(--reservation-color, var(--muted)); font-weight: 600;
+}
+.itinerary-trip details.meal-reservation { border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); }
+.itinerary-trip .meal-reservation summary {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-height: 44px; padding: 6px 10px; list-style: none;
+}
+.itinerary-trip .meal-reservation summary::-webkit-details-marker { display: none; }
+.itinerary-trip .meal-reservation summary svg { margin-inline-start: auto; }
+.itinerary-trip .meal-reservation[open] summary svg { transform: rotate(180deg); }
+.itinerary-trip .meal-reservation dl {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px;
+  margin: 0; padding: 8px 10px; border-top: 1px solid var(--line);
+}
+.itinerary-trip .meal-reservation dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.itinerary-trip .meal-reservation .note-list { margin: 0 10px 10px; }
+
+.itinerary-trip .daily-map { margin: 16px 0 0; }
+.itinerary-trip .daily-map h3 { margin: 0 0 8px; }
+.itinerary-trip .daily-map p { color: var(--muted); font-size: 13px; }
+.itinerary-trip .map-status { margin: 8px 0; }
+.itinerary-trip .map-status:empty { display: none; }
+.itinerary-trip .route-map {
+  height: 414px; margin-top: 12px; overflow: hidden; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--panel2); isolation: isolate;
+}
+.itinerary-trip .route-map.leaflet-container { background: #e1e6e4; }
+.itinerary-trip .route-map .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px; }
+.itinerary-trip .route-map-icon { display: grid; place-items: center; }
+.itinerary-trip .route-map-pin {
+  display: flex; align-items: center; justify-content: center; width: 38px; height: 38px;
+  border: 2px solid #fff; border-radius: 50%; background: var(--pin); color: #11151d;
+  font-size: 12px; font-weight: 700;
+}
+.itinerary-trip .day-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.itinerary-trip .day-summary button {
+  position: relative; display: grid; align-content: start; gap: 2px; min-width: 0; min-height: 68px;
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 30px 10px 12px;
+  color: var(--text); background: var(--panel); text-align: start; overflow-wrap: anywhere;
+}
+.itinerary-trip .day-summary button:hover { background: var(--panel2); }
+.itinerary-trip :is(.day-summary b, .summary-arrow) { color: var(--accent); }
+.itinerary-trip .day-summary small { color: var(--muted); font-size: 13px; }
+.itinerary-trip .summary-arrow { position: absolute; inset: 12px 12px auto auto; }
+.itinerary-trip .plan-extras { margin: 10px 0; overflow: hidden; padding: 0 14px 0; color: var(--soft); }
+.itinerary-trip .plan-extras[open] { padding-bottom: 14px; }
+.itinerary-trip .plan-extras > summary { padding-inline: 2px; }
+.itinerary-trip .coupon-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.itinerary-trip .coupon-card { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); }
+.itinerary-trip .coupon-card p { margin: 6px 0; }
+.itinerary-trip .coupon-tag { color: var(--muted); }
+.itinerary-trip .coupon-card a { display: block; padding: 10px 0; min-height: 44px; }
+.itinerary-trip .coupon-image, .itinerary-trip .coupon-codes img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+.itinerary-trip .coupon-image { max-height: 320px; object-fit: contain; object-position: left center; }
+.itinerary-trip .foot { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); }
+
+@media (max-width: 600px) {
+  .itinerary-trip { --inset: 14px; }
+  .itinerary-trip :is(.picker-row, .picker-row .legend) { gap: 8px; }
+  .itinerary-trip .day-picker { gap: 6px; }
+  .itinerary-trip :is(.day-picker > span, .picker-row .legend) { font-size: 12px; }
+  .itinerary-trip .picker-row .legend span::before { margin-right: 4px; }
+  .itinerary-trip .day-picker select { padding-inline: 6px; }
+  .itinerary-trip .day-summary, .itinerary-trip .coupon-grid { grid-template-columns: minmax(0, 1fr); }
+  .itinerary-trip .route-map { height: 352px; }
+  .itinerary-trip .transport-disclosure > summary { grid-template-columns: minmax(0, 1fr) 18px; }
+  .itinerary-trip .transport-symbol { display: none; }
+  .itinerary-trip .meal-grid:not(.single-meal) {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain;
+    scrollbar-width: thin; scrollbar-color: #465469 var(--bg);
+  }
+  .itinerary-trip .meal-grid:not(.single-meal) > .meal { flex: 0 0 100%; scroll-snap-align: start; }
+  .itinerary-trip .meal-grid .meal + .meal { border-inline-start: 0; }
+  .itinerary-trip .meal-controls {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    padding: 4px 14px; color: var(--soft);
+  }
+  .itinerary-trip .flight-route { grid-template-columns: 1fr; align-items: start; gap: 4px; }
+  .itinerary-trip .airport.right { align-items: flex-start; text-align: start; }
+  .itinerary-trip .flight-route .plane { transform: rotate(90deg); transform-origin: 9px 50%; }
 }

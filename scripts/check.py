@@ -6,6 +6,8 @@ import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
+from build import load_catalog
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -40,13 +42,15 @@ class Page(HTMLParser):
                 self.errors.append(f'Unexpected closing section: {self.path}')
 
     def handle_data(self, data):
-        if '\ufffd' in data or re.search(r'\?{2,}', data):
+        if '\ufffd' in data or re.search(r'\?{2,}|[（(]\?[）)]|ï»¿|â€', data):
             self.errors.append(f'Corrupted text: {self.path}: {data[:80]!r}')
 
 
 def main():
     subprocess.run([sys.executable, str(ROOT / 'scripts/build.py'), '--check'], check=True)
-    paths = [ROOT / 'index.html', ROOT / '404.html'] + list(ROOT.glob('japan/**/*.html')) + list(ROOT.glob('korea/**/*.html'))
+    paths = [ROOT / 'index.html', ROOT / '404.html']
+    for country in load_catalog()['countries']:
+        paths.extend((ROOT / country['slug']).rglob('*.html'))
     pages = {p.resolve(): Page(p) for p in paths}
     errors = []
     count = 0

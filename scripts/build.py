@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 
+from render_trip import render_trip
+
 ROOT = Path(__file__).resolve().parents[1]
 NAV_PATTERN = r'<!-- TRIP_NAV_START -->.*?<!-- TRIP_NAV_END -->'
 
@@ -34,7 +36,7 @@ def load_catalog():
         path = f"{trip['country']}/{trip['startDate']}/"
         if trip['id'] in ids or path in paths:
             raise ValueError('Trip IDs and country/date paths must be unique')
-        if not (ROOT / path / 'index.html').is_file():
+        if not trip.get('data') and not (ROOT / path / 'index.html').is_file():
             raise ValueError(f'Missing itinerary page: {path}')
         ids.add(trip['id'])
         paths.add(path)
@@ -65,12 +67,14 @@ def generate(catalog):
         <span class="open">查看行程 →</span>
       </a></li>''')
             page = ROOT / slug / start / 'index.html'
-            html = page.read_text(encoding='utf-8')
+            html = render_trip(trip) if trip.get('data') else page.read_text(encoding='utf-8')
             nav = f'''<!-- TRIP_NAV_START -->
-  <nav class="topnav" aria-label="旅程導覽"><a href="../../">Travel Index</a> / <a href="../">{name}</a> / {start.replace('-', '/')} {escape(trip['city'])}</nav>
-  <nav class="trip-switch" aria-label="{name}行程日期">'''
-            nav += ''.join(f'<a href="../{t["startDate"]}/"' + (' aria-current="page"' if t['id'] == trip['id'] else '') + f'>{t["startDate"].replace("-", "/")} {escape(t["city"])}</a>' for t in group)
-            nav += '</nav>\n  <!-- TRIP_NAV_END -->'
+  <nav class="topnav" aria-label="旅程導覽"><a href="../../">Travel Index</a> / <a href="../">{name}</a> / {start.replace('-', '/')} {escape(trip['city'])}</nav>'''
+            if not trip.get('data'):
+                nav += f'\n  <nav class="trip-switch" aria-label="{name}行程日期">'
+                nav += ''.join(f'<a href="../{t["startDate"]}/"' + (' aria-current="page"' if t['id'] == trip['id'] else '') + f'>{t["startDate"].replace("-", "/")} {escape(t["city"])}</a>' for t in group)
+                nav += '</nav>'
+            nav += '\n  <!-- TRIP_NAV_END -->'
             if len(re.findall(NAV_PATTERN, html, re.S)) != 1:
                 raise ValueError(f'Expected one navigation marker pair: {page.relative_to(ROOT)}')
             output[page.relative_to(ROOT).as_posix()] = re.sub(NAV_PATTERN, lambda _: nav, html, flags=re.S)

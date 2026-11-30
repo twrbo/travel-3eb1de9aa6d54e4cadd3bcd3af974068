@@ -114,6 +114,7 @@
 .itinerary-trip .flight-airport time { font-size: clamp(15px, 4.1vw, 23px); font-weight: 700; line-height: 1.25; }
 .itinerary-trip .flight-airport > span { color: var(--muted); font-size: 12px; }
 .itinerary-trip .flight-airport b { color: var(--soft); }
+.itinerary-trip .flight-terminal { padding: 0 3px; border-radius: 4px; background: var(--panel2); color: var(--gold); font-size: 11px; font-weight: 700; }
 .itinerary-trip :is(.flight-arrow, .flight-offset) { color: var(--accent); }
 .itinerary-trip .flight .detail-body { font-size: 13px; }
 .itinerary-trip .stay-summary { padding: 12px 14px 0; }

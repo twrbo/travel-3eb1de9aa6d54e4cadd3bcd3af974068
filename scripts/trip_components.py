@@ -334,12 +334,9 @@ def flight(data):
         shown = short_terminal[0] if short_terminal else terminal
         date_suffix = f'<small class="flight-offset">{offset:+d} 日</small>' if offset else ''
         return (f'<div class="flight-airport"><time datetime="{e(when.isoformat())}">{when:%H:%M}</time>{date_suffix}'
-                f'<span><b>{e(endpoint["code"])}</b> {e(shown)}</span></div>')
+                f'<span><b>{e(endpoint["code"])}</b> <span class="flight-terminal">{e(shown)}</span></span></div>')
 
     flight_details = [f'{data["airline"]} · 飛行 {hours} 小時 {remaining} 分']
-    for label, key in (('起飛', 'departure'), ('抵達', 'arrival')):
-        endpoint = data[key]
-        flight_details.append(f'{label} {endpoint["name"]} · {endpoint.get("terminal") or "航廈待確認"}')
     flight_details.extend((f'座位 {data.get("seats") or "資料未提供"}', f'行李 {data.get("baggage") or "資料未提供"}'))
     flight_details_html = disclosure('航班詳情', notes(flight_details, 'note-list') + notes(data.get('notes'), 'note-list'))
     return f'''

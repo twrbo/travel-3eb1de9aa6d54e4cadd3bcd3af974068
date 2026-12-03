@@ -31,30 +31,25 @@
       "osm_id": 173154847
     },
     "chinya_asakusa": {
-      "query": "Chinya Asakusa Tokyo Japan",
-      "lat": 35.7110872,
-      "lon": 139.7959277,
-      "name": "sukiyaki CHINーYA",
-      "display_name": "sukiyaki CHINーYA, 4, Asakusa 1, Asakusa, Taito, Tokyo, 111-0032, Japan",
-      "osm_type": "node",
-      "osm_id": 6370135087
+      "name": "ちんや 浅草本店",
+      "lat": 35.715022,
+      "lon": 139.801383,
+      "source_url": "https://map.yahoo.co.jp/v3/place/omC0tZStK9I",
+      "checked": "2026-12-01"
     },
     "kappabashi": {
-      "query": "Kappabashi Dougu Street Asakusa Tokyo",
-      "missing": true
-    },
-    "odaiba_park": {
-      "query": "Odaiba Marine Park Tokyo Japan",
-      "lat": 35.631084,
-      "lon": 139.7773535,
-      "name": "Odaiba Marine Park",
-      "display_name": "Odaiba Marine Park, Minato, Tokyo, Japan",
-      "osm_type": "relation",
-      "osm_id": 13893938
+      "name": "合羽橋道具街南端・菊屋橋",
+      "lat": 35.710651,
+      "lon": 139.788233,
+      "source_url": "https://www.navitime.co.jp/poi?spot=02301-1300592",
+      "checked": "2026-12-01"
     },
     "uomasa": {
-      "query": "Unagi Uomasa 4-14-4 Higashi Yotsugi Tokyo",
-      "missing": true
+      "name": "うなぎ 魚政",
+      "lat": 35.732065,
+      "lon": 139.835497,
+      "source_url": "https://unagi-uomasa.jp/tokyo/",
+      "checked": "2026-12-01"
     },
     "shibamata_taishakuten": {
       "query": "Shibamata Taishakuten Tokyo Japan",
@@ -75,8 +70,11 @@
       "osm_id": 1061683061
     },
     "tempura_yamanoue": {
-      "query": "Tempura Yamanoue Tokyo Midtown 9-7-4 Akasaka",
-      "missing": true
+      "name": "てんぷら山の上 Roppongi",
+      "lat": 35.666832,
+      "lon": 139.730537,
+      "source_url": "https://map.yahoo.co.jp/v3/place/aRrEc8Zen0Q",
+      "checked": "2026-12-01"
     },
     "nishiarai_daishi": {
       "query": "Nishiarai Daishi Tokyo Japan",
@@ -181,8 +179,11 @@
       "osm_id": 2201359638
     },
     "workshop_knuckle": {
-      "query": "Workshop Knuckle Musashi Koyama Tokyo",
-      "missing": true
+      "name": "ワークショップナックル 武蔵小山店",
+      "lat": 35.61661826,
+      "lon": 139.71020119,
+      "source_url": "https://map.yahoo.co.jp/v3/place/kMZb37hPu2-",
+      "checked": "2026-12-01"
     },
     "tonkatsu_taiyo": {
       "query": "Tonkatsu Taiyo 1-12-3 Koyama Tokyo",
@@ -196,8 +197,11 @@
       "checked": "2026-11-30"
     },
     "takeshita_street": {
-      "query": "Takeshita Street Harajuku Japan",
-      "missing": true
+      "name": "竹下通原宿站側入口・SWEET BOX",
+      "lat": 35.671345238702,
+      "lon": 139.70352248433,
+      "source_url": "https://map.yahoo.co.jp/v3/place/oujFzSO0bkI",
+      "checked": "2026-12-01"
     },
     "omotesando": {
       "query": "Omotesando Tokyo Japan",
@@ -235,9 +239,11 @@
       "osm_type": "node",
       "osm_id": 7856115778
     },
-    "araiya_bankokubashi": {
-      "query": "Araiya Bankokubashi 2-17 Minatomirai Yokohama",
-      "missing": true
+    "bills_yokohama": {
+      "query": "bills Yokohama Red Brick Warehouse",
+      "lat": 35.4526266,
+      "lon": 139.6429077,
+      "source": "https://maps.app.goo.gl/xDhAt7ayAxjbe3xs6"
     },
     "pacifico_yokohama": {
       "query": "Pacifico Yokohama National Hall Japan",
@@ -272,6 +278,20 @@
       "source_url": "https://ginza-konoha.com/access/",
       "checked": "2026-11-30"
     },
+    "hibiya_midtown": {
+      "name": "東京ミッドタウン日比谷",
+      "lat": 35.673754,
+      "lon": 139.759151,
+      "source_url": "https://www.navitime.co.jp/poi?spot=02301-ni0000322",
+      "checked": "2026-12-02"
+    },
+    "azabudai_christmas": {
+      "name": "麻布台ヒルズ",
+      "lat": 35.661586,
+      "lon": 139.740892,
+      "source_url": "https://www.navitime.co.jp/poi?spot=02301-ni0000193",
+      "checked": "2026-12-02"
+    },
     "marunouchi_nakadori": {
       "name": "KITTE 丸之內",
       "lat": 35.679688,
@@ -297,6 +317,12 @@
       "osm_type": "way",
       "osm_id": 93182025
     },
+    "ueno_park": {
+      "query": "Shinobazu Pond Bentendo, Ueno Park",
+      "lat": 35.7122,
+      "lon": 139.7711,
+      "source": "https://visual.information.jp/geography/map/pl99253/"
+    },
     "ueno_ameyoko": {
       "query": "Ameyoko Ueno Tokyo Japan",
       "lat": 35.7100241,
@@ -307,8 +333,11 @@
       "osm_id": 4496960001
     },
     "sakura_yoshoku": {
-      "query": "Gensen Yoshoku Sakurai 2-9-3 Ueno Tokyo",
-      "missing": true
+      "name": "厳選洋食さくらい",
+      "lat": 35.7079341,
+      "lon": 139.7723214,
+      "source_url": "https://mapfan.com/spots/S3WWH%2CJ%2CC4R0W",
+      "checked": "2026-12-01"
     },
     "nippori_station": {
       "query": "Nippori Station Tokyo Japan",
@@ -327,6 +356,104 @@
       "display_name": "Narita International Airport Terminal 2, Furugome, Narita, Chiba Prefecture, 286-0104, Japan",
       "osm_type": "node",
       "osm_id": 4621613882
+    },
+    "lumine_est": {
+      "name": "ルミネエスト新宿",
+      "lat": 35.691509,
+      "lon": 139.70104,
+      "source_url": "https://www.navitime.co.jp/poi?spot=02022-1277180",
+      "checked": "2026-12-01"
+    },
+    "lumine_2": {
+      "name": "ルミネ新宿 ルミネ2",
+      "lat": 35.689422,
+      "lon": 139.701242,
+      "source_url": "https://www.navitime.co.jp/poi?spot=02301-1400733",
+      "checked": "2026-12-01"
+    },
+    "lumine_1": {
+      "name": "ルミネ新宿 ルミネ1",
+      "lat": 35.689215,
+      "lon": 139.6993,
+      "source_url": "https://www.navitime.co.jp/poi?spot=02301-1400732",
+      "checked": "2026-12-01"
+    },
+    "hikarie_shinqs": {
+      "name": "渋谷ヒカリエ ShinQs",
+      "lat": 35.65902,
+      "lon": 139.70358,
+      "source_url": "https://www.navitime.co.jp/poi?spot=20690-248",
+      "checked": "2026-12-01"
+    },
+    "shibuya_scramble_square": {
+      "name": "渋谷スクランブルスクエア",
+      "lat": 35.658354,
+      "lon": 139.702252,
+      "source_url": "https://www.navitime.co.jp/poi?spot=02301-pn0000342",
+      "checked": "2026-12-01"
+    },
+    "shibuya_109": {
+      "name": "SHIBUYA109 渋谷店",
+      "lat": 35.6596,
+      "lon": 139.69876,
+      "source_url": "https://www.openstreetmap.org/way/55895868",
+      "checked": "2026-12-01"
+    },
+    "shibuya_parco": {
+      "name": "渋谷PARCO",
+      "lat": 35.6619884,
+      "lon": 139.698953,
+      "source_url": "https://mapfan.com/spots/SCQ5Q%2C000%2CW",
+      "checked": "2026-12-01"
+    },
+    "sushi_rikaku": {
+      "name": "鮨りかく",
+      "lat": 35.656227,
+      "lon": 139.7396,
+      "source_url": "https://map.yahoo.co.jp/v3/place/AtrmDPOpahA",
+      "checked": "2026-12-01"
+    },
+    "ueno_yabu_soba": {
+      "name": "上野藪そば",
+      "lat": 35.710175,
+      "lon": 139.775467,
+      "source_url": "https://www.city.taito.lg.jp/kenkohukusi/kenkokikikanrieisei/food/syokuhin-sisetu/index.files/2026ALL-IND-PDF.pdf#page=50",
+      "checked": "2026-12-01"
+    },
+    "yoshiike_dining": {
+      "name": "吉池食堂",
+      "lat": 35.707407368702,
+      "lon": 139.77424226464,
+      "source_url": "https://map.yahoo.co.jp/v3/place/G2iJBv6bG0s",
+      "checked": "2026-12-01"
+    },
+    "beans_akabane": {
+      "name": "赤羽站・Beans 赤羽",
+      "lat": 35.7788096,
+      "lon": 139.7203734,
+      "source_url": "https://beans.jrtk.jp/akabane/shop/access.jsp",
+      "checked": "2026-12-01"
+    },
+    "kamenoko_honten": {
+      "name": "亀の子束子西尾商店 本店",
+      "lat": 35.74365515,
+      "lon": 139.72486381,
+      "source_url": "https://map.yahoo.co.jp/v3/place/OTssnV_Fxds",
+      "checked": "2026-12-01"
+    },
+    "hands_shinjuku": {
+      "name": "ハンズ新宿店",
+      "lat": 35.6873459,
+      "lon": 139.7020899,
+      "source_url": "https://mapfan.com/spots/SCQ5Q%2C00S%2C5",
+      "checked": "2026-12-01"
+    },
+    "ichiran_ikebukuro_ekimae": {
+      "name": "一蘭 池袋駅前店",
+      "lat": 35.7322974655763,
+      "lon": 139.7129179946409,
+      "source_url": "https://ichiran.com/shop/tokyo/ikebukuro-station/index.html",
+      "checked": "2026-12-01"
     }
   }
 }

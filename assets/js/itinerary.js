@@ -7,10 +7,6 @@
   new ResizeObserver(() => {
     document.body.style.setProperty('--trip-controls-height', controls.offsetHeight + 12 + 'px');
   }).observe(controls);
-  const storageKey = 'itinerary:' + location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
-  let saved = {};
-  try { saved = JSON.parse(sessionStorage.getItem(storageKey)) || {}; } catch {}
-  const positions = new Map(Object.entries(saved.positions || {}));
   const maps = new Map();
   const mapLoaders = new Map();
   let active = null;
@@ -28,17 +24,8 @@
     return firstDay?.id || 'overview';
   }
 
-  function persist() {
-    try {
-      sessionStorage.setItem(storageKey, JSON.stringify({
-        active, positions: Object.fromEntries(positions)
-      }));
-    } catch {}
-  }
-
   function open(panelId, stop) {
     if (!panels.has(panelId)) return;
-    if (active && active !== panelId) positions.set(active, window.scrollY);
     const changed = active !== panelId;
     active = panelId;
     panels.forEach((panel, id) => {
@@ -58,7 +45,6 @@
       }
     });
     picker.value = panels.get(panelId).hasAttribute('data-date') ? panelId : '';
-    persist();
     if (changed) mapLoaders.get(panelId)?.();
     requestAnimationFrame(() => {
       if (active !== panelId) return;
@@ -68,9 +54,7 @@
         target.focus({preventScroll: true});
         target.scrollIntoView({block: 'start'});
       } else if (changed) {
-        const y = positions.get(panelId);
-        if (typeof y === 'number') window.scrollTo(0, y);
-        else window.scrollTo(0, 0);
+        window.scrollTo({top: 0, behavior: 'instant'});
       }
       maps.get(panelId)?.invalidateSize({pan: false});
     });
@@ -87,10 +71,6 @@
       event.preventDefault();
       open(active, link.hash.slice(1));
     });
-  });
-  window.addEventListener('pagehide', () => {
-    positions.set(active, window.scrollY);
-    persist();
   });
 
   function copyAddress(button) {
@@ -181,7 +161,7 @@
     return leaflet;
   }
 
-  const colors = {food: '#ffb078', shop: '#5aa7ff', spot: '#7cdbbf', other: '#a2adba'};
+  const colors = {food: '#ffb078', shop: 'var(--shop)', spot: '#7cdbbf', other: '#a2adba'};
   function drawMap(container, places, status, missing) {
     const map = L.map(container, {scrollWheelZoom: false});
     const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -228,7 +208,7 @@
       const title = document.createElement('strong');
       title.textContent = (labels ? labels + ' · ' : '') + point.name;
       popup.append(title);
-      if (point.alternative) {
+      if (point.alternative && point.kind === 'food') {
         const note = document.createElement('p');
         note.textContent = '備選餐廳';
         popup.append(note);
@@ -287,5 +267,5 @@
     mapLoaders.set(id, loadMap);
     button.addEventListener('click', loadMap);
   });
-  open(panels.has(saved.active) ? saved.active : defaultPanel());
+  open(defaultPanel());
 })();

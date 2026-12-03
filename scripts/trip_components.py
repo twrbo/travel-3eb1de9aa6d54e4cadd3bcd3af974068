@@ -107,6 +107,12 @@ class Cards:
             return 'https://map.naver.com/p/search/' + quote(self.query(place), safe='') if self.query(place) else ''
         return self.google_url(place, search=search)
 
+    def place_title(self, place, title=None):
+        title = title or place['name']
+        if self.naver or place['kind'] not in ('food', 'spot') or place.get('navigation') is False:
+            return e(title)
+        return external(self.google_url(place, search=True), title, 'place-title-link')
+
     def address(self, place):
         address = place.get('address')
         if not address:
@@ -191,32 +197,55 @@ class Cards:
         sections.extend(f'<li class="walking-step">{e(instruction)}</li>' for instruction in instructions)
         return '<ol class="rail-steps">' + ''.join(sections) + '</ol>' if sections else ''
 
-    def transport(self, origin_key, destination_key, route, sources):
+    def transport(self, origin_key, destination_key, route, sources, *, context=''):
         destination = self.places[destination_key]
         origin = self.places.get(origin_key)
         legs = route.get('legs', [])
         pending = route.get('pending')
         mode = route.get('mode', 'transit' if legs else 'walking')
+        metrics = []
+        total_label = ''
+        total_html = ''
+        split_note = ''
+        arrival_buffer = route.get('arrival_buffer')
         if pending:
-            summary = '路線與車程待確認'
-            times = ''
+            times = '路線與車程待確認'
         else:
             count = transfers(legs)
             mode_label = {'walking': '步行', 'transit': '大眾運輸', 'driving': '開車'}.get(mode, '交通')
             changes = f' · {count} 次轉乘' if legs and count else ' · 免轉乘' if legs else ''
-            summary = f'{mode_label}約 {route["total"]} 分{changes}'
+            total = route['total']
+            total_label = f'{mode_label} · 門到門約 {total} 分{changes}'
+            total_html = f'<span class="transport-total">共 {total} 分</span>'
+            buffer = max(arrival_buffer or 0, 0)
+            if legs:
+                riding = sum(leg['minutes'] for leg in legs)
+                walking = route.get('walkMinutes')
+                if walking is None:
+                    metrics.extend(('步行待確認', f'乘車 {riding} 分', '預留待確認'))
+                    split_note = '現有交通估時未拆分步行與候車。'
+                    if buffer:
+                        split_note += f'另已留抵達後緩衝 {buffer} 分。'
+                else:
+                    reserve = total - riding - walking + buffer
+                    metrics.extend((f'步行 {walking} 分', f'乘車 {riding} 分', f'預留 {reserve} 分'))
+            elif mode == 'walking':
+                metrics.append(f'步行 {total} 分')
+                if arrival_buffer is not None and arrival_buffer >= 0:
+                    metrics.append(f'預留 {buffer} 分')
+            else:
+                metrics.append('乘車待確認')
             depart = route.get('depart')
             departure = clock(depart)
             if departure is not None:
-                times = f'{depart} 出發 → 約 {time_label(departure + route["total"])} 抵達'
+                times = f'{depart} → 約 {time_label(departure + total)}'
             elif depart:
-                times = f'{depart}出發 → 約 {route["total"]} 分抵達'
+                times = f'{depart}出發 → 約 {total} 分抵達'
             else:
                 times = '出發時間待安排'
         warning = route.get('luggage_warning')
         warning_html = ''.join(f'<span class="transport-warning">{e(message)}</span>'
                                for message in (warning, route.get('conflict')) if message)
-        route_names = ' → '.join(dict.fromkeys(self.lines[leg['line']]['name'] for leg in legs))
         steps = route.get('steps') or [*route.get('approach', []), *legs]
         walking = route.get('arrivalWalk') or ([route['walk']] if route.get('walk') else [])
         walk_html = notes(walking, 'walking-list')
@@ -243,16 +272,21 @@ class Cards:
         for url, label in source_links.items():
             if url:
                 sources.setdefault(url, label)
-        times_html = f'<span class="transport-time">{e(times)}</span>' if times else ''
-        lines_html = f'<span class="transport-lines">{e(route_names)}</span>' if route_names else ''
+        metrics_html = ''.join(f'<span>{e(metric)}</span>' for metric in metrics)
+        metrics_html = f'<span class="transport-metrics">{metrics_html}</span>' if metrics_html else ''
+        detail_total_html = f'<p class="transport-origin">{e(total_label)}，不含抵達後緩衝。</p>' if total_label else ''
+        split_note_html = f'<p class="route-note">{e(split_note)}</p>' if split_note else ''
         note_html = f'<p class="route-note">{e(route_note)}</p>' if route_note else ''
+        context_text = f'（{e(context)}）' if context else ''
         return f'''
             <details class="transport-disclosure">
               <summary><span class="transport-symbol">{icon('route')}</span><span class="transport-summary">
-                <span class="transport-top"><strong>前往 {e(destination['name'])}</strong><span>{e(summary)}</span></span>
-                {times_html}{lines_html}{warning_html}
+                <span class="transport-main"><strong>前往 {e(destination['name'])}{context_text}</strong>
+                <span class="transport-meta"><span class="transport-time">{e(times)}</span>{total_html}</span></span>
+                {metrics_html}{warning_html}
                 </span><span class="transport-toggle">{icon('chevron')}</span></summary>
               <div class="transport-body"><p class="transport-origin">{e(origin_name)} → {e(destination['name'])}</p>
+                {detail_total_html}{split_note_html}
                 {self.rail_steps(legs, steps)}{exit_info}{walk_html}{notes(route.get('notes'), 'route-notes')}{note_html}
                 {route_link}
               </div>
@@ -280,8 +314,13 @@ class Cards:
             info += f'<div class="info-row"><span class="info-label">營業</span><span>{e(hours)}</span></div>'
         info += self.address(place)
         if recommend and not item.get('operation'):
+            recommendation = notes(recommend, 'note-list') if isinstance(recommend, list) else f'<span>{e(recommend)}</span>'
             info += (f'<div class="info-row reco"><span class="info-label">{"推薦" if kind == "food" else "重點"}</span>'
-                     f'<span>{e(recommend)}</span></div>')
+                     f'{recommendation}</div>')
+        if activity_notes and kind in ('food', 'spot'):
+            info += (f'<div class="info-row activity-note-row"><span class="info-label">備註</span>'
+                     f'<div>{activity_notes}</div></div>')
+            activity_notes = ''
         info += '</div>'
         title = item.get('operation') or place['name']
         if item.get('operation'):
@@ -292,7 +331,7 @@ class Cards:
               <div class="activity-content">
                 <div class="place-heading"><div>
                   <div class="time">{time}<span class="badge">{category}</span>{designation}</div>
-                  <h3><span class="activity-number">{number}</span>{e(title)}</h3>{local}
+                  <h3><span class="activity-number">{number}</span>{self.place_title(place, title)}</h3>{local}
                 </div>{self.place_navigation(place)}</div>
                 {reservation_html}{reminders}{notes(place.get('highlights'), 'reservation-highlights')}{activity_notes}{info}
               </div>{route}
@@ -336,12 +375,15 @@ def flight(data):
         return (f'<div class="flight-airport"><time datetime="{e(when.isoformat())}">{when:%H:%M}</time>{date_suffix}'
                 f'<span><b>{e(endpoint["code"])}</b> <span class="flight-terminal">{e(shown)}</span></span></div>')
 
-    flight_details = [f'{data["airline"]} · 飛行 {hours} 小時 {remaining} 分']
+    flight_details = [f'飛行 {hours} 小時 {remaining} 分']
     flight_details.extend((f'座位 {data.get("seats") or "資料未提供"}', f'行李 {data.get("baggage") or "資料未提供"}'))
     flight_details_html = disclosure('航班詳情', notes(flight_details, 'note-list') + notes(data.get('notes'), 'note-list'))
     return f'''
         <article class="flight">
-          <div class="flight-top"><span>{e(data['label'])}</span><h3>{e(data['number'])}</h3><time datetime="{departure.date()}">{departure:%m/%d}</time></div>
+          <div class="flight-top">
+            <span>{e(data['label'])}</span><time datetime="{departure.date()}">{departure:%m/%d}</time>
+            <h3>{e(data['airline'])} {e(data['number'])}</h3>
+          </div>
           <div class="flight-route">{airport(data['departure'], departure)}<span class="flight-arrow" aria-hidden="true">→</span>
             {airport(data['arrival'], arrival, difference)}</div>
           {flight_details_html}

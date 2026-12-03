@@ -56,9 +56,10 @@ class RoutePlanner:
             if stop is target:
                 *steps, entry = steps
                 legs = [step for step in steps if isinstance(step, dict)]
+                walk_minutes = total - sum(leg['minutes'] + leg['wait'] for leg in legs)
                 station = self.stations[entry['station']]['name']
                 arrival_walk = entry.get('arrivalWalk') or [f'從{station}步行至目的地約 {entry["in"]} 分']
-                return dict(total=total, legs=legs, steps=steps,
+                return dict(total=total, walkMinutes=walk_minutes, legs=legs, steps=steps,
                             arrivalWalk=arrival_walk, arrivalAccess=entry.get('arrivalAccess'),
                             mode='transit', estimated=True, luggage=luggage)
             if stop in visited:
@@ -72,7 +73,7 @@ class RoutePlanner:
                         or (edge.get('weekdays') and date.isoweekday() not in edge['weekdays'])):
                     continue
                 ride = 'line' in edge
-                minutes = edge['minutes'] + edge.get('wait', 0)
+                minutes = edge['minutes'] + (edge['wait'] if ride else 0)
                 step = edge if ride else f'{edge["walk"]}（約 {edge["minutes"]} 分）'
                 push(total + minutes, rides + ride, edge['toStation'], steps + [step])
         return None
@@ -95,6 +96,10 @@ class RoutePlanner:
         if not route:
             return dict(pending=True)
 
+        mode = route.get('mode', 'transit' if route.get('legs') else 'walking')
+        if mode == 'transit' and (not route.get('legs') or 'walkMinutes' not in route):
+            raise ValueError(f'{date}: transit route {origin} → {destination} needs legs and walkMinutes')
+
         result = dict(route)
         if route is not pinned:
             result['estimated'] = True
@@ -116,6 +121,7 @@ class RoutePlanner:
             result['conflict'] = f'前一活動到 {previous_end}，晚於此段預排出發。'
         if departure is not None and start is not None:
             remaining = start - departure - total
+            result['arrival_buffer'] = remaining
             if remaining < 0:
                 result['conflict'] = f'預估晚於活動開始 {abs(remaining)} 分。'
             elif result.get('estimated') and remaining < buffer:

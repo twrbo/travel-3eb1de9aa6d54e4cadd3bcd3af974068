@@ -74,8 +74,14 @@ def validate(trip, data):
         for leg in legs:
             validate_leg(leg)
         validate_access(route.get('arrivalAccess'), destination)
-        if type(route['total']) is not int or route['total'] <= 0 or sum(leg['minutes'] for leg in legs) > route['total']:
+        riding = sum(leg['minutes'] for leg in legs)
+        if type(route['total']) is not int or route['total'] <= 0 or riding > route['total']:
             raise ValueError(f'Invalid route duration: {route["from"]} -> {destination}')
+        if 'walkMinutes' in route:
+            walking = route['walkMinutes']
+            waiting = sum(leg.get('wait', 0) for leg in legs)
+            if type(walking) is not int or not 0 <= walking <= route['total'] - riding - waiting:
+                raise ValueError(f'Invalid walking duration: {route["from"]} -> {destination}')
 
     for route in data.get('routes', []):
         validate_route(route, route['to'])
@@ -83,7 +89,7 @@ def validate(trip, data):
         validate_leg(edge)
         if 'line' in edge and (type(edge.get('wait')) is not int or edge['wait'] < 0):
             raise ValueError(f'Invalid service wait time: {edge}')
-        if 'line' not in edge and not edge.get('walk'):
+        if 'line' not in edge and (not edge.get('walk') or edge.get('wait')):
             raise ValueError(f'Transfer missing directions: {edge}')
     for entries in data.get('access', {}).values():
         for entry in entries:
@@ -165,6 +171,7 @@ def render_day(day, data, cards, planner, flights, stays):
     panel = panel_id(day['date'])
     previous = day.get('origin')
     previous_end = day.get('ready')
+    before_optional = None
     items, map_points, jumps, appointments = [], [], [], []
     transport_sources = {}
     map_id = f'map-{panel}'
@@ -193,9 +200,16 @@ def render_day(day, data, cards, planner, flights, stays):
             appointments.append(f'<li><a href="#{anchor}">{html}<strong>{escape(appointment_label)}</strong></a></li>')
         route_html = ''
         luggage = item.get('luggage', False)
+        optional = item.get('optional', False)
         if previous != key and (previous or day.get('originRequired')):
             route = planner.resolve(previous, item, day_date, previous_end, luggage)
-            route_html = cards.transport(previous, key, route, transport_sources)
+            via_optional = before_optional is not None and not optional
+            context = '有選逛' if via_optional else ''
+            route_html = cards.transport(previous, key, route, transport_sources, context=context)
+            if via_optional:
+                main_origin, main_end = before_optional
+                fallback = planner.resolve(main_origin, item, day_date, main_end, luggage)
+                route_html += cards.transport(main_origin, key, fallback, transport_sources, context='略過選逛')
         if kind == 'food':
             candidates = [key, *item.get('alternatives', [])]
             count = len(candidates)
@@ -222,10 +236,15 @@ def render_day(day, data, cards, planner, flights, stays):
             map_points.extend((candidate, f'{label}-{offset}', True) for offset, candidate in enumerate(candidates[1:], start=1))
         else:
             items.append(cards.activity(key, item, label, day_date, anchor, route=route_html))
-            map_points.append((key, label, False))
+            map_points.append((key, label, optional))
+        before_optional = (before_optional or (previous, previous_end)) if optional else None
         previous, previous_end = key, item.get('end')
-    unplaced = [f'{cards.places[item["place"]]["name"]} · {item["reason"]}' for item in day.get('unplaced', [])]
-    unplaced_html = f'<section class="card"><h3>日期待安排</h3>{notes(unplaced)}</section>' if unplaced else ''
+    unplaced = [
+        f'<li>{cards.place_title(cards.places[item["place"]])} · {escape(item["reason"])}</li>'
+        for item in day.get('unplaced', [])
+    ]
+    unplaced_html = (f'<section class="card"><h3>日期待安排</h3><ul class="note-list">{"".join(unplaced)}</ul></section>'
+                     if unplaced else '')
     day_flights, day_stays = [], []
     if day['date'] not in (data['days'][0]['date'], data['days'][-1]['date']):
         day_flights = [segment for segment in flights if day['date'] in (
@@ -235,6 +254,17 @@ def render_day(day, data, cards, planner, flights, stays):
     day_stay_html = ''.join(cards.stay(booking) for booking in day_stays)
     day_flight_cards = ''.join(flight(segment) for segment in day_flights)
     flight_html = f'<div class="overview-flights">{day_flight_cards}</div>' if day_flight_cards else ''
+    departure_html = ''
+    if day.get('showDepartureAtEnd'):
+        departures = [segment for segment in flights if segment['departure']['at'][:10] == day['date']]
+        for segment in departures:
+            departure = datetime.fromisoformat(segment['departure']['at'])
+            anchor = f'{panel}-departure-{segment["number"]}'
+            label = f'{segment["number"]} 起飛'
+            jumps.append(f'<li><a href="#{escape(anchor)}"><time>{departure:%H:%M}</time><span>{escape(label)}</span></a></li>')
+            departure_html += (f'<div class="card" id="{escape(anchor)}"><strong>'
+                               f'{departure:%H:%M} {escape(label)}</strong>'
+                               f' · {escape(segment["departure"]["code"])}（機場當地時間）</div>')
 
     place_keys = [key for key, _, _ in map_points]
     place_keys.extend(booking['place'] for booking in day_stays)
@@ -268,7 +298,7 @@ def render_day(day, data, cards, planner, flights, stays):
         <div class="dayhead"><h2>{short_date(day_date)}｜{escape(day['title'])}</h2></div>
         <p class="day-reason">{escape(day.get('why', ''))}</p>
         {fixed}{notes(day.get('notices'), 'day-stay')}{flight_html}{day_stay_html}{agenda}
-        <div class="itinerary-list">{"".join(items) or '<p>行程待安排</p>'}{unplaced_html}</div>
+        <div class="itinerary-list">{"".join(items) or '<p>行程待安排</p>'}{departure_html}{unplaced_html}</div>
         {map_html}{sources}
       </section>''', map_points
 
@@ -364,7 +394,7 @@ def required_places(data, cards):
                              for when, index in schedule.get(key, [])) or '<span>尚未排入日程</span>'
         items.append(f'''
           <article class="card"><div class="place-heading"><div>
-            <h3>{escape(place['name'])}</h3>{cards.local_name(place)}</div>{cards.place_navigation(place)}</div>
+            <h3>{cards.place_title(place)}</h3>{cards.local_name(place)}</div>{cards.place_navigation(place)}</div>
             <div class="actions">{date_links}</div>
             {cards.address(place)}
           </article>''')

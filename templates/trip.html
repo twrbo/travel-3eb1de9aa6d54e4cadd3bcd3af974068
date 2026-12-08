@@ -16,15 +16,25 @@
       <h1>{{TITLE}} <span class="trip-dates">{{DATES}}</span></h1>
     </header>
     <div class="trip-controls">
-      <nav class="tabs" aria-label="切換行程面板">{{TABS}}</nav>
+      <div class="tab-row">
+        <nav class="tabs" aria-label="切換行程面板">{{TABS}}</nav>
+      </div>
       <div class="picker-row">
-        <label class="day-picker"><span>跳到日期</span><select id="day-picker">
+        <label class="day-picker"><select id="day-picker" aria-label="跳到日期">
           <option value="" disabled hidden selected>選擇日期</option>
           {{OPTIONS}}
         </select></label>
+        <button class="search-open" type="button" aria-label="搜尋行程" aria-haspopup="dialog" aria-controls="trip-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><span>搜尋</span></button>
         <div class="legend" role="group" aria-label="行程類型圖例"><span>餐廳</span><span>購物</span><span>景點</span></div>
       </div>
     </div>
+    <dialog id="trip-search" class="trip-search" aria-labelledby="trip-search-title">
+      <div class="search-heading"><h2 id="trip-search-title">搜尋行程</h2><button class="search-close" type="button" aria-label="關閉搜尋">✕</button></div>
+      <label class="search-label" for="trip-search-input">輸入地點、餐廳或行程關鍵字</label>
+      <input id="trip-search-input" type="search" autocomplete="off" placeholder="例如：一蘭、赤羽、壽喜燒">
+      <p class="search-status" role="status" aria-live="polite">輸入關鍵字搜尋每日行程</p>
+      <div class="search-results"></div>
+    </dialog>
     {{OVERVIEW}}
     {{DAYS}}
     {{PLACES}}

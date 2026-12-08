@@ -232,7 +232,7 @@ def render_day(day, data, cards, planner, flights, stays):
                 <div class="meal-grid{' single-meal' if count == 1 else ''}">{grid}</div>
                 {route_html}
               </section>''')
-            map_points.append((key, label, False))
+            map_points.append((key, label, optional))
             map_points.extend((candidate, f'{label}-{offset}', True) for offset, candidate in enumerate(candidates[1:], start=1))
         else:
             items.append(cards.activity(key, item, label, day_date, anchor, route=route_html))
@@ -320,7 +320,15 @@ def map_payload(data, cards, points):
                 position = [lat, lon]
             result[day].append(dict(key=key, label=label, alternative=alternative, name=place['name'],
                                     kind=place['kind'], url=cards.place_url(place), position=position))
-    return json.dumps(dict(timezone=data['timezone'], maps=result), ensure_ascii=False).replace('<', r'\u003c')
+    overview_map = data.get('overviewMap', {})
+    overview_points = []
+    for entry in overview_map.get('points', []):
+        coord = coords.get(entry['point'], {})
+        lat, lon = coord.get('lat'), coord.get('lon')
+        if type(lat) not in (int, float) or type(lon) not in (int, float) or not (-90 <= lat <= 90 and -180 <= lon <= 180):
+            raise ValueError(f'Overview map point missing coordinates: {entry["point"]}')
+        overview_points.append(dict(name=entry['name'], reference=entry['reference'], position=[lat, lon], labelOffset=entry.get('labelOffset', 0), labelY=entry.get('labelY', 0), regional=entry.get('regional', False)))
+    return json.dumps(dict(timezone=data['timezone'], maps=result, overviewMap=overview_points), ensure_ascii=False).replace('<', r'\u003c')
 
 
 def overview(data, cards, flights, stays):
@@ -364,6 +372,31 @@ def overview(data, cards, flights, stays):
     conditions = (f'<div class="card overview-notices">{reservations}{reminders}</div>'
                   if reservations or reminders else '<p>目前沒有補充事項。</p>')
     extras = template(data['extras']) if data.get('extras') else ''
+    overview_map = data.get('overviewMap')
+    map_html = ''
+    if overview_map and overview_map.get('points'):
+        coords = read_json(DATA_DIR, data['coordinates'])['points'] if data.get('coordinates') else {}
+        coords = {**coords, **data.get('mapPoints', {})}
+        map_sources = {}
+        for entry in overview_map['points']:
+            coord = coords.get(entry['point'], {})
+            source = coord.get('source_url') or coord.get('source')
+            if not source and coord.get('osm_id') and coord.get('osm_type') in ('node', 'way', 'relation'):
+                source = f'https://www.openstreetmap.org/{coord["osm_type"]}/{coord["osm_id"]}'
+            if source:
+                map_sources[source] = f'{entry["name"]}・{entry["reference"]}'
+        map_source_html = render_sources((('地區參考點', map_sources),), '位置圖查證資料')
+        map_html = f'''
+        <h2 class="section-title">{escape(overview_map['title'])}</h2>
+        <section class="card overview-map" aria-label="{escape(overview_map['title'])}">
+          <p>標籤顯示行程地區，連線指向車站或地標；點選下方地區可放大查看。</p>
+          <div class="overview-map-controls" role="group" aria-label="地圖範圍"><button class="btn" type="button" data-map-scope="city" aria-pressed="true">東京市區</button><button class="btn" type="button" data-map-scope="all" aria-pressed="false">包含橫濱・河口湖・成田</button></div>
+          <p class="map-status" role="status"></p>
+          <button class="btn map-load" type="button" data-overview-map-retry hidden>重試載入地圖</button>
+          <div id="overview-map" class="route-map" hidden></div>
+          <div class="overview-area-list" aria-label="地區列表"></div>
+          <p>底圖：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>。</p>{map_source_html}
+        </section>'''
     lodging_places = [cards.places[booking['place']] for booking in stays]
     sources = render_sources((
         ('航班與住宿', source_links([*flights, *stays, *lodging_places])),
@@ -375,7 +408,7 @@ def overview(data, cards, flights, stays):
         <div class="overview-flights">{flight_html}</div>
         <h2 class="section-title">住宿</h2>{stay_html}
         <h2 class="section-title">每日摘要</h2><div class="day-summary">{"".join(summaries)}</div>
-        <h2 class="section-title">注意事項</h2>{conditions}{extras}{sources}
+        {map_html}<h2 class="section-title">注意事項</h2>{conditions}{extras}{sources}
       </section>'''
 
 
@@ -411,17 +444,21 @@ def render_trip(trip):
     flights, stays = data.get('flights', []), data.get('stays', [])
     rendered_days = []
     map_entries = {}
+    required_keys = {key for key, place in cards.places.items() if place.get('required')}
+    scheduled_keys = {item['place'] for day in data['days'] for item in day['items']}
+    show_required_places = not (data.get('hideScheduledRequiredPlaces') and required_keys and required_keys <= scheduled_keys)
     tabs = [('overview', '總覽')]
     options = []
     for day in data['days']:
         key = panel_id(day['date'])
         when = date.fromisoformat(day['date'])
         title = escape(day['title'])
-        tabs.append((key, f'{short_date(when)} {title.split("・")[0]}'))
-        options.append(f'<option value="{key}">{when:%m/%d}</option>')
+        tabs.append((key, short_date(when)))
+        options.append(f'<option value="{key}">{when:%m/%d}｜{title}</option>')
         html, map_entries[key] = render_day(day, data, cards, planner, flights, stays)
         rendered_days.append(html)
-    tabs.append(('places', '指定地點'))
+    if show_required_places:
+        tabs.append(('places', '指定地點'))
     tab_html = '\n'.join(f'<button class="tab" type="button" data-day="{key}" aria-controls="{key}" '
                          f'aria-pressed="{str(key == "overview").lower()}">{label}</button>' for key, label in tabs)
     date_range = f'{trip["startDate"].replace("-", "/")}–{trip["endDate"].replace("-", "/")}'
@@ -431,7 +468,7 @@ def render_trip(trip):
     values = {
         'TITLE': title, 'DATES': date_range, 'NAV': NAV_PLACEHOLDER, 'TABS': tab_html, 'OPTIONS': '\n'.join(options),
         'OVERVIEW': overview(data, cards, flights, stays), 'DAYS': '\n'.join(rendered_days),
-        'PLACES': required_places(data, cards), 'FOOTER': footer, 'PAYLOAD': map_payload(data, cards, map_entries),
+        'PLACES': required_places(data, cards) if show_required_places else '', 'FOOTER': footer, 'PAYLOAD': map_payload(data, cards, map_entries),
     }
     html = re.sub(r'\{\{([A-Z]+)\}\}', lambda match: values[match[1]], template('trip.html'))
     return '\n'.join(line.rstrip() for line in html.splitlines()) + '\n'

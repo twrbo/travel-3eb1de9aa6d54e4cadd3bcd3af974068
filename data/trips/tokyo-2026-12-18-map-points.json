@@ -441,6 +441,27 @@
       "source_url": "https://map.yahoo.co.jp/v3/place/OTssnV_Fxds",
       "checked": "2026-12-01"
     },
+    "muji_ueno_marui": {
+      "name": "無印良品 上野マルイ",
+      "lat": 35.71082895,
+      "lon": 139.77580377,
+      "source_url": "https://map.yahoo.co.jp/v3/place/7Queqqx5siM/map",
+      "checked": "2026-12-07"
+    },
+    "uniqlo_ginza": {
+      "name": "ユニクロ 銀座店",
+      "lat": 35.6701662,
+      "lon": 139.7634641,
+      "source_url": "https://map.yahoo.co.jp/v3/place/-w8t28J0FKw/map",
+      "checked": "2026-12-07"
+    },
+    "bic_uniform_ueno": {
+      "name": "ビックユニフォーム上野店",
+      "lat": 35.711753845214844,
+      "lon": 139.77899169921875,
+      "source_url": "https://map.yahoo.co.jp/v3/place/Cc2NEaQBMnU/map",
+      "checked": "2026-12-07"
+    },
     "hands_shinjuku": {
       "name": "ハンズ新宿店",
       "lat": 35.6873459,
@@ -454,6 +475,267 @@
       "lon": 139.7129179946409,
       "source_url": "https://ichiran.com/shop/tokyo/ikebukuro-station/index.html",
       "checked": "2026-12-01"
+    },
+    "sanko_shinjuku": {
+      "name": "三光白衣 新宿本店",
+      "lat": 35.6898547,
+      "lon": 139.710185,
+      "source_url": "https://goo.gl/maps/pP7vzmQxspLoKoLY7",
+      "checked": "2026-12-08"
+    },
+    "sanko_shibuya": {
+      "name": "三光白衣 渋谷店",
+      "lat": 35.6570541,
+      "lon": 139.7039514,
+      "source_url": "https://maps.app.goo.gl/AnbHJZMJLCKenPMK7",
+      "checked": "2026-12-08"
+    },
+    "tempura_miya_ueno": {
+      "name": "天ぷら宮 上野駅前店",
+      "lat": 35.71138,
+      "lon": 139.775543,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+      "checked": "2026-12-08"
+    },
+    "noboritei_ueno": {
+      "name": "登亭 上野広小路店",
+      "lat": 35.708111,
+      "lon": 139.773788,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+      "checked": "2026-12-08"
+    },
+    "katsukichi_suidobashi": {
+      "name": "かつ吉 水道橋店",
+      "lat": 35.703156,
+      "lon": 139.755646,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch",
+      "checked": "2026-12-08"
+    },
+    "dome_snow_tree": {
+      "name": "Central Park 場地參考點",
+      "lat": 35.7042367,
+      "lon": 139.7537981,
+      "source_url": "https://www.google.com/maps/place/Central+Park/data=!4m2!3m1!1s0x60188d30213eeb3b:0x4b3c7fdb052c5c33",
+      "checked": "2026-12-08"
+    },
+    "dome_snow_globe": {
+      "name": "LaQua Garden Stage 場地參考點",
+      "lat": 35.7066913,
+      "lon": 139.7534052,
+      "source_url": "https://www.google.com/maps/place/LaQua+Garden+Stage/data=!4m2!3m1!1s0x60188c38660665e5:0x118cd277694335a7",
+      "checked": "2026-12-08"
+    },
+    "dome_sparkle_tunnel": {
+      "name": "Thunder Dolphin 設施參考點",
+      "lat": 35.7059663,
+      "lon": 139.7538839,
+      "source_url": "https://www.google.com/maps/place/Thunder+Dolphin/data=!4m2!3m1!1s0x60188db4eb894125:0x5ef60d2dc21ede45",
+      "checked": "2026-12-08"
+    },
+    "yodobashi_akiba": {
+      "name": "ヨドバシカメラ マルチメディアAkiba",
+      "lat": 35.69898,
+      "lon": 139.774684,
+      "source_url": "https://www.navitime.co.jp/poi?spot=06117-10101817",
+      "checked": "2026-12-08"
+    },
+    "radio_kaikan": {
+      "name": "秋葉原ラジオ会館",
+      "lat": 35.6978895,
+      "lon": 139.7719412,
+      "source_url": "https://goo.gl/maps/vPNPsGX446NJyVa19",
+      "checked": "2026-12-08"
+    },
+    "bic_akiba": {
+      "name": "ビックカメラ AKIBA",
+      "lat": 35.699832,
+      "lon": 139.77179,
+      "source_url": "https://www.navitime.co.jp/poi?spot=02301-ni0000298",
+      "checked": "2026-12-08"
+    },
+    "animate_akihabara": {
+      "name": "アニメイト秋葉原",
+      "lat": 35.700413121591,
+      "lon": 139.77185084541,
+      "source_url": "https://mapfan.com/directions/points/35.698322304937%2C139.77301858032%2C%E7%A7%8B%E8%91%89%E5%8E%9F%E9%A7%85%EF%BC%88%E7%B7%8F%E6%AD%A6%E6%9C%AC%E7%B7%9A%EF%BC%89%2CSCH%2CJ%2CBX%2C/35.700413121591%2C139.77185084541%2C%E3%82%A2%E3%83%8B%E3%83%A1%E3%82%A4%E3%83%88%E7%A7%8B%E8%91%89%E5%8E%9F%2CSYQHI%2CJ%2CF7X8U0%2C/types/walk/settings/now%2C4%2C101",
+      "checked": "2026-12-08"
+    },
+    "yodobashi_ikebukuro": {
+      "name": "ヨドバシカメラ マルチメディア池袋",
+      "lat": 35.7298876,
+      "lon": 139.7119525,
+      "source_url": "https://www.openstreetmap.org/node/14001556524",
+      "checked": "2026-12-08"
+    },
+    "bic_ikebukuro": {
+      "name": "ビックカメラ池袋本店",
+      "lat": 35.7316023,
+      "lon": 139.7129671,
+      "source_url": "https://nominatim.openstreetmap.org/search?q=BIC+CAMERA+Ikebukuro&format=jsonv2",
+      "checked": "2026-12-08"
+    },
+    "daikoku_shinjuku_east": {
+      "name": "大國藥妝新宿東口店所在建物",
+      "lat": 35.6931353,
+      "lon": 139.7013013,
+      "source_url": "https://www.openstreetmap.org/way/170268050",
+      "checked": "2026-12-08"
+    },
+    "ikebukuro_metropolitan_lights": {
+      "name": "Metropolitan Plaza・池袋西口燈飾附近",
+      "lat": 35.7289037,
+      "lon": 139.7096036,
+      "source_url": "https://www.openstreetmap.org/node/6512749191",
+      "checked": "2026-12-08"
+    },
+    "shinjuku_takashimaya_lights": {
+      "name": "新宿高島屋",
+      "lat": 35.6873,
+      "lon": 139.70282,
+      "source_url": "https://www.openstreetmap.org/node/11436157416",
+      "checked": "2026-12-08"
+    },
+    "shinjuku_southern_lights": {
+      "name": "Suica 企鵝廣場",
+      "lat": 35.68812,
+      "lon": 139.70093,
+      "source_url": "https://mapcarta.com/N11991698170",
+      "checked": "2026-12-08"
+    },
+    "yokohama_milaight": {
+      "name": "橫濱美術館前・美術廣場",
+      "lat": 35.457167,
+      "lon": 139.631167,
+      "source_url": "https://newikis.com/ja/グランモール公園",
+      "checked": "2026-12-08"
+    },
+    "azabudai_night_lights": {
+      "name": "麻布台ヒルズ",
+      "lat": 35.661586,
+      "lon": 139.740892,
+      "source_url": "https://www.navitime.co.jp/poi?spot=02301-ni0000193",
+      "checked": "2026-12-02"
+    },
+    "ike_kairaku": {
+      "name": "開樂 本店",
+      "lat": 35.729321,
+      "lon": 139.71283,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E5%8D%97%E6%B1%A0%E8%A2%8B1-27-2",
+      "checked": "2026-12-08"
+    },
+    "ike_abc": {
+      "name": "Kitchen ABC 池袋東口店",
+      "lat": 35.726933,
+      "lon": 139.712463,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E5%8D%97%E6%B1%A0%E8%A2%8B2-16-2",
+      "checked": "2026-12-08"
+    },
+    "ike_pho": {
+      "name": "PHO THIN TOKYO 池袋店",
+      "lat": 35.729404,
+      "lon": 139.714783,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E6%9D%B1%E6%B1%A0%E8%A2%8B1-12-14",
+      "checked": "2026-12-08"
+    },
+    "uniqlo_ikebukuro": {
+      "name": "UNIQLO 池袋 Sunshine 60 通店",
+      "lat": 35.729996,
+      "lon": 139.715515,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E6%9D%B1%E6%B1%A0%E8%A2%8B1-21-4",
+      "checked": "2026-12-08"
+    },
+    "daikoku_okachimachi": {
+      "name": "大國藥妝 御徒町店",
+      "lat": 35.708,
+      "lon": 139.774048,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA%E4%B8%8A%E9%87%8E4%E4%B8%81%E7%9B%AE2-1",
+      "checked": "2026-12-08"
+    },
+    "yoko_chen": {
+      "name": "陳麻婆豆腐 港未來店",
+      "lat": 35.4568632,
+      "lon": 139.6338645,
+      "source_url": "https://www.tokuinfo.com/gourmet/14/4/gaadeobrbk.htm",
+      "checked": "2026-12-08"
+    },
+    "shin_miguel": {
+      "name": "Miguel y Juani 新宿高島屋店・所在建物參考點",
+      "lat": 35.6873459,
+      "lon": 139.7020899,
+      "source_url": "https://www.restaurants-park.jp/floor_map?floor=13",
+      "checked": "2026-12-08"
+    },
+    "shin_breizh": {
+      "name": "BREIZH Café 新宿高島屋店・所在建物參考點",
+      "lat": 35.6873459,
+      "lon": 139.7020899,
+      "source_url": "https://www.restaurants-park.jp/floor_map?floor=13",
+      "checked": "2026-12-08"
+    },
+    "shin_dintaifung": {
+      "name": "鼎泰豐 新宿店・所在建物參考點",
+      "lat": 35.6873459,
+      "lon": 139.7020899,
+      "source_url": "https://www.restaurants-park.jp/floor_map?floor=13",
+      "checked": "2026-12-08"
+    },
+    "shibu_noodle": {
+      "name": "UP Noodle TOKYO 澀谷店・所在建物參考點",
+      "lat": 35.658354,
+      "lon": 139.702252,
+      "source_url": "https://www.shibuya-scramble-square.com/shops_restaurants/index.html?category=shop",
+      "checked": "2026-12-08"
+    },
+    "shibu_tempura": {
+      "name": "天寅 澀谷 Scramble Square 店・所在建物參考點",
+      "lat": 35.658354,
+      "lon": 139.702252,
+      "source_url": "https://www.shibuya-scramble-square.com/shops_restaurants/index.html?category=shop",
+      "checked": "2026-12-08"
+    },
+    "shibu_udon": {
+      "name": "つるとんたん 澀谷店・所在建物參考點",
+      "lat": 35.658354,
+      "lon": 139.702252,
+      "source_url": "https://www.shibuya-scramble-square.com/shops_restaurants/index.html?category=shop",
+      "checked": "2026-12-08"
+    },
+    "narita_kagari": {
+      "name": "銀座 篝 成田機場店・所在建物參考點",
+      "lat": 35.7732544,
+      "lon": 140.3875885,
+      "source_url": "https://www.narita-airport.jp/ja/shop/shop-search/?terminals=T2&category=restaurant",
+      "checked": "2026-12-08"
+    },
+    "narita_tsuruhan": {
+      "name": "麵處 つるはん 成田機場店・所在建物參考點",
+      "lat": 35.7732544,
+      "lon": 140.3875885,
+      "source_url": "https://www.narita-airport.jp/ja/shop/shop-search/?terminals=T2&category=restaurant",
+      "checked": "2026-12-08"
+    },
+    "narita_mugi": {
+      "name": "むぎとオリーブ・蝋燭屋 成田機場店・所在建物參考點",
+      "lat": 35.7732544,
+      "lon": 140.3875885,
+      "source_url": "https://www.narita-airport.jp/ja/shop/shop-search/?terminals=T2&category=restaurant",
+      "checked": "2026-12-08"
+    },
+    "yoko_247": {
+      "name": "24/7 restaurant 港未來・所在商場街區參考點",
+      "lat": 35.456661,
+      "lon": 139.634018,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E8%A5%BF%E5%8C%BA%E3%81%BF%E3%81%AA%E3%81%A8%E3%81%BF%E3%82%89%E3%81%842-3",
+      "facility_source": "https://www.minatomirai-square.com/floor/detail/index_cd-000069.html",
+      "checked": "2026-12-08"
+    },
+    "yoko_bubbys": {
+      "name": "Bubby’s 橫濱 Landmark Plaza 店・所在商場街區參考點",
+      "lat": 35.455093,
+      "lon": 139.631454,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E8%A5%BF%E5%8C%BA%E3%81%BF%E3%81%AA%E3%81%A8%E3%81%BF%E3%82%89%E3%81%842-2",
+      "facility_source": "https://yokohama-landmark.jp/shop/detail.html?act=11142",
+      "checked": "2026-12-08"
     }
   }
 }

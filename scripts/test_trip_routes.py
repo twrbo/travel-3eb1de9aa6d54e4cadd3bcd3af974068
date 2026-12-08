@@ -20,7 +20,9 @@ class TripRoutesTest(unittest.TestCase):
         }
         planner = RoutePlanner({'routes': [
             {'from': 'shop', 'to': 'dinner', 'total': 35, 'mode': 'walking'},
-            {'from': 'shop', 'to': 'dinner', 'total': 20, 'mode': 'transit', 'weekdays': [5]},
+            {'from': 'shop', 'to': 'dinner', 'total': 20, 'mode': 'transit', 'weekdays': [5],
+             'walkMinutes': 5, 'legs': [{'line': 'BUS', 'fromStation': 'A', 'toStation': 'B',
+                                        'direction': '往晚餐地點', 'minutes': 10, 'wait': 5}]},
         ]})
         self.assertEqual(planner.resolve('hotel', item, FRIDAY, '15:40', False)['depart'], '16:35')
         route = planner.resolve('shop', item, FRIDAY, '15:40', False)

@@ -349,7 +349,8 @@ class Cards:
         time_note = booking.get('timeNote')
         if not time_note and not (booking.get('checkInTime') or booking.get('checkOutTime')):
             time_note = place.get('hours') or '入住與退房時限待確認'
-        details = self.address(place) + station + notes(booking.get('notes'), 'note-list')
+        phone = f'<p>電話：{e(place.get("phone") or "待確認")}</p>'
+        details = self.address(place) + phone + station + notes(booking.get('notes'), 'note-list')
         details_html = disclosure('住宿詳情', details) if details else ''
         return f'''
             <article class="card stay-summary" data-kind="stay">

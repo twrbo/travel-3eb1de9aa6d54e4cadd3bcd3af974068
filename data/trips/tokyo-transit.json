@@ -115,6 +115,11 @@
       "name": "半藏門線",
       "color": "#8f76d6",
       "source": "https://www.tokyometro.jp/station/line_hanzomon/index.html"
+    },
+    "KS_BUS_SHINKOIWA": {
+      "name": "京成巴士東京 新小51",
+      "color": "#3873a6",
+      "source": "https://www.city.adachi.tokyo.jp/kotsu/machi/kotsu/noriba.html"
     }
   },
   "stations": {
@@ -861,9 +866,210 @@
       "line": "JK",
       "nameSource": "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=355",
       "nameChecked": "2026-12-01"
+    },
+    "M10": {
+      "name": "新宿御苑前",
+      "local": "新宿御苑前",
+      "line": "M",
+      "nameSource": "https://www.tokyometro.jp/station/shinjuku-gyoemmae/index.html",
+      "nameChecked": "2026-12-08"
+    },
+    "E09": {
+      "name": "上野御徒町",
+      "local": "上野御徒町",
+      "line": "E",
+      "nameSource": "https://www.kotsu.metro.tokyo.jp/subway/stations/ueno-okachimachi.html",
+      "nameChecked": "2026-12-08"
+    },
+    "E07": {
+      "name": "春日",
+      "local": "春日",
+      "line": "E",
+      "nameSource": "https://www.kotsu.metro.tokyo.jp/subway/stations/kasuga.html",
+      "nameChecked": "2026-12-08"
+    },
+    "C10": {
+      "name": "二重橋前",
+      "local": "二重橋前",
+      "line": "C",
+      "nameSource": "https://www.tokyometro.jp/station/nijubashimae/index.html",
+      "nameChecked": "2026-12-08"
+    },
+    "TX01": {
+      "name": "秋葉原",
+      "local": "秋葉原",
+      "line": "TX",
+      "nameSource": "https://www.mir.co.jp/route_map/akihabara/",
+      "nameChecked": "2026-12-08"
+    },
+    "JK28": {
+      "name": "秋葉原",
+      "local": "秋葉原",
+      "line": "JK",
+      "nameSource": "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=41",
+      "nameChecked": "2026-12-08"
+    },
+    "H16": {
+      "name": "秋葉原",
+      "local": "秋葉原",
+      "line": "H",
+      "nameSource": "https://www.tokyometro.jp/station/akihabara/index.html",
+      "nameChecked": "2026-12-08"
+    },
+    "A14": {
+      "name": "人形町",
+      "local": "人形町",
+      "line": "A",
+      "nameSource": "https://www.kotsu.metro.tokyo.jp/subway/stations/ningyocho.html",
+      "nameChecked": "2026-12-08"
+    },
+    "A13": {
+      "name": "日本橋",
+      "local": "日本橋",
+      "line": "A",
+      "nameSource": "https://www.kotsu.metro.tokyo.jp/subway/stations/nihombashi.html",
+      "nameChecked": "2026-12-08"
+    },
+    "JY13": {
+      "name": "池袋",
+      "local": "池袋",
+      "line": "JY",
+      "nameSource": "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=108",
+      "nameChecked": "2026-12-08"
+    },
+    "N05": {
+      "name": "六本木一丁目",
+      "local": "六本木一丁目",
+      "line": "N",
+      "english": "Roppongi-itchome",
+      "nameSource": "https://www.tokyometro.jp/station/roppongi-itchome/index.html",
+      "nameChecked": "2026-12-08"
+    },
+    "G14": {
+      "name": "末廣町",
+      "local": "末広町",
+      "line": "G",
+      "nameSource": "https://www.tokyometro.jp/station/line_ginza/index.html",
+      "nameChecked": "2026-12-08"
+    },
+    "G09": {
+      "name": "銀座",
+      "local": "銀座",
+      "line": "G",
+      "nameSource": "https://www.tokyometro.jp/station/line_ginza/index.html",
+      "nameChecked": "2026-12-08"
+    },
+    "shinko51_ayase": {
+      "name": "綾瀨站",
+      "local": "綾瀬駅",
+      "line": "KS_BUS_SHINKOIWA",
+      "nameSource": "https://www.city.adachi.tokyo.jp/kotsu/machi/kotsu/noriba.html",
+      "nameChecked": "2026-12-08"
+    },
+    "shinko51_shibue": {
+      "name": "澀江公園",
+      "local": "渋江公園",
+      "line": "KS_BUS_SHINKOIWA",
+      "nameSource": "https://transfer-cloud.navitime.biz/keiseibus-group/courses?busstop=00020389",
+      "nameChecked": "2026-12-08"
     }
   },
   "routes": [
+    {
+      "from": "bic_uniform_ueno",
+      "to": "muji_ueno_marui",
+      "total": 10,
+      "mode": "walking",
+      "walk": "從東上野店往上野站南側的上野 Marui 步行，進館後到 B2F；含路口與進館預估約 10 分。",
+      "sources": {
+        "Bic Uniform 上野店地址": "https://fyrtokyo.com/pages/shop",
+        "無印良品上野 Marui 店地址": "https://www.muji.com/jp/ja/shop/detail/045451"
+      }
+    },
+    {
+      "from": "muji_ueno_marui",
+      "to": "hotel",
+      "total": 30,
+      "walkMinutes": 11,
+      "mode": "transit",
+      "approach": [
+        "從上野 Marui 前往 JR 上野站，含進站與走到月台預留約 6 分。"
+      ],
+      "legs": [
+        {
+          "line": "JU",
+          "fromStation": "JU02",
+          "toStation": "JU04",
+          "direction": "搭宇都宮線或高崎線往大宮方向，確認停赤羽",
+          "minutes": 11,
+          "wait": 8
+        }
+      ],
+      "arrivalWalk": [
+        "赤羽站出站步行回飯店，含出站約 5 分。"
+      ],
+      "arrivalAccess": {
+        "exit": "赤羽西口",
+        "source": "https://www.jreast.co.jp/estation/stations/34.html"
+      },
+      "sources": {
+        "無印良品上野 Marui 交通": "https://www.muji.com/jp/ja/shop/detail/045451",
+        "JR 上野站班表入口": "https://timetables.jreast.co.jp/timetable/list0204.html"
+      }
+    },
+    {
+      "from": "uniqlo_ginza",
+      "to": "ginza_konoha",
+      "total": 10,
+      "mode": "walking",
+      "walk": "從銀座六丁目店面往銀座五丁目並木通步行至 JPR 銀座並木通大樓，含過路口及上 8 樓預留約 10 分。",
+      "sources": {
+        "UNIQLO 銀座店地址": "https://mitsui-shopping-park.com/urban/komatsu/store/600266.html",
+        "銀座幸之羽交通": "https://ginza-konoha.com/access/"
+      }
+    },
+    {
+      "from": "kappabashi",
+      "to": "bic_uniform_ueno",
+      "total": 20,
+      "mode": "walking",
+      "walk": "由合羽橋道具街南端菊屋橋沿淺草通往上野方向步行至東上野 3-39-10；依逛街結束位置及路口等待，預估約 15–20 分。",
+      "sources": {
+        "合羽橋商店街交通": "https://www.kappabashi.or.jp/access/",
+        "Bic Uniform 上野店地址": "https://fyrtokyo.com/pages/shop"
+      }
+    },
+    {
+      "from": "bic_uniform_ueno",
+      "to": "hotel",
+      "total": 32,
+      "walkMinutes": 13,
+      "mode": "transit",
+      "approach": [
+        "從店家步行至 JR 上野站並進站，預留約 8 分。"
+      ],
+      "legs": [
+        {
+          "line": "JU",
+          "fromStation": "JU02",
+          "toStation": "JU04",
+          "direction": "搭宇都宮線或高崎線往大宮方向，確認停赤羽",
+          "minutes": 11,
+          "wait": 8
+        }
+      ],
+      "arrivalWalk": [
+        "赤羽站出站步行回飯店，含出站約 5 分。"
+      ],
+      "arrivalAccess": {
+        "exit": "赤羽西口",
+        "source": "https://www.jreast.co.jp/estation/stations/34.html"
+      },
+      "sources": {
+        "上野店至車站步行": "https://kodawari-times.net/goods/bic-uniform-ueno-store/",
+        "JR 上野站班表入口": "https://timetables.jreast.co.jp/timetable/list0204.html"
+      }
+    },
     {
       "from": "marunouchi_nakadori",
       "to": "hibiya_midtown",
@@ -881,7 +1087,9 @@
       "to": "hotel",
       "total": 48,
       "mode": "transit",
-      "approach": ["循有樂町站日比谷口進站，含步行至月台約 8 分。"],
+      "approach": [
+        "循有樂町站日比谷口進站，含步行至月台約 8 分。"
+      ],
       "legs": [
         {
           "line": "JK",
@@ -892,7 +1100,9 @@
           "wait": 6
         }
       ],
-      "arrivalWalk": ["赤羽站西口出站後步行至飯店，含出站約 5 分。"],
+      "arrivalWalk": [
+        "赤羽站西口出站後步行至飯店，含出站約 5 分。"
+      ],
       "arrivalAccess": {
         "exit": "赤羽西口",
         "source": "https://www.jreast.co.jp/estation/stations/34.html"
@@ -907,7 +1117,9 @@
       "to": "azabudai_christmas",
       "total": 35,
       "mode": "transit",
-      "approach": ["從 SHIBUYA109 走至 JR 澀谷站山手線月台，含進站約 9 分。"],
+      "approach": [
+        "從 SHIBUYA109 走至 JR 澀谷站山手線月台，含進站約 9 分。"
+      ],
       "legs": [
         {
           "line": "JY",
@@ -923,15 +1135,21 @@
           "toStation": "H05",
           "direction": "往北千住方向，過六本木後在神谷町下車",
           "minutes": 7,
-          "interchange": ["惠比壽出 JR 改札轉日比谷線，步行約 6 分、候車預留 2 分。"]
+          "interchange": [
+            "惠比壽出 JR 改札轉日比谷線，步行約 6 分、候車預留 2 分。"
+          ]
         }
       ],
-      "arrivalWalk": ["神谷町站由 5 號出口直通麻布台之丘，依中央廣場指標走約 5 分。"],
+      "arrivalWalk": [
+        "神谷町站由 5 號出口直通麻布台之丘，依中央廣場指標走約 5 分。"
+      ],
       "arrivalAccess": {
         "exit": "神谷町站 5 號出口",
         "source": "https://www.azabudai-hills.com/access/"
       },
-      "notes": ["都營巴士渋88 可從澀谷站 59 號乘車處直達麻布台之丘，往新橋站前方向。聖誕節有訂位時間限制，預排使用鐵路。"],
+      "notes": [
+        "都營巴士渋88 可從澀谷站 59 號乘車處直達麻布台之丘，往新橋站前方向。聖誕節有訂位時間限制，預排使用鐵路。"
+      ],
       "sources": {
         "東京 Metro 日比谷線": "https://www.tokyometro.jp/station/line_hibiya/index.html",
         "都營巴士・澀谷站乘車處": "https://www.kotsu.metro.tokyo.jp/bus/noriba/shibuya.html"
@@ -954,7 +1172,9 @@
       "to": "hotel",
       "total": 42,
       "mode": "transit",
-      "approach": ["從合羽橋往西步行至 JR 上野站，含進站至月台約 18 分。"],
+      "approach": [
+        "從合羽橋往西步行至 JR 上野站，含進站至月台約 18 分。"
+      ],
       "legs": [
         {
           "line": "JU",
@@ -965,7 +1185,9 @@
           "wait": 8
         }
       ],
-      "arrivalWalk": ["由赤羽站步行至飯店，含出站約 5 分。"],
+      "arrivalWalk": [
+        "由赤羽站步行至飯店，含出站約 5 分。"
+      ],
       "arrivalAccess": {
         "exit": "赤羽西口",
         "source": "https://www.jreast.co.jp/estation/stations/34.html"
@@ -981,7 +1203,9 @@
       "to": "ueno_park",
       "total": 53,
       "mode": "transit",
-      "approach": ["板橋本店步行到 JR 板橋站，含進站約 11 分。"],
+      "approach": [
+        "板橋本店步行到 JR 板橋站，含進站約 11 分。"
+      ],
       "legs": [
         {
           "line": "JA",
@@ -997,10 +1221,14 @@
           "toStation": "JU02",
           "direction": "搭往上野方向的宇都宮線／高崎線，確認停上野",
           "minutes": 11,
-          "interchange": ["赤羽站內換月台，步行約 7 分、候車預留 5 分。"]
+          "interchange": [
+            "赤羽站內換月台，步行約 7 分、候車預留 5 分。"
+          ]
         }
       ],
-      "arrivalWalk": ["上野站循公園改札指標步行，出站到上野公園入口約 7 分。"],
+      "arrivalWalk": [
+        "上野站循公園改札指標步行，出站到上野公園入口約 7 分。"
+      ],
       "arrivalAccess": {
         "exit": "公園口",
         "source": "https://www.kensetsu.metro.tokyo.lg.jp/jimusho/toubuk/ueno/access"
@@ -1027,7 +1255,9 @@
       "to": "hotel",
       "total": 32,
       "mode": "transit",
-      "approach": ["沿阿美橫町走回 JR 上野站，含進站及走到月台約 8 分。"],
+      "approach": [
+        "沿阿美橫町走回 JR 上野站，含進站及走到月台約 8 分。"
+      ],
       "legs": [
         {
           "line": "JU",
@@ -1038,7 +1268,9 @@
           "wait": 8
         }
       ],
-      "arrivalWalk": ["赤羽站出站步行回飯店，含出站約 5 分。"],
+      "arrivalWalk": [
+        "赤羽站出站步行回飯店，含出站約 5 分。"
+      ],
       "arrivalAccess": {
         "exit": "赤羽西口",
         "source": "https://www.jreast.co.jp/estation/stations/34.html"
@@ -1544,7 +1776,8 @@
       "sources": {
         "東京巨蛋城・交通指引": "https://www.tokyo-dome.co.jp/access/index.html",
         "東京 Metro 後樂園站・南北線時刻表": "https://www.tokyometro.jp/station/korakuen/timetable/index.html"
-      }
+      },
+      "walkMinutes": 23
     },
     {
       "from": "sushi_rin",
@@ -1843,7 +2076,8 @@
       "sources": {
         "JR 東京站月台與構內圖": "https://www.jreast.co.jp/estation/stations/1039.html",
         "東京站上野東京線平日時刻表": "https://timetables.jreast.co.jp/2612/timetable/tt1039/1039160.html"
-      }
+      },
+      "walkMinutes": 14
     },
     {
       "walkMinutes": 16,
@@ -2286,6 +2520,1280 @@
       "sources": {
         "池袋站平日・埼京線往赤羽": "https://timetables.jreast.co.jp/2612/timetable/tt0108/0108010.html"
       }
+    },
+    {
+      "from": "ginza_konoha",
+      "to": "sanko_shinjuku",
+      "total": 38,
+      "walkMinutes": 19,
+      "mode": "transit",
+      "legs": [
+        {
+          "line": "M",
+          "fromStation": "M16",
+          "toStation": "M10",
+          "direction": "丸之內線往荻窪方向",
+          "minutes": 13,
+          "wait": 6
+        }
+      ],
+      "approach": [
+        "從餐廳步行至銀座站丸之內線月台，約 8 分"
+      ],
+      "arrivalWalk": [
+        "新宿御苑前站 1 號出口至店家步行約 3 分；含站內與出站步行預留約 11 分"
+      ],
+      "sources": {
+        "丸之內線車站": "https://www.tokyometro.jp/station/shinjuku-gyoemmae/index.html",
+        "乘車時間參考": "https://transit.yahoo.co.jp/search/result/銀座-新宿御苑前",
+        "店家交通": "https://www.sanko-hakui.co.jp/store"
+      }
+    },
+    {
+      "from": "sanko_shibuya",
+      "to": "hikarie_shinqs",
+      "total": 10,
+      "mode": "walking",
+      "walk": "步行至澀谷 Hikarie；同地址其他店家資訊提及約 5 分，此處含路口與進館預留 10 分。",
+      "sources": {
+        "同地址與 Hikarie 的距離參考": "https://tabelog.com/tokyo/A1303/A130301/13315109/dtlrvwlst/",
+        "澀谷店地址": "https://www.sanko-hakui.co.jp/store"
+      }
+    },
+    {
+      "from": "muji_ueno_marui",
+      "to": "tokyo_dome_city",
+      "total": 25,
+      "walkMinutes": 16,
+      "mode": "transit",
+      "approach": [
+        "從上野 Marui 前往上野御徒町站並進站，約 8 分"
+      ],
+      "legs": [
+        {
+          "line": "E",
+          "fromStation": "E09",
+          "toStation": "E07",
+          "direction": "往飯田橋、都廳前方向",
+          "minutes": 3,
+          "wait": 6
+        }
+      ],
+      "arrivalWalk": [
+        "由春日站往東京巨蛋城，含出站步行預留約 8 分"
+      ],
+      "sources": {
+        "上野 Marui 至上野御徒町": "https://location.sevenbank.co.jp/sevenbank/spot/detail?code=0000037867",
+        "大江戶線乘車時間": "https://transit.yahoo.co.jp/search/result/上野御徒町-春日(東京都)",
+        "巨蛋城交通": "https://www.tokyo-dome.co.jp/access/index.html"
+      }
+    },
+    {
+      "from": "naps_adachi",
+      "to": "marunouchi_nakadori",
+      "total": 57,
+      "walkMinutes": 30,
+      "mode": "transit",
+      "approach": [
+        "從 NAPS 步行至綾瀨站，含進站預留約 20 分"
+      ],
+      "legs": [
+        {
+          "line": "C",
+          "fromStation": "C19",
+          "toStation": "C10",
+          "direction": "往代代木上原方向",
+          "minutes": 21,
+          "wait": 6
+        }
+      ],
+      "arrivalWalk": [
+        "從二重橋前站步行至 KITTE，含站內步行預留約 10 分"
+      ],
+      "sources": {
+        "千代田線乘車參考": "https://transit.yahoo.co.jp/search/result/綾瀬-二重橋前",
+        "KITTE 交通": "https://marunouchi.jp-kitte.jp/guide/access.jsp",
+        "NAPS 交通": "https://shops.naps-jp.com/shoplist/adachi/"
+      }
+    },
+    {
+      "from": "muji_ueno_marui",
+      "to": "tempura_miya_ueno",
+      "total": 5,
+      "mode": "walking",
+      "walk": "從上野 Marui 下樓，步行至隔壁的天ぷら宮，含離館及過路口預留約 5 分。",
+      "sources": {
+        "店家位置": "https://tabelog.com/tokyo/A1311/A131101/13284827/"
+      }
+    },
+    {
+      "from": "tempura_miya_ueno",
+      "to": "tokyo_dome_city",
+      "total": 25,
+      "walkMinutes": 16,
+      "mode": "transit",
+      "approach": [
+        "從天ぷら宮步行至上野御徒町站並進站，預留約 8 分"
+      ],
+      "legs": [
+        {
+          "line": "E",
+          "fromStation": "E09",
+          "toStation": "E07",
+          "direction": "往飯田橋、都廳前方向",
+          "minutes": 3,
+          "wait": 6
+        }
+      ],
+      "arrivalWalk": [
+        "由春日站往東京巨蛋城，含出站步行預留約 8 分"
+      ],
+      "sources": {
+        "上野 Marui 旁店家": "https://tabelog.com/tokyo/A1311/A131101/13284827/",
+        "大江戶線乘車時間": "https://transit.yahoo.co.jp/search/result/上野御徒町-春日(東京都)",
+        "巨蛋城交通": "https://www.tokyo-dome.co.jp/access/index.html"
+      }
+    },
+    {
+      "from": "tempura_miya_ueno",
+      "to": "dome_snow_tree",
+      "total": 29,
+      "walkMinutes": 20,
+      "mode": "transit",
+      "approach": [
+        "從天ぷら宮步行至上野御徒町站並進站，預留約 8 分"
+      ],
+      "legs": [
+        {
+          "line": "E",
+          "fromStation": "E09",
+          "toStation": "E07",
+          "direction": "往飯田橋、都廳前方向",
+          "minutes": 3,
+          "wait": 6
+        }
+      ],
+      "arrivalWalk": [
+        "由春日站前往 Central Park 草坪廣場，含出站與場內步行預留約 12 分；循現場燈樹指標。"
+      ],
+      "sources": {
+        "上野 Marui 旁店家": "https://tabelog.com/tokyo/A1311/A131101/13284827/",
+        "大江戶線乘車時間": "https://transit.yahoo.co.jp/search/result/上野御徒町-春日(東京都)",
+        "巨蛋城交通": "https://www.tokyo-dome.co.jp/access/index.html"
+      }
+    },
+    {
+      "from": "dome_snow_tree",
+      "to": "dome_snow_globe",
+      "mode": "walking",
+      "total": 10,
+      "walk": "從 Central Park 步行至 LaQua Garden 1 樓；場內移動預留 10 分，實際動線依指標。",
+      "sources": {
+        "場區圖": "https://www.tokyo-dome.co.jp/themes/common/doc/access/citymap.pdf"
+      }
+    },
+    {
+      "from": "dome_snow_globe",
+      "to": "dome_sparkle_tunnel",
+      "mode": "walking",
+      "total": 10,
+      "walk": "前往 LaQua 2 樓，沿 Thunder Dolphin 下方通道找光之隧道；含上下樓預留 10 分。",
+      "sources": {
+        "燈飾位置": "https://www.tokyo-dome.co.jp/illumination/highlights"
+      }
+    },
+    {
+      "from": "dome_sparkle_tunnel",
+      "to": "hotel",
+      "total": 50,
+      "mode": "transit",
+      "approach": [
+        "從 LaQua 光之隧道前往後樂園站南北線月台，含場內及進站步行預留約 8 分。"
+      ],
+      "legs": [
+        {
+          "line": "N",
+          "fromStation": "N11",
+          "toStation": "N19",
+          "direction": "往赤羽岩淵／浦和美園",
+          "minutes": 22,
+          "wait": 5
+        }
+      ],
+      "arrivalWalk": [
+        "從赤羽岩淵站步行至赤羽飯店 · 約 15 分"
+      ],
+      "sources": {
+        "東京巨蛋城・交通指引": "https://www.tokyo-dome.co.jp/access/index.html",
+        "東京 Metro 後樂園站・南北線時刻表": "https://www.tokyometro.jp/station/korakuen/timetable/index.html"
+      },
+      "walkMinutes": 23
+    },
+    {
+      "from": "naps_adachi",
+      "to": "yodobashi_akiba",
+      "total": 40,
+      "walkMinutes": 20,
+      "mode": "transit",
+      "approach": [
+        "從 NAPS 步行至青井站並進站，約 12 分。"
+      ],
+      "legs": [
+        {
+          "line": "TX",
+          "fromStation": "TX06",
+          "toStation": "TX01",
+          "direction": "普通列車往秋葉原，青井只停普通車",
+          "minutes": 14,
+          "wait": 6
+        }
+      ],
+      "arrivalWalk": [
+        "從 TX 秋葉原站往 Yodobashi Akiba，含出站及進館約 8 分。"
+      ],
+      "sources": {
+        "NAPS 至青井站": "https://shops.naps-jp.com/shoplist/adachi/",
+        "青井站": "https://www.mir.co.jp/route_map/aoi/",
+        "筑波快線時間參考": "https://ekitan.com/rail-company/650/fare/sf-9490/st-1483",
+        "Yodobashi 交通": "https://www.yodobashi-akiba.com/information/access_map.html"
+      }
+    },
+    {
+      "from": "yodobashi_akiba",
+      "to": "radio_kaikan",
+      "total": 10,
+      "mode": "walking",
+      "walk": "經秋葉原站周邊步行到電氣街口旁的 Radio 會館，含離館及過站預留 10 分。",
+      "sources": {
+        "場區交通圖": "https://akihabara-radiokaikan.co.jp/access/"
+      }
+    },
+    {
+      "from": "radio_kaikan",
+      "to": "bic_akiba",
+      "total": 10,
+      "mode": "walking",
+      "walk": "沿中央通往北步行到 BIC CAMERA AKIBA，含等號誌預留 10 分。",
+      "sources": {
+        "秋葉原區域地圖": "https://www.akiba.or.jp/genkidenkigai2025/img/akibaAstyle148_map.pdf"
+      }
+    },
+    {
+      "from": "bic_akiba",
+      "to": "marunouchi_nakadori",
+      "total": 29,
+      "walkMinutes": 20,
+      "mode": "transit",
+      "approach": [
+        "BIC 步行至 JR 秋葉原站並進站，預留約 10 分。"
+      ],
+      "legs": [
+        {
+          "line": "JK",
+          "fromStation": "JK28",
+          "toStation": "JK26",
+          "direction": "京濱東北線往東京、品川方向",
+          "minutes": 4,
+          "wait": 5
+        }
+      ],
+      "arrivalWalk": [
+        "東京站出站後前往丸之內南側 KITTE，預留約 10 分。"
+      ],
+      "sources": {
+        "秋葉原站": "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=41",
+        "乘車時間參考": "https://transit.yahoo.co.jp/search/result/秋葉原-東京",
+        "KITTE 交通": "https://marunouchi.jp-kitte.jp/guide/access.jsp"
+      }
+    },
+    {
+      "from": "radio_kaikan",
+      "to": "animate_akihabara",
+      "total": 10,
+      "mode": "walking",
+      "walk": "從 Radio 會館沿中央通往北至 animate 秋葉原 1 號館，含路口預留約 10 分。",
+      "sources": {
+        "animate 交通": "https://www.animate.co.jp/shop/akihabara/access/",
+        "秋葉原地圖": "https://www.akiba.or.jp/genkidenkigai2025/img/akibaAstyle148_map.pdf"
+      }
+    },
+    {
+      "from": "animate_akihabara",
+      "to": "bic_akiba",
+      "total": 5,
+      "mode": "walking",
+      "walk": "沿中央通返回 BIC CAMERA AKIBA，預留約 5 分。",
+      "sources": {
+        "animate 交通": "https://www.animate.co.jp/shop/akihabara/access/",
+        "BIC 地址": "https://www.biccamera.com/bc/i/shop/shoplist/shop121.jsp"
+      }
+    },
+    {
+      "from": "bic_akiba",
+      "to": "uomasa",
+      "total": 45,
+      "walkMinutes": 15,
+      "mode": "transit",
+      "approach": [
+        "BIC CAMERA 步行至秋葉原站日比谷線月台，預留 6 分。"
+      ],
+      "legs": [
+        {
+          "line": "H",
+          "fromStation": "H16",
+          "toStation": "H14",
+          "direction": "往中目黑方向",
+          "minutes": 3,
+          "wait": 5
+        },
+        {
+          "line": "A",
+          "fromStation": "A14",
+          "toStation": "A20",
+          "direction": "往押上及京成線方向，確認列車停四ツ木",
+          "minutes": 11,
+          "interchange": [
+            "人形町站轉乘都營淺草線，站內步行約 5 分、候車預留 6 分。"
+          ]
+        },
+        {
+          "line": "KS",
+          "fromStation": "KS45",
+          "toStation": "KS48",
+          "direction": "直通京成押上線、四ツ木下車",
+          "minutes": 5,
+          "through": true
+        }
+      ],
+      "arrivalWalk": [
+        "四ツ木站步行至魚政，含出站預留約 4 分。"
+      ],
+      "notes": [
+        "選擇直通且停四ツ木的班次；若需在押上換車，額外時間待確認。"
+      ],
+      "sources": {
+        "路線範例": "https://www.jorudan.co.jp/norikae/route/秋葉原_四ツ木.html",
+        "人形町站轉乘": "https://www.kotsu.metro.tokyo.jp/subway/stations/ningyocho.html",
+        "魚政交通": "https://unagi-uomasa.jp/tokyo/"
+      }
+    },
+    {
+      "from": "uomasa",
+      "to": "marunouchi_nakadori",
+      "total": 49,
+      "walkMinutes": 25,
+      "mode": "transit",
+      "approach": [
+        "魚政步行至四ツ木站月台，預留 4 分。"
+      ],
+      "legs": [
+        {
+          "line": "KS",
+          "fromStation": "KS48",
+          "toStation": "KS45",
+          "direction": "往押上方向，選擇直通都營淺草線列車",
+          "minutes": 6,
+          "wait": 6
+        },
+        {
+          "line": "A",
+          "fromStation": "A20",
+          "toStation": "A13",
+          "direction": "直通都營淺草線往日本橋",
+          "minutes": 12,
+          "through": true
+        }
+      ],
+      "arrivalWalk": [
+        "從日本橋站出站，步行經東京站至 KITTE，含站內與路口預留約 21 分。"
+      ],
+      "notes": [
+        "確認為直通日本橋的列車；步行時間為規劃估計，現場依路線導航。"
+      ],
+      "sources": {
+        "四ツ木至日本橋路線": "https://www.jorudan.co.jp/norikae/route/四ツ木_日本橋（東京）.html",
+        "日本橋與東京站": "https://www.nihonbashi-tokyo.jp/map/",
+        "KITTE 交通": "https://marunouchi.jp-kitte.jp/guide/access.jsp"
+      }
+    },
+    {
+      "from": "hotel",
+      "to": "cosme_tokyo",
+      "total": 48,
+      "walkMinutes": 15,
+      "mode": "transit",
+      "approach": [
+        "飯店步行至赤羽站並進站，預留 5 分。"
+      ],
+      "legs": [
+        {
+          "line": "JA",
+          "fromStation": "JA15",
+          "toStation": "JA12",
+          "direction": "埼京線往池袋、新宿方向",
+          "minutes": 10,
+          "wait": 5
+        },
+        {
+          "line": "JY",
+          "fromStation": "JY13",
+          "toStation": "JY19",
+          "direction": "山手線經新宿往原宿、澀谷",
+          "minutes": 15,
+          "interchange": [
+            "池袋站轉乘山手線，步行及候車合計預留 8 分。"
+          ]
+        }
+      ],
+      "arrivalWalk": [
+        "原宿站出站步行至 @cosme TOKYO，預留 5 分。"
+      ],
+      "sources": {
+        "赤羽至原宿乘車參考": "https://transit.yahoo.co.jp/search/result/赤羽-原宿",
+        "原宿站": "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=1254"
+      }
+    },
+    {
+      "from": "hotel",
+      "to": "yodobashi_ikebukuro",
+      "total": 30,
+      "walkMinutes": 15,
+      "mode": "transit",
+      "approach": [
+        "飯店步行至赤羽站並進站，約 5 分。"
+      ],
+      "legs": [
+        {
+          "line": "JA",
+          "fromStation": "JA15",
+          "toStation": "JA12",
+          "direction": "往池袋、新宿方向，確認停池袋",
+          "minutes": 10,
+          "wait": 5
+        }
+      ],
+      "arrivalWalk": [
+        "池袋站出站往東口及店內，預留約 10 分。"
+      ],
+      "sources": {
+        "池袋店交通": "https://global.yodobashi/stores/yodobashi_camera/002045/"
+      }
+    },
+    {
+      "from": "yodobashi_ikebukuro",
+      "to": "bic_ikebukuro",
+      "total": 10,
+      "mode": "walking",
+      "walk": "兩店位於池袋站東側，預留約 10 分步行及進館；實際路線依導航。",
+      "sources": {
+        "Yodobashi 池袋店": "https://global.yodobashi/stores/yodobashi_camera/002045/",
+        "Bic 池袋本店": "https://www.biccamera.com/bc/i/shop/shoplist/shop007.jsp"
+      }
+    },
+    {
+      "from": "bic_ikebukuro",
+      "to": "cosme_tokyo",
+      "total": 40,
+      "walkMinutes": 20,
+      "mode": "transit",
+      "approach": [
+        "池袋站附近午餐後，從池袋站東口附近走至 JR 山手線月台，預留約 15 分。"
+      ],
+      "legs": [
+        {
+          "line": "JY",
+          "fromStation": "JY13",
+          "toStation": "JY19",
+          "direction": "山手線經新宿往原宿、澀谷",
+          "minutes": 15,
+          "wait": 5
+        }
+      ],
+      "arrivalWalk": [
+        "原宿站出站步行到 @cosme TOKYO，約 5 分。"
+      ],
+      "notes": [
+        "午餐店家尚未確定；此段時間以池袋站附近出發估算，實際須依餐廳位置調整。"
+      ],
+      "source": "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=1254"
+    },
+    {
+      "from": "naps_adachi",
+      "to": "radio_kaikan",
+      "total": 45,
+      "walkMinutes": 25,
+      "mode": "transit",
+      "approach": [
+        "從 NAPS 步行至青井站並進站，約 12 分。"
+      ],
+      "legs": [
+        {
+          "line": "TX",
+          "fromStation": "TX06",
+          "toStation": "TX01",
+          "direction": "普通列車往秋葉原，青井只停普通車",
+          "minutes": 14,
+          "wait": 6
+        }
+      ],
+      "arrivalWalk": [
+        "TX 秋葉原站出站後前往電氣街口的 Radio 會館，含出站與步行預留約 13 分。"
+      ],
+      "sources": {
+        "NAPS 至青井站": "https://shops.naps-jp.com/shoplist/adachi/",
+        "青井站": "https://www.mir.co.jp/route_map/aoi/",
+        "筑波快線時間參考": "https://ekitan.com/rail-company/650/fare/sf-9490/st-1483",
+        "Yodobashi 交通": "https://www.yodobashi-akiba.com/information/access_map.html"
+      }
+    },
+    {
+      "from": "animate_akihabara",
+      "to": "uomasa",
+      "total": 45,
+      "walkMinutes": 15,
+      "mode": "transit",
+      "approach": [
+        "animate 步行至秋葉原站日比谷線月台，預留約 6 分。"
+      ],
+      "legs": [
+        {
+          "line": "H",
+          "fromStation": "H16",
+          "toStation": "H14",
+          "direction": "往中目黑方向",
+          "minutes": 3,
+          "wait": 5
+        },
+        {
+          "line": "A",
+          "fromStation": "A14",
+          "toStation": "A20",
+          "direction": "往押上及京成線方向，確認列車停四ツ木",
+          "minutes": 11,
+          "interchange": [
+            "人形町站轉乘都營淺草線，站內步行約 5 分、候車預留 6 分。"
+          ]
+        },
+        {
+          "line": "KS",
+          "fromStation": "KS45",
+          "toStation": "KS48",
+          "direction": "直通京成押上線、四ツ木下車",
+          "minutes": 5,
+          "through": true
+        }
+      ],
+      "arrivalWalk": [
+        "四ツ木站步行至魚政，含出站預留約 4 分。"
+      ],
+      "notes": [
+        "選擇直通且停四ツ木的班次；若需在押上換車，額外時間待確認。"
+      ],
+      "sources": {
+        "路線範例": "https://www.jorudan.co.jp/norikae/route/秋葉原_四ツ木.html",
+        "人形町站轉乘": "https://www.kotsu.metro.tokyo.jp/subway/stations/ningyocho.html",
+        "魚政交通": "https://unagi-uomasa.jp/tokyo/"
+      }
+    },
+    {
+      "from": "hands_shinjuku",
+      "to": "daikoku_shinjuku_east",
+      "total": 15,
+      "mode": "walking",
+      "walk": "從新宿高島屋 Times Square 前往新宿站東口商圈，含路口預留約 15 分；依現場導航。",
+      "sources": {
+        "Hands 店家位置": "https://store.hands.net/shinjuku/",
+        "大國新宿東口店": "https://www.daikokudrug.com/store/629/"
+      }
+    },
+    {
+      "from": "daikoku_shinjuku_east",
+      "to": "hotel",
+      "total": 40,
+      "walkMinutes": 17,
+      "mode": "transit",
+      "approach": [
+        "由店家步行至新宿站並前往埼京線月台，預留約 12 分。"
+      ],
+      "legs": [
+        {
+          "line": "JA",
+          "fromStation": "JA11",
+          "toStation": "JA15",
+          "direction": "往大宮／川越，確認停赤羽",
+          "minutes": 15,
+          "wait": 8
+        }
+      ],
+      "arrivalWalk": [
+        "赤羽站出站後步行至飯店，預留約 5 分。"
+      ],
+      "source": "https://www.jreast.co.jp/estation/stations/866.html"
+    },
+    {
+      "from": "sanko_shinjuku",
+      "to": "lumine_est",
+      "total": 20,
+      "mode": "walking",
+      "walk": "由三光白衣新宿本店往新宿站東口，再進入 LUMINE EST；店家官網列至新宿站東口約 15 分，含路口及進館共預留約 20 分。",
+      "sources": {
+        "三光白衣交通": "https://www.sanko-hakui.co.jp/store",
+        "LUMINE EST 交通": "https://www.lumine.ne.jp/est/access/"
+      }
+    },
+    {
+      "from": "ichiran_ikebukuro_ekimae",
+      "to": "ikebukuro_metropolitan_lights",
+      "mode": "walking",
+      "total": 15,
+      "walk": "從一蘭池袋站前店往池袋站西口、Metropolitan 通方向步行，含穿越車站與路口預留約 15 分。",
+      "source": "https://ikebukuro-westgate.jp/info/illumination2026/"
+    },
+    {
+      "from": "ikebukuro_metropolitan_lights",
+      "to": "hotel",
+      "mode": "transit",
+      "total": 30,
+      "walkMinutes": 12,
+      "legs": [
+        {
+          "line": "JA",
+          "fromStation": "JA12",
+          "toStation": "JA15",
+          "direction": "往赤羽／大宮方向，確認停赤羽",
+          "minutes": 10,
+          "wait": 8
+        }
+      ],
+      "approach": [
+        "由西口步行進池袋站至埼京線月台，約 7 分。"
+      ],
+      "arrivalWalk": [
+        "赤羽站西口步行至飯店，約 5 分。"
+      ],
+      "source": "https://timetables.jreast.co.jp/2612/timetable/tt0108/0108010.html"
+    },
+    {
+      "from": "menya_sho",
+      "to": "shinjuku_southern_lights",
+      "mode": "walking",
+      "total": 20,
+      "walk": "由麺屋翔往新宿站南側及新南改札外，預留約 20 分鐘含路口。",
+      "source": "https://www.kanko-shinjuku.jp/spot/history/article_4038.html"
+    },
+    {
+      "from": "shinjuku_southern_lights",
+      "to": "hotel",
+      "mode": "transit",
+      "total": 40,
+      "walkMinutes": 15,
+      "legs": [
+        {
+          "line": "JA",
+          "fromStation": "JA11",
+          "toStation": "JA15",
+          "direction": "往大宮／川越方向，確認停赤羽",
+          "minutes": 15,
+          "wait": 10
+        }
+      ],
+      "approach": [
+        "由企鵝廣場進新宿站並往埼京線月台，約 10 分。"
+      ],
+      "arrivalWalk": [
+        "赤羽站西口步行至飯店約 5 分。"
+      ],
+      "source": "https://www.jreast.co.jp/estation/stations/866.html"
+    },
+    {
+      "from": "menya_sho",
+      "to": "hotel",
+      "mode": "transit",
+      "total": 45,
+      "walkMinutes": 20,
+      "legs": [
+        {
+          "line": "JA",
+          "fromStation": "JA11",
+          "toStation": "JA15",
+          "direction": "往大宮／川越方向，確認停赤羽",
+          "minutes": 15,
+          "wait": 10
+        }
+      ],
+      "approach": [
+        "餐廳步行到新宿站並進站約 15 分。"
+      ],
+      "arrivalWalk": [
+        "赤羽站西口步行至飯店約 5 分。"
+      ],
+      "source": "https://www.jreast.co.jp/estation/stations/866.html"
+    },
+    {
+      "from": "sushi_rikaku",
+      "to": "hotel",
+      "mode": "transit",
+      "total": 55,
+      "walkMinutes": 18,
+      "legs": [
+        {
+          "line": "N",
+          "fromStation": "N04",
+          "toStation": "N19",
+          "direction": "南北線往赤羽岩淵／浦和美園方向，確認停赤羽岩淵",
+          "minutes": 32,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "餐廳步行至麻布十番站並進站，預留約 8 分。"
+      ],
+      "arrivalWalk": [
+        "赤羽岩淵出站步行至飯店，約 10 分。"
+      ],
+      "source": "https://tokyotouristinfo.com/detail/m0490",
+      "sources": {
+        "南北線時刻表": "https://www.tokyometro.jp/station/timetable.html?dr=a&dt=h&h=20&ln=namboku&m=25&st=azabu-juban",
+        "乘車時間參考": "https://www.jorudan.co.jp/norikae/route/麻布十番_赤羽岩淵.html"
+      }
+    },
+    {
+      "from": "hands_shinjuku",
+      "to": "shinjuku_takashimaya_lights",
+      "mode": "walking",
+      "total": 5,
+      "walk": "Hands 位於高島屋 Times Square；下樓至 2 樓 JR 口，預留約 5 分。",
+      "source": "https://store.hands.net/shinjuku/"
+    },
+    {
+      "from": "shinjuku_takashimaya_lights",
+      "to": "daikoku_shinjuku_east",
+      "mode": "walking",
+      "total": 15,
+      "walk": "從高島屋 2 樓 JR 口往新宿東口商圈大國藥妝步行，含路口預留約 15 分。",
+      "source": "https://www.daikokudrug.com/store/629/"
+    },
+    {
+      "from": "pacifico_yokohama",
+      "to": "yokohama_milaight",
+      "mode": "walking",
+      "total": 20,
+      "walk": "從國立大廳往橫濱美術館前美術廣場步行，含散場人潮預留約 20 分；23:00 前視狀況前往。",
+      "source": "https://www.pacifico.co.jp/access"
+    },
+    {
+      "from": "pacifico_yokohama",
+      "to": "hotel",
+      "total": 98,
+      "walkMinutes": 29,
+      "mode": "transit",
+      "legs": [
+        {
+          "line": "MM",
+          "fromStation": "MM03",
+          "toStation": "MM01",
+          "direction": "往橫濱方向",
+          "minutes": 3,
+          "wait": 5
+        },
+        {
+          "line": "JS",
+          "fromStation": "JS13",
+          "toStation": "JS22",
+          "direction": "往大宮，確認停赤羽",
+          "minutes": 55,
+          "interchange": [
+            "橫濱站轉乘 JR 湘南新宿線，步行約 9 分、候車約 6 分。"
+          ]
+        }
+      ],
+      "approach": [
+        "國立大廳步行至港未來站，約 15 分。"
+      ],
+      "arrivalWalk": [
+        "赤羽西口步行至飯店約 5 分。"
+      ],
+      "notes": [
+        "散場後請查末班車；時間僅為估計。"
+      ],
+      "source": "https://www.pacifico.co.jp/access"
+    },
+    {
+      "from": "yokohama_milaight",
+      "to": "hotel",
+      "total": 95,
+      "walkMinutes": 26,
+      "mode": "transit",
+      "legs": [
+        {
+          "line": "MM",
+          "fromStation": "MM03",
+          "toStation": "MM01",
+          "direction": "往橫濱方向",
+          "minutes": 3,
+          "wait": 5
+        },
+        {
+          "line": "JS",
+          "fromStation": "JS13",
+          "toStation": "JS22",
+          "direction": "往大宮，確認停赤羽",
+          "minutes": 55,
+          "interchange": [
+            "橫濱站轉乘 JR 湘南新宿線，步行約 9 分、候車約 6 分。"
+          ]
+        }
+      ],
+      "approach": [
+        "由美術廣場往港未來站進站，約 12 分。"
+      ],
+      "arrivalWalk": [
+        "赤羽西口步行至飯店約 5 分。"
+      ],
+      "notes": [
+        "散場後請查末班車；時間僅為估計。"
+      ],
+      "source": "https://www.pacifico.co.jp/access"
+    },
+    {
+      "from": "sushi_rikaku",
+      "to": "azabudai_night_lights",
+      "mode": "walking",
+      "total": 15,
+      "walk": "餐後由東麻布餐廳往麻布台之丘中央廣場回走，含路口預留約 15 分。",
+      "sources": {
+        "餐廳地址": "https://sushi-rikaku-azabu.com/",
+        "麻布台交通": "https://www.azabudai-hills.com/access/"
+      }
+    },
+    {
+      "from": "azabudai_night_lights",
+      "to": "hotel",
+      "mode": "transit",
+      "total": 60,
+      "walkMinutes": 25,
+      "approach": [
+        "由中央廣場步行至六本木一丁目站南北線月台，預留約 15 分。"
+      ],
+      "legs": [
+        {
+          "line": "N",
+          "fromStation": "N05",
+          "toStation": "N19",
+          "direction": "往赤羽岩淵／浦和美園方向，確認停赤羽岩淵",
+          "minutes": 30,
+          "wait": 5
+        }
+      ],
+      "arrivalWalk": [
+        "赤羽岩淵站步行至飯店，約 10 分。"
+      ],
+      "source": "https://www.azabudai-hills.com/access/",
+      "sources": {
+        "南北線時刻表": "https://www.tokyometro.jp/station/timetable.html?dr=a&dt=h&h=20&ln=namboku&m=25&st=roppongi-itchome",
+        "飯店交通": "https://tokyotouristinfo.com/detail/m0490"
+      }
+    },
+    {
+      "from": "dome_sparkle_tunnel",
+      "to": "daikoku_okachimachi",
+      "total": 23,
+      "walkMinutes": 13,
+      "mode": "transit",
+      "legs": [
+        {
+          "line": "E",
+          "fromStation": "E07",
+          "toStation": "E09",
+          "direction": "往上野御徒町、兩國",
+          "minutes": 5,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "由 LaQua 步行到春日站大江戶線月台，約 8 分。"
+      ],
+      "arrivalWalk": [
+        "上野御徒町出站後到大國御徒町店，約 5 分。"
+      ],
+      "sources": {
+        "都營大江戶線": "https://www.kotsu.metro.tokyo.jp/subway/oedo/",
+        "巨蛋城交通": "https://www.tokyo-dome.co.jp/access/"
+      }
+    },
+    {
+      "from": "daikoku_okachimachi",
+      "to": "hotel",
+      "total": 33,
+      "walkMinutes": 12,
+      "mode": "transit",
+      "legs": [
+        {
+          "line": "JK",
+          "fromStation": "JK29",
+          "toStation": "JK38",
+          "direction": "往赤羽、大宮；確認列車停赤羽",
+          "minutes": 17,
+          "wait": 4
+        }
+      ],
+      "approach": [
+        "由大國走到 JR 御徒町站與月台，預留約 7 分。"
+      ],
+      "arrivalWalk": [
+        "赤羽西口出站後步行到飯店，約 5 分。"
+      ],
+      "sources": {
+        "JR 御徒町站": "https://timetables.jreast.co.jp/timetable/list0355.html"
+      }
+    },
+    {
+      "from": "bic_ikebukuro",
+      "to": "uniqlo_ikebukuro",
+      "total": 8,
+      "mode": "walking",
+      "walk": "沿池袋站東側往 Sunshine 60 通，進池袋 Globe。",
+      "source": "https://mitsui-shopping-park.com/urban/globe/store/600370.html"
+    },
+    {
+      "from": "uniqlo_ikebukuro",
+      "to": "ike_kairaku",
+      "total": 7,
+      "mode": "walking",
+      "walk": "從 Sunshine 60 通轉綠大通，往南池袋的開樂本店。",
+      "source": "https://kailaku.jp/"
+    },
+    {
+      "from": "ike_kairaku",
+      "to": "cosme_tokyo",
+      "total": 39,
+      "walkMinutes": 19,
+      "mode": "transit",
+      "legs": [
+        {
+          "line": "JY",
+          "fromStation": "JY13",
+          "toStation": "JY19",
+          "direction": "經新宿往原宿、澀谷",
+          "minutes": 15,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "從開樂往池袋站東口，含進站及至月台共約 14 分。"
+      ],
+      "arrivalWalk": [
+        "原宿站出站後步行到 @cosme TOKYO，約 5 分。"
+      ],
+      "sources": {
+        "JR 東京近郊路線": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf"
+      }
+    },
+    {
+      "from": "tokyo_midtown",
+      "to": "keyakizaka",
+      "total": 20,
+      "mode": "walking",
+      "walk": "由東京 Midtown 往六本木之丘大屋根廣場，先逛市集再往櫸坂。",
+      "source": "https://www.roppongihills.com/sp/christmashills/101/"
+    },
+    {
+      "from": "keyakizaka",
+      "to": "tempura_yamanoue",
+      "total": 24,
+      "mode": "walking",
+      "walk": "由櫸坂走回東京 Midtown，到 Garden Terrace 3F。",
+      "source": "https://www.roppongihills.com/sp/christmashills/101/"
+    },
+    {
+      "from": "tempura_yamanoue",
+      "to": "hotel",
+      "total": 61,
+      "walkMinutes": 22,
+      "mode": "transit",
+      "legs": [
+        {
+          "line": "H",
+          "fromStation": "H04",
+          "toStation": "H02",
+          "direction": "往中目黑",
+          "minutes": 6,
+          "wait": 5
+        },
+        {
+          "line": "JA",
+          "fromStation": "JA09",
+          "toStation": "JA15",
+          "direction": "往大宮，確認直達赤羽",
+          "minutes": 21,
+          "wait": 7,
+          "interchange": [
+            "惠比壽由日比谷線轉 JR，步行約 8 分，候車預留約 7 分。"
+          ]
+        }
+      ],
+      "approach": [
+        "由東京 Midtown 步行至六本木站日比谷線月台，約 9 分。"
+      ],
+      "arrivalWalk": [
+        "赤羽西口出站到飯店，約 5 分。"
+      ],
+      "sources": {
+        "東京地鐵惠比壽站": "https://www.tokyometro.jp/station/ebisu/index.html",
+        "JR 東京近郊路線": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf"
+      }
+    },
+    {
+      "from": "naps_adachi",
+      "to": "uomasa",
+      "total": 66,
+      "walkMinutes": 28,
+      "mode": "transit",
+      "legs": [
+        {
+          "line": "KS_BUS_SHINKOIWA",
+          "fromStation": "shinko51_ayase",
+          "toStation": "shinko51_shibue",
+          "direction": "新小51 往新小岩站（經堀切菖蒲園）",
+          "minutes": 23,
+          "wait": 15
+        }
+      ],
+      "approach": [
+        "從 NAPS 步行至綾瀨站 1 號乘車處，預留約 20 分；巴士候車約 15 分。"
+      ],
+      "arrivalWalk": [
+        "澀江公園下車後步行到東四木魚政，約 8 分。"
+      ],
+      "sources": {
+        "綾瀨站官方巴士乘車處": "https://www.city.adachi.tokyo.jp/kotsu/machi/kotsu/noriba.html",
+        "京成巴士澀江公園站": "https://transfer-cloud.navitime.biz/keiseibus-group/courses?busstop=00020389",
+        "魚政地址與交通": "https://unagi-uomasa.jp/faq/"
+      }
+    },
+    {
+      "from": "uomasa",
+      "to": "hotel",
+      "total": 77,
+      "walkMinutes": 20,
+      "mode": "transit",
+      "legs": [
+        {
+          "line": "KS",
+          "fromStation": "KS48",
+          "toStation": "KS09",
+          "direction": "押上線普通車往青砥方向",
+          "minutes": 5,
+          "wait": 8
+        },
+        {
+          "line": "KS",
+          "fromStation": "KS09",
+          "toStation": "KS02",
+          "direction": "京成本線往京成上野，在日暮里下車",
+          "minutes": 19,
+          "wait": 7,
+          "interchange": [
+            "在青砥轉京成本線，步行預留約 4 分、候車約 7 分。"
+          ]
+        },
+        {
+          "line": "JK",
+          "fromStation": "JK32",
+          "toStation": "JK38",
+          "direction": "往赤羽、大宮",
+          "minutes": 14,
+          "wait": 4,
+          "interchange": [
+            "由京成日暮里轉 JR，預留約 8 分步行、候車約 4 分。"
+          ]
+        }
+      ],
+      "approach": [
+        "魚政步行回四木站並進站，約 3 分。"
+      ],
+      "arrivalWalk": [
+        "赤羽西口出站到飯店，約 5 分。"
+      ],
+      "sources": {
+        "京成路線圖": "https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf",
+        "JR 東京近郊路線": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf"
+      }
+    },
+    {
+      "from": "hotel",
+      "to": "radio_kaikan",
+      "total": 41,
+      "walkMinutes": 15,
+      "mode": "transit",
+      "legs": [
+        {
+          "line": "JK",
+          "fromStation": "JK38",
+          "toStation": "JK28",
+          "direction": "往東京、品川方向，秋葉原下車",
+          "minutes": 21,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "飯店步行到赤羽站，含進站與月台預留約 7 分。"
+      ],
+      "arrivalWalk": [
+        "秋葉原站經電氣街側出站往 Radio 會館，預留約 8 分。"
+      ],
+      "sources": {
+        "JR 東京近郊路線": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf",
+        "Radio 會館交通": "https://akihabara-radiokaikan.co.jp/access/"
+      }
+    },
+    {
+      "from": "animate_akihabara",
+      "to": "ginza_konoha",
+      "total": 33,
+      "walkMinutes": 19,
+      "mode": "transit",
+      "legs": [
+        {
+          "line": "G",
+          "fromStation": "G14",
+          "toStation": "G09",
+          "direction": "往澀谷，銀座下車",
+          "minutes": 9,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "animate 1 號館往末廣町站，含進站約 9 分。"
+      ],
+      "arrivalWalk": [
+        "從銀座站走到銀座並木通 JPR 大樓並搭電梯至 8F，約 10 分。"
+      ],
+      "sources": {
+        "銀座線官方站序": "https://www.tokyometro.jp/station/line_ginza/index.html"
+      }
+    },
+    {
+      "from": "lumine_est",
+      "to": "lumine_1",
+      "total": 11,
+      "mode": "walking",
+      "walk": "由東側 LUMINE EST 向南，沿甲州街道前往西南側 LUMINE 1。",
+      "source": "https://www.lumine.ne.jp/uploads/pdfs/lumine/000002/000002/3c13bd4e.pdf"
+    },
+    {
+      "from": "lumine_1",
+      "to": "lumine_2",
+      "total": 5,
+      "mode": "walking",
+      "walk": "返回 JR 新宿南口一帶，步行接到 LUMINE 2。",
+      "source": "https://www.lumine.ne.jp/uploads/pdfs/lumine/000002/000002/3c13bd4e.pdf"
+    },
+    {
+      "from": "lumine_2",
+      "to": "hands_shinjuku",
+      "total": 10,
+      "mode": "walking",
+      "walk": "沿新宿南口步行到高島屋 Times Square，進館搭乘電梯。",
+      "source": "https://www.lumine.ne.jp/uploads/pdfs/lumine/000002/000002/3c13bd4e.pdf"
+    },
+    {
+      "from": "shinjuku_takashimaya_lights",
+      "to": "shinjuku_southern_lights",
+      "total": 5,
+      "mode": "walking",
+      "walk": "從高島屋 2F JR 口沿行人平台到新南改札外的企鵝廣場。",
+      "source": "https://www.odakyu-ag.co.jp/minamillumi2026/"
+    },
+    {
+      "from": "pacifico_yokohama",
+      "to": "yoko_chen",
+      "total": 12,
+      "mode": "walking",
+      "walk": "從國立大廳走往皇后廣場，再按店家指引到東急廣場 Station Core 地下 1F。",
+      "source": "https://www.pacifico.co.jp/access"
+    },
+    {
+      "from": "yoko_chen",
+      "to": "pacifico_yokohama",
+      "total": 12,
+      "mode": "walking",
+      "walk": "從 Station Core 走回 PACIFICO 國立大廳，另預留驗票。",
+      "source": "https://www.pacifico.co.jp/access"
+    },
+    {
+      "from": "shibuya_scramble_square",
+      "to": "shibu_noodle",
+      "total": 8,
+      "mode": "walking",
+      "walk": "同棟商場內搭電梯或手扶梯下到 B2F。",
+      "source": "https://www.shibuya-scramble-square.com/shops_restaurants/index.html?category=shop"
+    },
+    {
+      "from": "shibu_noodle",
+      "to": "shibuya_109",
+      "total": 9,
+      "mode": "walking",
+      "walk": "出 Scramble Square 往澀谷站西側，經八公廣場與道玄坂側前往 SHIBUYA109。",
+      "source": "https://www.shibuya-scramble-square.com/shops_restaurants/index.html?category=shop"
+    },
+    {
+      "from": "narita_t2",
+      "to": "narita_kagari",
+      "total": 9,
+      "mode": "walking",
+      "walk": "通過安檢及出境審查後，依本館 2F JAPAN FOOD HALL 指標步行；審查排隊時間另計。",
+      "source": "https://www.narita-airport.jp/ja/shop/shop-search/?areas=ASCI&category=restaurant&terminals=T2"
+    },
+    {
+      "to": "shin_breizh",
+      "total": 5,
+      "mode": "walking",
+      "walk": "在同一棟 Times Square 往高島屋 13F。",
+      "source": "https://www.restaurants-park.jp/floor_map?floor=13",
+      "from": "hands_shinjuku"
+    },
+    {
+      "to": "shinjuku_takashimaya_lights",
+      "total": 7,
+      "mode": "walking",
+      "walk": "從餐飲樓層搭電梯下到 2F JR 口。",
+      "source": "https://www.odakyu-ag.co.jp/minamillumi2026/",
+      "from": "shin_breizh"
+    },
+    {
+      "to": "daikoku_shinjuku_east",
+      "total": 15,
+      "mode": "walking",
+      "walk": "從新南改札外沿甲州街道往新宿站東側，走到新宿三丁目二番街。",
+      "source": "https://www.daikokudrug.com/store/629/",
+      "from": "shinjuku_southern_lights"
+    },
+    {
+      "from": "shinjuku_southern_lights",
+      "to": "hotel",
+      "total": 35,
+      "walkMinutes": 13,
+      "mode": "transit",
+      "legs": [
+        {
+          "line": "JA",
+          "fromStation": "JA11",
+          "toStation": "JA15",
+          "direction": "往大宮／川越，確認停赤羽",
+          "minutes": 15,
+          "wait": 7
+        }
+      ],
+      "approach": [
+        "企鵝廣場位於新南改札外，進入 JR 新宿站後步行到埼京線月台。"
+      ],
+      "arrivalWalk": [
+        "赤羽西口步行到飯店，約 5 分。"
+      ],
+      "sources": {
+        "JR 新宿站構內圖": "https://www.jreast.co.jp/estation/stations/866.html"
+      }
     }
   ],
   "access": {
@@ -2299,6 +3807,20 @@
         "station": "JA15",
         "out": 5,
         "in": 5
+      }
+    ],
+    "uniqlo_ginza": [
+      {
+        "station": "M16",
+        "out": 8,
+        "in": 8,
+        "arrivalAccess": {
+          "exit": "銀座站 A2 出口",
+          "source": "https://map.yahoo.co.jp/v3/place/-w8t28J0FKw/map"
+        },
+        "arrivalWalk": [
+          "銀座站出站後步行至 UNIQLO 銀座店，含出站約 8 分。"
+        ]
       }
     ],
     "ginza": [

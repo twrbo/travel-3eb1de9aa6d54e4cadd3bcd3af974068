@@ -1,11 +1,125 @@
 {
   "timezone": "Asia/Tokyo",
-  "checked": "2026-12-01",
+  "checked": "2026-12-08",
+  "hideScheduledRequiredPlaces": true,
+  "overviewMap": {
+    "title": "東京市區位置圖",
+    "points": [
+      {
+        "name": "赤羽",
+        "point": "hotel",
+        "reference": "KOKO HOTEL 赤羽駅前"
+      },
+      {
+        "name": "池袋",
+        "point": "ikebukuro_station",
+        "reference": "池袋站"
+      },
+      {
+        "name": "新宿",
+        "point": "shinjuku_station",
+        "reference": "新宿站"
+      },
+      {
+        "name": "澀谷",
+        "point": "shibuya_scramble_square",
+        "reference": "澀谷 Scramble Square"
+      },
+      {
+        "name": "原宿・表參道",
+        "point": "cosme_tokyo",
+        "reference": "@cosme TOKYO",
+        "labelY": -12
+      },
+      {
+        "name": "六本木・麻布台",
+        "point": "tokyo_midtown",
+        "reference": "東京中城",
+        "labelY": 15
+      },
+      {
+        "name": "銀座・日比谷",
+        "point": "ginza",
+        "reference": "銀座地區",
+        "labelY": 15
+      },
+      {
+        "name": "東京站・丸之內",
+        "point": "kitte_marunouchi",
+        "reference": "KITTE 丸之內",
+        "labelY": -12
+      },
+      {
+        "name": "東京巨蛋",
+        "point": "tokyo_dome_city",
+        "reference": "東京巨蛋城",
+        "labelOffset": -20
+      },
+      {
+        "name": "板橋",
+        "point": "kamenoko_honten",
+        "reference": "龜之子束子西尾商店本店",
+        "labelOffset": -10
+      },
+      {
+        "name": "西新井・足立",
+        "point": "nishiarai_daishi",
+        "reference": "西新井大師"
+      },
+      {
+        "name": "北千住",
+        "point": "kitasenju_station",
+        "reference": "北千住站"
+      },
+      {
+        "name": "四木",
+        "point": "uomasa",
+        "reference": "うなぎ 魚政"
+      },
+      {
+        "name": "上野",
+        "point": "ueno_ameyoko",
+        "reference": "阿美橫町",
+        "labelOffset": -8
+      },
+      {
+        "name": "淺草・合羽橋",
+        "point": "asakusa_temple",
+        "reference": "淺草寺",
+        "labelOffset": 22
+      },
+      {
+        "name": "橫濱",
+        "point": "bills_yokohama",
+        "reference": "橫濱紅磚倉庫",
+        "regional": true
+      },
+      {
+        "name": "河口湖",
+        "point": "kawaguchiko_station",
+        "reference": "河口湖站",
+        "regional": true
+      },
+      {
+        "name": "成田機場",
+        "point": "narita_t2",
+        "reference": "成田機場第二航廈",
+        "regional": true
+      },
+      {
+        "name": "秋葉原",
+        "point": "radio_kaikan",
+        "reference": "秋葉原 Radio 會館",
+        "labelY": 15
+      }
+    ]
+  },
   "places": {
     "hotel": {
       "name": "KOKO HOTEL 赤羽駅前",
       "kind": "stay",
-      "address": "東京都北区赤羽西1-39-17",
+      "address": "〒115-0055 東京都北区赤羽西１丁目３９−１７",
+      "phone": "03-5993-8800",
       "recommend": "赤羽站西口步行約 2 分",
       "source": "https://www.tokyotouristinfo.com/cn/detail/M0490",
       "note": "",
@@ -62,6 +176,42 @@
       "note": "現址在花川戶。",
       "required": true
     },
+    "muji_ueno_marui": {
+      "name": "無印良品 上野 Marui 店",
+      "local": "無印良品 上野マルイ",
+      "kind": "shop",
+      "address": "東京都台東区上野6-15-1 上野マルイ B2F",
+      "hours": "週六 11:00–20:00；臨時調整依店家公告。",
+      "recommend": "服飾、旅行用品、保養品及食品；實際商品與庫存依現場為準。",
+      "source": "https://www.muji.com/jp/ja/shop/detail/045451"
+    },
+    "uniqlo_ginza": {
+      "name": "UNIQLO 銀座店",
+      "local": "ユニクロ 銀座店",
+      "kind": "shop",
+      "address": "東京都中央区銀座6-9-5 ギンザコマツ東館 1～12F",
+      "hours": "11:00–21:00；臨時調整依店家公告。",
+      "recommend": "12 層旗艦店，可優先看女裝、男裝與旅行所需衣物；實際樓層和庫存依現場為準。",
+      "source": "https://mitsui-shopping-park.com/urban/komatsu/store/600266.html",
+      "sources": {
+        "UNIQLO 銀座店旗艦店介紹": "https://www.uniqlo.com/jp/ja/contents/corp/press-release/2021/09/21090811_ginza.html"
+      }
+    },
+    "bic_uniform_ueno": {
+      "name": "Bic Uniform 上野店",
+      "local": "ビックユニフォーム上野店",
+      "kind": "shop",
+      "required": true,
+      "address": "東京都台東区東上野3-39-10",
+      "hours": "週六 10:00–17:00；週日及國定假日休息，年末年始休業。",
+      "recommend": "詢問 BURTLE（バートル）AIRCRAFT 風扇服，以及相容的風扇、電池；款式、尺寸與庫存待店家確認。",
+      "note": "建議事先確認冬季是否有現貨及 12/19 營業狀況。",
+      "source": "https://fyrtokyo.com/pages/shop",
+      "sources": {
+        "上野店風扇服介紹": "https://kodawari-times.net/goods/bic-uniform-ueno-store/",
+        "三光白衣官方年末營業公告": "https://www.sanko-hakui.co.jp/"
+      }
+    },
     "kappabashi": {
       "name": "合羽橋道具街",
       "kind": "shop",
@@ -74,11 +224,16 @@
     "uomasa": {
       "name": "うなぎ 魚政",
       "kind": "food",
-      "address": "東京都葛飾区東四つ木4-14-4",
-      "hours": "午 11:30–14:00（L.O. 12:30），晚 17:30–21:00（L.O. 19:00），週二、三休",
-      "recommend": "鰻重／國產鰻魚；種類依預約庫存選擇",
+      "address": "〒124-0014 東京都葛飾区東四つ木4-14-4",
+      "hours": "週一午餐 11:30–14:00（L.O. 12:30）；晚餐 17:30–21:00，預約時段最晚 18:30；週二、三休。官網與 Tabelog 的晚餐料理最後點餐時間分別列 19:00、18:30，依較早時間準備。",
+      "recommend": "國產品牌鰻魚うな重；預約網站列國產品牌鰻大份 7,700 日圓（含稅），種類與價格依預約時及進貨狀況確認。",
       "source": "https://unagi-uomasa.jp/tokyo/",
-      "note": "完全預約制、僅網路預約；晚餐最晚預約時間18:30。"
+      "note": "完全預約制，僅接受網路預約；同一組須選相同種類鰻魚。晚餐預留約 2 小時。",
+      "sources": {
+        "預約與取消規則": "https://unagi-uomasa.jp/yoyaku/",
+        "網路預約及菜單": "https://www.tablecheck.com/shops/unagi-uomasa/reserve",
+        "營業時間及晚餐座位": "https://tabelog.com/tokyo/A1324/A132403/13035339/"
+      }
     },
     "shibamata_taishakuten": {
       "name": "柴又帝釋天・參道",
@@ -163,7 +318,7 @@
       "name": "NAPS 足立店",
       "kind": "shop",
       "address": "東京都足立区綾瀬7-2-17",
-      "hours": "10:00–20:00；年末年始與臨休除外（官方2026/9起現行時間）",
+      "hours": "週一 10:00–19:30；年末年始與臨休除外（官方 2026/11/24 起）。",
       "recommend": "手套、安全帽、騎士裝備、Yamaha R3 用品",
       "source": "https://shops.naps-jp.com/shoplist/adachi/",
       "note": ""
@@ -173,9 +328,13 @@
       "kind": "spot",
       "address": "東京都文京区後楽1-3-61",
       "hours": "TOKYO SNOW DOME CITY 冬季燈飾 17:00–24:00（11/19–2027/2/28）。",
-      "recommend": "17:00 起看東京巨蛋城燈飾，接著搭丸之內線去東京站。",
+      "recommend": "欣賞東京巨蛋城冬季燈飾；中央草坪廣場光之樹每 15 分鐘有特別演出，演出可能因活動或擁擠調整。",
       "source": "https://www.tokyo-dome.co.jp/illumination/",
-      "note": ""
+      "note": "",
+      "sources": {
+        "燈飾演出": "https://www.tokyo-dome.co.jp/illumination/highlights",
+        "東京巨蛋演唱會日程": "https://www.tokyo-dome.co.jp/dome/event"
+      }
     },
     "sushi_rin": {
       "name": "神楽坂 鮨りん",
@@ -294,16 +453,17 @@
       "note": "",
       "mapName": "表参道駅",
       "sources": {
-        "表參道 Hills 2026 聖誕活動與營業時間": "https://www.omotesandohills.com/events/event/2026/010689.html"
+        "表參道 Hills 2026 聖誕活動與營業時間": "https://www.omotesandohills.com/events/event/2026/010689.html",
+        "東京 12/20 日落": "https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html"
       }
     },
     "ebisu_garden_place": {
       "name": "惠比壽花園廣場・Baccarat",
       "kind": "spot",
       "address": "東京都渋谷区恵比寿4-20",
-      "hours": "Baccarat 吊燈 11:00–23:00（2026/11/14–2027/1/11，首日 17:00 起）。",
-      "recommend": "水晶吊燈與冬季裝置；2026 活動檔期待確認",
-      "source": "https://event.gardenplace.jp/special/2026baccarat/",
+      "hours": "Baccarat 吊燈 11:00–23:00；戶外燈飾 16:00–23:00。",
+      "recommend": "Baccarat 水晶吊燈與冬季燈飾；此處不在麻布直達赤羽的路線上，視晚餐結束時間選擇。",
+      "source": "https://gardenplace.jp/event/detail/1095",
       "note": ""
     },
     "minatomirai": {
@@ -391,9 +551,12 @@
       "kind": "spot",
       "address": "東京都千代田区有楽町1-1-2",
       "hours": "點燈 16:00–23:00。階梯廣場主樹與整點、半點演出至 12/25，6F 空中花園點燈至 2027/2/28。",
-      "recommend": "先看日比谷階梯廣場的主樹與 20:00 或 20:30 演出，再上 6F Park View Garden 看草坪燈飾。",
+      "recommend": "先看日比谷階梯廣場主樹及 22:30 特別演出，再視開放狀況前往 6F Park View Garden。",
       "note": "B1 聖誕市集當日 19:00 結束，這站安排看燈。",
-      "source": "https://www.hibiya.tokyo-midtown.com/xmas/"
+      "source": "https://www.hibiya.tokyo-midtown.com/xmas/",
+      "sources": {
+        "2026 點燈與演出": "https://www.enjoytokyo.jp/pr/tokyomidtown_hibiya/"
+      }
     },
     "azabudai_christmas": {
       "name": "麻布台之丘・聖誕市集",
@@ -676,13 +839,526 @@
       "sources": {
         "一蘭・臨時休業公告": "https://ichiran.com/shop/maintenance.html"
       }
+    },
+    "sanko_shinjuku": {
+      "name": "三光白衣 新宿本店",
+      "local": "三光白衣 新宿本店",
+      "kind": "shop",
+      "address": "〒160-0022 東京都新宿区新宿1-15-6 オリエント新宿1階",
+      "hours": "週三 09:00–18:00；年末年始休業。",
+      "recommend": "詢問 BURTLE AIRCRAFT 風扇服、相容電池與風扇；現貨、尺寸、價格及退稅待店家確認。",
+      "note": "新宿御苑前站 1 號出口步行約 3 分；JR 新宿站東口步行約 15 分。店內庫存建議事先確認。",
+      "source": "https://www.sanko-hakui.co.jp/store",
+      "sources": {
+        "搬遷後地址": "https://sanko-hakui.jugem.jp/?eid=44",
+        "年末營業": "https://www.sanko-hakui.co.jp/"
+      }
+    },
+    "sanko_shibuya": {
+      "name": "三光白衣 澀谷店",
+      "local": "三光白衣 渋谷店",
+      "kind": "shop",
+      "address": "〒150-0002 東京都渋谷区渋谷3-18-8",
+      "hours": "週五 09:00–18:00；週末、國定假日及年末年始休業。",
+      "recommend": "詢問 BURTLE AIRCRAFT 風扇服、相容電池與風扇；現貨、尺寸、價格及退稅待店家確認。",
+      "note": "官方標示 JR 澀谷站東出口步行約 2 分。店內庫存建議事先確認。",
+      "source": "https://www.sanko-hakui.co.jp/store",
+      "sources": {
+        "同地址店家與 Hikarie 距離參考": "https://tabelog.com/tokyo/A1303/A130301/13315109/dtlrvwlst/",
+        "年末營業": "https://www.sanko-hakui.co.jp/"
+      }
+    },
+    "tempura_miya_ueno": {
+      "name": "天ぷら宮 上野站前店",
+      "local": "天丼と生蕎麦 天ぷら宮 上野駅前店",
+      "kind": "food",
+      "address": "〒110-0005 東京都台東区上野6-14-7 ベリタス岡埜栄泉ビル 1F",
+      "hours": "週六 10:30–22:00；最後點餐時間待確認。",
+      "recommend": "ざる天丼（天丼搭配冷蕎麥麵）；近期食記列 1,580 日圓，實際價格依現場菜單。",
+      "note": "位於上野 Marui 旁；不可預約。",
+      "source": "https://tabelog.com/tokyo/A1311/A131101/13284827/",
+      "sources": {
+        "公司資料": "https://miya-food.com/",
+        "天丼食記": "https://tabelog.com/tokyo/A1311/A131101/13284827/dtlrvwlst/"
+      }
+    },
+    "noboritei_ueno": {
+      "name": "登亭 上野廣小路店",
+      "local": "登亭 上野広小路店",
+      "kind": "food",
+      "address": "〒110-0005 東京都台東区上野4-3-10 リベラ上野ビル 2F",
+      "hours": "週六 11:00–20:30（L.O. 20:00）；鰻魚售完可能提前結束營業，年末營業待確認。",
+      "recommend": "うな丼 2,450 日圓、うな重梅 3,300 日圓，或うな重竹 4,300 日圓；加點另計。",
+      "note": "靠近上野御徒町站，先吃晚餐再前往巨蛋城。",
+      "source": "https://tabelog.com/tokyo/A1311/A131101/13280172/",
+      "sources": {
+        "店家菜單": "https://tabelog.com/tokyo/A1311/A131101/13280172/dtlmenu/",
+        "店家資料": "https://unakoto.jp/restaurant/noboritei-uenohirokoji/"
+      }
+    },
+    "katsukichi_suidobashi": {
+      "name": "かつ吉 水道橋店",
+      "local": "かつ吉 水道橋店",
+      "kind": "food",
+      "address": "〒113-0033 東京都文京区本郷1-4-1 全水道会館 B1F",
+      "hours": "週六 11:00–22:30（L.O. 21:30）。",
+      "recommend": "銘柄豚ロースかつ定食（里肌豬排定食）官網文字列 2,700 日圓起。",
+      "note": "此店在東京巨蛋城附近；選此店時先看燈飾再吃飯，預定的上野晚餐順序及回程交通須調整。",
+      "source": "https://tabelog.com/tokyo/A1310/A131003/13003524/",
+      "sources": {
+        "店家官網與菜單": "https://katsukichi.owst.jp/",
+        "巨蛋城距離參考": "https://r.gnavi.co.jp/g763001/"
+      }
+    },
+    "dome_snow_tree": {
+      "name": "WONDER SNOW TREE 光之樹",
+      "local": "WONDER SNOW TREE",
+      "kind": "spot",
+      "address": "〒112-0004 東京都文京区後楽1-3-17",
+      "hours": "17:00–21:15 每 15 分鐘一次特別演出；演唱會結束前後暫停，確切時間待確認。",
+      "recommend": "東京巨蛋城 Central Park 草坪廣場",
+      "note": "先找 Central Park 草坪廣場的大型燈樹；地圖標記與導航為 Central Park 場地，非燈樹精確座標。",
+      "navigationUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0%E3%82%B7%E3%83%86%E3%82%A3+%E3%82%BB%E3%83%B3%E3%83%88%E3%83%A9%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF+%E6%96%87%E4%BA%AC%E5%8C%BA%E5%BE%8C%E6%A5%BD1-3-17",
+      "source": "https://www.tokyo-dome.co.jp/illumination/highlights",
+      "sources": {
+        "東京巨蛋城燈飾官方": "https://www.tokyo-dome.co.jp/illumination/",
+        "場區指南": "https://www.tokyo-dome.co.jp/themes/common/doc/access/citymap.pdf"
+      }
+    },
+    "dome_snow_globe": {
+      "name": "LUMINOUS SNOW DOME 水晶球",
+      "local": "LUMINOUS SNOW DOME",
+      "kind": "spot",
+      "address": "〒112-0003 東京都文京区春日1-1-1",
+      "hours": "點燈 17:00–24:00；互動體驗 17:00–21:00。",
+      "recommend": "LaQua Garden 1 樓",
+      "note": "在 LaQua Garden 1 樓找大型雪景水晶球；地圖標記與導航為 LaQua Garden Stage 附近場地，非水晶球精確座標。",
+      "navigationUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A9%E3%82%AF%E3%83%BC%E3%82%A2%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8+%E6%96%87%E4%BA%AC%E5%8C%BA%E6%98%A5%E6%97%A51-1-1",
+      "source": "https://www.tokyo-dome.co.jp/illumination/highlights",
+      "sources": {
+        "東京巨蛋城燈飾官方": "https://www.tokyo-dome.co.jp/illumination/",
+        "場區指南": "https://www.tokyo-dome.co.jp/themes/common/doc/access/citymap.pdf"
+      }
+    },
+    "dome_sparkle_tunnel": {
+      "name": "SPARKLE TUNNEL 光之隧道",
+      "local": "SPARKLE TUNNEL with シナモロール",
+      "kind": "spot",
+      "address": "〒112-0003 東京都文京区春日1-1-1",
+      "hours": "燈飾期間 2026/11/19–2027/02/28；場區燈飾通常 17:00–24:00，個別時間依現場公告。",
+      "recommend": "LaQua 2 樓 Thunder Dolphin 雲霄飛車下方通道",
+      "note": "到 LaQua 2 樓，尋找 Thunder Dolphin 下方通道。地圖標記與導航為雲霄飛車設施，非隧道精確座標。",
+      "navigationUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B5%E3%83%B3%E3%83%80%E3%83%BC%E3%83%89%E3%83%AB%E3%83%95%E3%82%A3%E3%83%B3+%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0%E3%82%B7%E3%83%86%E3%82%A3",
+      "source": "https://www.tokyo-dome.co.jp/illumination/highlights",
+      "sources": {
+        "東京巨蛋城燈飾官方": "https://www.tokyo-dome.co.jp/illumination/",
+        "場區指南": "https://www.tokyo-dome.co.jp/themes/common/doc/access/citymap.pdf"
+      }
+    },
+    "yodobashi_akiba": {
+      "name": "Yodobashi Camera 秋葉原",
+      "local": "ヨドバシカメラ マルチメディアAkiba",
+      "kind": "shop",
+      "address": "〒101-0028 東京都千代田区神田花岡町1-1",
+      "hours": "週一 09:30–22:00；個別櫃位依公告。",
+      "recommend": "6F 看玩具、模型與扭蛋，也可查看相機、3C 及家電。",
+      "note": "地點與秋葉原站相連；預留 35 分鐘，優先看目標樓層。",
+      "source": "https://www.yodobashi.com/ec/store/0018/",
+      "sources": {
+        "秋葉原店交通": "https://www.yodobashi-akiba.com/information/access_map.html",
+        "6F 扭蛋": "https://www.yodobashi.com/store/100088/"
+      }
+    },
+    "radio_kaikan": {
+      "name": "秋葉原 Radio 會館",
+      "local": "秋葉原ラジオ会館",
+      "kind": "shop",
+      "address": "〒101-0021 東京都千代田区外神田1-15-16",
+      "hours": "10:00–20:00，個別店家時間依公告。",
+      "recommend": "集中逛模型、公仔、卡牌與動漫收藏店；優先查看 あみあみ、イエローサブマリン 等店。",
+      "note": "位於秋葉原站電氣街口附近。",
+      "source": "https://akihabara-radiokaikan.co.jp/access/",
+      "sources": {
+        "館內店舖": "https://akihabara-radiokaikan.co.jp/",
+        "館舍位置": "https://goo.gl/maps/vPNPsGX446NJyVa19"
+      }
+    },
+    "bic_akiba": {
+      "name": "BIC CAMERA AKIBA・藥妝",
+      "local": "ビックカメラ AKIBA",
+      "kind": "shop",
+      "address": "〒101-0021 東京都千代田区外神田4-1-1",
+      "hours": "週一 10:00–22:00；藥品販售及服務時段依現場為準。",
+      "recommend": "4F 查看藥品、日用品、美容家電及男性化妝品；其他樓層查看家電、玩具與遊戲。想找特定彩妝或藥品先確認庫存。",
+      "note": "這裡是 BIC CAMERA 內藥品與日用品賣場，非獨立藥妝店。",
+      "source": "https://www.biccamera.com/bc/i/shop/shoplist/shop121.jsp",
+      "sources": {
+        "秋葉原店所在地與樓層": "https://akiba.or.jp/store/s029"
+      }
+    },
+    "animate_akihabara": {
+      "name": "animate 秋葉原 1 號館",
+      "local": "アニメイト秋葉原 1号館",
+      "kind": "shop",
+      "address": "〒101-0021 東京都千代田区外神田4-3-1",
+      "hours": "週一 10:00–21:00。",
+      "recommend": "1F–6F 看動漫角色周邊、遊戲及影像商品；實際樓層與庫存依店內公告。",
+      "note": "預留 40 分鐘。",
+      "source": "https://www.animate.co.jp/shop/akihabara/",
+      "sources": {
+        "店內樓層": "https://www.animate.co.jp/shop/akihabara/floor/"
+      }
+    },
+    "yodobashi_ikebukuro": {
+      "name": "Yodobashi Camera 池袋",
+      "local": "ヨドバシカメラ マルチメディア池袋",
+      "kind": "shop",
+      "address": "〒171-0022 東京都豊島区南池袋1丁目28番1号",
+      "hours": "09:30–22:00；年末異動依店家公告。",
+      "recommend": "2026 年開幕的大型賣場；優先看相機、3C、家電或 5F 玩具模型，實際庫存依現場。",
+      "source": "https://global.yodobashi/stores/yodobashi_camera/002045/",
+      "sources": {
+        "開幕與賣場規模": "https://www.yodobashi.com/ec/support/news/260616336541/index.html"
+      }
+    },
+    "bic_ikebukuro": {
+      "name": "Bic Camera 池袋本店",
+      "local": "ビックカメラ池袋本店",
+      "kind": "shop",
+      "address": "〒170-0013 東京都豊島区東池袋1-41-5",
+      "hours": "10:00–22:00；年末異動依店家公告。",
+      "recommend": "查看電器、相機及其他目標品項；電腦與周邊由池袋本店電腦館處理。",
+      "source": "https://www.biccamera.com/bc/i/shop/shoplist/shop007.jsp",
+      "sources": {
+        "電腦館說明": "https://biccamera.rakuten.co.jp/c/shop/007.html"
+      }
+    },
+    "daikoku_shinjuku_east": {
+      "name": "大國藥妝 新宿東口店",
+      "local": "ダイコクドラッグ 新宿東口店",
+      "kind": "shop",
+      "address": "〒160-0022 東京都新宿区新宿3丁目22-6 モア二番街",
+      "hours": "10:05–23:50；年末異動依店家公告。",
+      "recommend": "依購物清單選購藥品、保養品及日用品；庫存、售價與免稅條件依現場。",
+      "source": "https://www.daikokudrug.com/store/629/"
+    },
+    "ikebukuro_metropolitan_lights": {
+      "name": "池袋西口 Metropolitan 通燈飾",
+      "local": "メトロポリタン通りイルミネーション",
+      "kind": "spot",
+      "address": "〒171-0021 東京都豊島区西池袋1丁目9番〜15番",
+      "mapName": "メトロポリタンプラザビル",
+      "hours": "2026/11/13–2027/1/31，每日 17:00–翌日 01:00。",
+      "recommend": "池袋西口至 Metropolitan Plaza 沿街藍色燈飾；餐後走過車站前往西口，回赤羽。",
+      "source": "https://ikebukuro-westgate.jp/info/illumination2026/"
+    },
+    "shinjuku_southern_lights": {
+      "name": "新宿南口・Suica 企鵝廣場燈飾",
+      "local": "新宿ミナミルミ・Suicaのペンギン広場",
+      "kind": "spot",
+      "address": "〒151-0051 東京都渋谷区千駄ヶ谷5丁目24 新宿駅新南改札外",
+      "mapName": "Suicaのペンギン広場",
+      "hours": "2026/11/11–2027/2/14；12 月 16:30–24:00。",
+      "recommend": "看新南改札外 Hanamichi Gate 與企鵝廣場，結束後由新宿搭 JR 回赤羽。",
+      "source": "https://www.odakyu-ag.co.jp/minamillumi2026/",
+      "sources": {
+        "企鵝廣場位置": "https://www.kanko-shinjuku.jp/spot/history/article_4038.html"
+      }
+    },
+    "shinjuku_takashimaya_lights": {
+      "name": "新宿高島屋・2 樓聖誕樹",
+      "local": "タカシマヤ タイムズスクエア 2階JR口",
+      "kind": "spot",
+      "address": "〒151-8580 東京都渋谷区千駄ヶ谷5-24-2",
+      "mapName": "新宿高島屋 2階 JR口",
+      "hours": "2 樓 JR 口聖誕樹 10:00–23:00；至 12/25。",
+      "recommend": "逛完同棟 Hands，從 2 樓 JR 口看聖誕樹與戶外平台，再往東口大國藥妝。",
+      "source": "https://www.odakyu-ag.co.jp/minamillumi2026/",
+      "sources": {
+        "新宿高島屋交通": "https://www.takashimaya.co.jp/shinjuku/access/"
+      }
+    },
+    "yokohama_milaight": {
+      "name": "橫濱美術廣場・ヨコハマミライト",
+      "local": "グランモール公園 美術の広場",
+      "kind": "spot",
+      "address": "〒220-0012 神奈川県横浜市西区みなとみらい3丁目4",
+      "mapName": "グランモール公園 美術の広場",
+      "hours": "2026/11/13–2027/3/31，16:00–23:00；部分地點可能異動。",
+      "recommend": "晚場結束後若仍亮燈、體力及末班車允許，步行看橫濱美術館前的燈飾；散場時間未知。",
+      "source": "https://ymm21-illumination.jp/",
+      "sources": {
+        "橫濱市公園介紹": "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/midori-koen/koen/koen/daihyoteki/kouen021.html"
+      }
+    },
+    "azabudai_night_lights": {
+      "name": "麻布台之丘・中央廣場夜間聖誕樹",
+      "local": "麻布台ヒルズ 中央広場",
+      "kind": "spot",
+      "address": "〒106-0041 東京都港区麻布台1-3-1 麻布台ヒルズ 中央広場",
+      "hours": "12/25 為最後一天；聖誕樹點燈至 23:00，市集攤位至 21:00。",
+      "recommend": "若晚餐結束仍有時間，回中央廣場看聖誕樹；從餐廳步行約 15 分，之後往六本木一丁目站搭南北線回赤羽。",
+      "source": "https://prtimes.jp/main/html/rd/p/000000440.000048109.html",
+      "sources": {
+        "麻布台交通": "https://www.azabudai-hills.com/access/"
+      }
+    },
+    "ike_kairaku": {
+      "kind": "food",
+      "name": "開樂 本店",
+      "local": "開楽 本店",
+      "address": "東京都豊島区南池袋1-27-2",
+      "hours": "週日 11:00–21:00；週一休。L.O. 未列，年末異動以店家公告為準。",
+      "recommend": "ジャンボ餃子定食（大餃子定食）",
+      "highlights": [
+        "Tabelog 3.49（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "開楽 本店・Tabelog 3.49（12/08）": "https://tabelog.com/tokyo/A1305/A130501/13017017/",
+        "開楽 本店・官方營業與菜單": "https://kailaku.jp/"
+      },
+      "note": "現金付款；前往下一站前先看候位狀況。"
+    },
+    "ike_abc": {
+      "kind": "food",
+      "name": "Kitchen ABC 池袋東口店",
+      "local": "キッチンABC 池袋東口店",
+      "address": "東京都豊島区南池袋2-16-2 大西ビル 1F",
+      "hours": "週日 11:00–22:00（L.O. 21:30）；年末年始以店家公告為準。",
+      "recommend": "オリエンタルライス（蒜香炒肉飯）",
+      "highlights": [
+        "Tabelog 3.49（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "キッチンABC 池袋東口店・Tabelog 3.49（12/08）": "https://tabelog.com/tokyo/A1305/A130501/13130238/",
+        "キッチンABC 池袋東口店・官方營業與菜單": "https://tf-abc.co.jp/shop/"
+      }
+    },
+    "ike_pho": {
+      "kind": "food",
+      "name": "PHO THIN TOKYO 池袋店",
+      "local": "フォーティントーキョー",
+      "address": "東京都豊島区東池袋1-12-14 ハヤカワビル B1F",
+      "hours": "週日 11:00–21:00；湯售完可能提前結束，最後點餐依店家。",
+      "recommend": "牛肉のフォー（牛肉河粉）",
+      "highlights": [
+        "Tabelog 3.65（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "フォーティントーキョー・Tabelog 3.65（12/08）": "https://tabelog.com/tokyo/A1305/A130501/13232077/",
+        "PHO THIN 官方分店": "https://phothin.co.jp/"
+      }
+    },
+    "shin_breizh": {
+      "kind": "food",
+      "name": "BREIZH Café 新宿高島屋店",
+      "local": "ブレッツ カフェ クレープリー 新宿タカシマヤ店",
+      "address": "東京都渋谷区千駄ヶ谷5-24-2 新宿タカシマヤ 13F",
+      "hours": "週三 11:00–23:00（L.O. 22:00）；依高島屋營業。",
+      "recommend": "ガレット コンプレット（火腿、蛋、起司蕎麥薄餅）",
+      "highlights": [
+        "Tabelog 3.52（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "ブレッツ カフェ クレープリー 新宿タカシマヤ店・Tabelog 3.52（12/08）": "https://tabelog.com/tokyo/A1304/A130401/13039529/",
+        "ブレッツ カフェ クレープリー 新宿タカシマヤ店・官方營業與菜單": "https://www.restaurants-park.jp/restaurant/?id=15"
+      }
+    },
+    "shin_dintaifung": {
+      "kind": "food",
+      "name": "鼎泰豐 新宿店",
+      "local": "鼎泰豐 新宿店",
+      "address": "東京都渋谷区千駄ヶ谷5-24-2 新宿タカシマヤ 12F",
+      "hours": "週三 11:00–23:00（L.O. 22:00）；依高島屋營業。",
+      "recommend": "小籠包、酸辣湯麵套餐（サンラータン麺セット）",
+      "highlights": [
+        "Tabelog 3.41（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "鼎泰豐 新宿店・Tabelog 3.41（12/08）": "https://tabelog.com/tokyo/A1304/A130401/13004268/",
+        "鼎泰豐 新宿店・官方營業與菜單": "https://www.restaurants-park.jp/feature/?id=692"
+      }
+    },
+    "yoko_chen": {
+      "kind": "food",
+      "name": "陳麻婆豆腐 港未來店",
+      "local": "陳麻婆豆腐 みなとみらい店",
+      "address": "神奈川県横浜市西区みなとみらい2-3-4 東急スクエア ステーションコア B1F",
+      "hours": "週四 11:00–22:00（L.O. 21:30）；午晚連續營業。",
+      "recommend": "陳麻婆豆腐、白飯",
+      "highlights": [
+        "Tabelog 3.47（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "陳麻婆豆腐 みなとみらい店・Tabelog 3.47（12/08）": "https://tabelog.com/kanagawa/A1401/A140103/14003472/",
+        "陳麻婆豆腐 みなとみらい店・官方營業與菜單": "https://chenmapo.jp/restaurant/yokohama/minatomirai/"
+      }
+    },
+    "yoko_247": {
+      "kind": "food",
+      "name": "24/7 restaurant 港未來",
+      "local": "24/7 restaurant",
+      "address": "神奈川県横浜市西区みなとみらい2-3-8 東急スクエア③ 3F",
+      "hours": "週四午餐 11:00–15:00，晚餐 17:00–23:00（L.O. 22:00）；平日下午供應依店家。",
+      "recommend": "パスタ，當日口味看店內菜單。",
+      "highlights": [
+        "Tabelog 3.48（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "24/7 restaurant・Tabelog 3.48（12/08）": "https://tabelog.com/kanagawa/A1401/A140103/14044853/",
+        "24/7 restaurant・官方營業與菜單": "https://www.dd-holdings.jp/shops/247/minatomirai/access"
+      },
+      "note": "若 17:00 還在排隊，改選可即時入座的店。"
+    },
+    "yoko_bubbys": {
+      "kind": "food",
+      "name": "Bubby’s 橫濱 Landmark Plaza 店",
+      "local": "バビーズ ランドマークプラザ",
+      "address": "神奈川県横浜市西区みなとみらい2-2-1 ランドマークプラザ 1F",
+      "hours": "週四 10:00–22:00（餐點 L.O. 21:00）；依聖誕夜現場公告。",
+      "recommend": "バビーズバーガー（招牌漢堡）",
+      "highlights": [
+        "Tabelog 3.42（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "バビーズ ランドマークプラザ・官方營業與菜單": "https://bubbys.jp/locations/landmark-plaza/",
+        "バビーズ ランドマークプラザ・Tabelog 3.42（12/08）": "https://tabelog.com/kanagawa/A1401/A140103/14049620/"
+      }
+    },
+    "shibu_noodle": {
+      "kind": "food",
+      "name": "UP Noodle TOKYO 澀谷店",
+      "local": "UP Noodle TOKYO",
+      "address": "東京都渋谷区渋谷2-24-12 渋谷スクランブルスクエア B2F",
+      "hours": "週五 10:00–21:00；商場地下美食樓層，最後點餐依店家。",
+      "recommend": "鶏肉のフォー（雞肉河粉）",
+      "highlights": [
+        "Tabelog 3.42（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "UP Noodle TOKYO・Tabelog 3.42（12/08）": "https://tabelog.com/tokyo/A1303/A130301/13260834/"
+      }
+    },
+    "shibu_tempura": {
+      "kind": "food",
+      "name": "天寅 澀谷 Scramble Square 店",
+      "local": "天寅 渋谷スクランブルスクエア店",
+      "address": "東京都渋谷区渋谷2-24-12 渋谷スクランブルスクエア 13F",
+      "hours": "週五午餐 11:00 起；餐飲樓層至 23:00，最後點餐依店家。",
+      "recommend": "天丼（天婦羅蓋飯）",
+      "highlights": [
+        "Tabelog 3.34（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "天寅 渋谷スクランブルスクエア店・Tabelog 3.34（12/08）": "https://tabelog.com/tokyo/A1303/A130301/13240252/"
+      }
+    },
+    "shibu_udon": {
+      "kind": "food",
+      "name": "つるとんたん 澀谷店",
+      "local": "つるとんたん UDON NOODLE Brasserie 渋谷店",
+      "address": "東京都渋谷区渋谷2-24-12 渋谷スクランブルスクエア 13F",
+      "hours": "週五 11:00–23:00；最後點餐依店家。",
+      "recommend": "明太子クリームのおうどん（明太子奶油烏龍麵）",
+      "highlights": [
+        "Tabelog 3.39（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "つるとんたん UDON NOODLE Brasserie 渋谷店・Tabelog 3.39（12/08）": "https://tabelog.com/tokyo/A1303/A130301/13240100/",
+        "つるとんたん UDON NOODLE Brasserie 渋谷店・官方營業與菜單": "https://www.tsurutontan.co.jp/shop/shibuya/"
+      }
+    },
+    "uniqlo_ikebukuro": {
+      "kind": "shop",
+      "name": "UNIQLO 池袋 Sunshine 60 通店",
+      "local": "ユニクロ 池袋サンシャイン60通り店",
+      "address": "東京都豊島区東池袋1-21-4 池袋グローブ 1–6F",
+      "hours": "週日 11:00–21:00。",
+      "recommend": "衣物、旅行基本款；預留 70 分鐘，含試穿與結帳。",
+      "sources": {
+        "分店、樓層與營業": "https://mitsui-shopping-park.com/urban/globe/store/600370.html",
+        "UNIQLO 店舖": "https://map.uniqlo.com/jp/ja/detail/10101450"
+      }
+    },
+    "daikoku_okachimachi": {
+      "kind": "shop",
+      "name": "大國藥妝 御徒町店",
+      "local": "ダイコクドラッグ 御徒町店",
+      "address": "東京都台東区上野4丁目2-1 江戸ッ子ビル",
+      "hours": "09:35–22:50；臨時異動依店家。",
+      "recommend": "第一批藥妝以瓶裝保養品、日用品為主，兩人合計抓約 1–1.5 kg。",
+      "source": "https://www.daikokudrug.com/store/620/"
+    },
+    "narita_kagari": {
+      "kind": "food",
+      "name": "銀座 篝 成田機場店",
+      "local": "銀座 篝 成田空港店",
+      "address": "千葉県成田市古込1-1 成田国際空港 第2ターミナル 本館 2F",
+      "hours": "07:30 起，L.O. 22:00。",
+      "recommend": "鶏白湯Soba（雞白湯拉麵）",
+      "highlights": [
+        "Tabelog 3.42（2026/12/08 查閱）"
+      ],
+      "note": "出境後 JAPAN FOOD HALL；確認登機門遠近與時間後再點餐。",
+      "sources": {
+        "銀座 篝 成田空港店・Tabelog 3.42（12/08）": "https://tabelog.com/chiba/A1204/A120401/12058353/",
+        "機場官方樓層與營業": "https://www.narita-airport.jp/ja/shop/shop-search/?areas=ASCI&category=restaurant&terminals=T2"
+      }
+    },
+    "narita_tsuruhan": {
+      "kind": "food",
+      "name": "麵處 つるはん 成田機場店",
+      "local": "麺処つるはん 成田国際空港店",
+      "address": "千葉県成田市古込1-1 成田国際空港 第2ターミナル 本館 4F",
+      "hours": "07:00 起，L.O. 20:30。",
+      "recommend": "小えび野菜天おろしうどん（小蝦蔬菜天婦羅烏龍麵）",
+      "highlights": [
+        "Tabelog 3.45（2026/12/08 查閱）"
+      ],
+      "note": "安檢前；僅在報到後、確認安檢時間充足時選用。",
+      "sources": {
+        "麺処つるはん 成田国際空港店・Tabelog 3.45（12/08）": "https://tabelog.com/chiba/A1204/A120401/12048377/",
+        "機場官方樓層與營業": "https://www.narita-airport.jp/ja/shop/shop-search/t2mn04_t000af/"
+      }
+    },
+    "narita_mugi": {
+      "kind": "food",
+      "name": "むぎとオリーブ・蝋燭屋 成田機場店",
+      "local": "むぎとオリーブ・蝋燭屋",
+      "address": "千葉県成田市古込1-1 成田国際空港 第2ターミナル 本館 4F",
+      "hours": "08:00 起，L.O. 20:00。",
+      "recommend": "蛤SOBA（蛤蜊拉麵）",
+      "highlights": [
+        "Tabelog 3.49（2026/12/08 查閱）"
+      ],
+      "note": "安檢前；僅在報到後、確認安檢時間充足時選用。",
+      "sources": {
+        "むぎとオリーブ・蝋燭屋・Tabelog 3.49（12/08）": "https://tabelog.com/chiba/A1204/A120401/12061520/",
+        "機場官方樓層與營業": "https://www.narita-airport.jp/ja/shop/shop-search/t2mn04_mugitoolive-rousokuya/"
+      }
+    },
+    "shin_miguel": {
+      "kind": "food",
+      "name": "Miguel y Juani 新宿高島屋店",
+      "local": "ミゲル フアニ 新宿タカシマヤ タイムズスクエア店",
+      "address": "東京都渋谷区千駄ヶ谷5-24-2 新宿タカシマヤ 13F",
+      "hours": "週三 11:00–23:00（商場分店頁列 L.O. 22:00）；現場最後點餐依店家。",
+      "recommend": "バレンシア風パエリア（瓦倫西亞風西班牙燉飯）",
+      "highlights": [
+        "Tabelog 3.48（2026/12/08 查閱）"
+      ],
+      "note": "現點西班牙燉飯需等約 30 分鐘，下單前先確認出餐時間。",
+      "sources": {
+        "Miguel y Juani・Tabelog 3.48（12/08）": "https://tabelog.com/tokyo/A1304/A130403/13187446/",
+        "高島屋分店、營業與菜單": "https://www.restaurants-park.jp/restaurant/?diverge=1&id=172"
+      }
     }
   },
   "days": [
     {
       "date": "2026-12-18",
       "title": "抵達東京・赤羽入住／池袋晚餐",
-      "why": "成田抵達後先到赤羽飯店辦理入住、放好行李，再搭埼京線直達池袋吃一蘭。餐後沿原線回赤羽。",
+      "why": "入住赤羽後到池袋吃一蘭；有時間可穿過車站至西口看燈飾，再回飯店。",
       "items": [
         {
           "place": "hotel",
@@ -747,8 +1423,16 @@
           ]
         },
         {
+          "place": "ikebukuro_metropolitan_lights",
+          "start": "23:20",
+          "end": "23:30",
+          "arrivalBuffer": 0,
+          "optional": true,
+          "note": "從一蘭走到池袋站西側，停留 10 分鐘；若入境、排隊或列車延誤，就跳過直接回飯店。"
+        },
+        {
           "place": "hotel",
-          "start": "23:40",
+          "start": "翌日約 00:05",
           "end": "",
           "arrivalBuffer": 0
         }
@@ -762,9 +1446,13 @@
     },
     {
       "date": "2026-12-19",
-      "title": "淺草・合羽橋",
-      "why": "上午逛淺草寺與毽子板市集，中午在花川戶用餐，下午逛合羽橋。逛完可回赤羽休息，晚餐待安排。",
-      "notices": ["晚餐待安排。原上野／御徒町餐廳候選已移至 12/26 午餐。"],
+      "title": "淺草・合羽橋・上野・東京巨蛋城",
+      "why": "從淺草步行串聯合羽橋與上野，晚餐後前往巨蛋城；回程在御徒町買第一批藥妝。",
+      "notices": [
+        "晚餐三間候選均尚未確認空位；かつ吉位於巨蛋城附近，選它時須改為看完燈飾再用餐。",
+        "12/19 東京巨蛋演唱會 18:00 開演，車站及場區可能擁擠。",
+        "白天餐具與無印小物約 0.5–1.5 kg。風扇服若在 Bic Uniform 買齊，後續三光白衣只查尚缺的品項。"
+      ],
       "items": [
         {
           "place": "asakusa_temple",
@@ -798,78 +1486,155 @@
           "note": ""
         },
         {
+          "place": "bic_uniform_ueno",
+          "start": "15:55",
+          "end": "16:40",
+          "note": "預留 45 分鐘看款式、試穿及詢問風扇與電池；現貨待確認。"
+        },
+        {
+          "place": "muji_ueno_marui",
+          "start": "16:55",
+          "end": "17:45",
+          "note": "2026 年 9 月重新開幕，預留 50 分鐘逛生活用品、食品和服飾。"
+        },
+        {
+          "place": "tempura_miya_ueno",
+          "start": "17:55",
+          "end": "18:55",
+          "arrivalBuffer": 5,
+          "mealLabel": "上野晚餐",
+          "alternatives": [
+            "noboritei_ueno",
+            "katsukichi_suidobashi"
+          ],
+          "note": "主選與鰻魚備選位於上野，餐後前往巨蛋城。選かつ吉時改為先看燈飾再至水道橋用餐，回程交通另行確認；候選店均未確認空位。"
+        },
+        {
+          "place": "dome_snow_tree",
+          "start": "19:30",
+          "end": "19:45",
+          "note": "先看燈樹；12/19 演唱會散場前後演出暫停，確切時間未公布。"
+        },
+        {
+          "place": "dome_snow_globe",
+          "start": "20:00",
+          "end": "20:10",
+          "note": "互動體驗至 21:00；當晚 LaQua Garden 草坪廣場 19:00 起有戶外電影。"
+        },
+        {
+          "place": "dome_sparkle_tunnel",
+          "start": "20:20",
+          "end": "20:30",
+          "arrivalBuffer": 0
+        },
+        {
+          "place": "daikoku_okachimachi",
+          "start": "21:00",
+          "end": "21:40",
+          "optional": true,
+          "note": "看完巨蛋城再買。若改去丸之內或已買較重的廚具，藥妝移至 12/23 晚上。"
+        },
+        {
           "place": "hotel",
-          "start": "16:15",
+          "start": "採買後約 22:15・略過約 21:20",
           "end": "",
           "arrivalBuffer": 0
         }
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "12:00 ちんや淺草本店、合羽橋道具街"
+      "summary": "12:00 ちんや淺草本店、上野購物與東京巨蛋城燈飾",
+      "unplaced": [
+        {
+          "place": "marunouchi_nakadori",
+          "reason": "若巨蛋場區因演唱會擁擠，從上野改到東京站看丸之內仲通，再直接回赤羽；該晚藥妝延至 12/23。"
+        }
+      ]
     },
     {
       "date": "2026-12-20",
-      "title": "四木・原宿／表參道・六本木",
-      "why": "四木午餐後在押上轉半藏門線，逛原宿與表參道，再搭千代田線到乃木坂看 17:00 的 Midtown 燈飾。",
+      "title": "池袋電器・UNIQLO・原宿・六本木",
+      "why": "池袋東口集中逛兩家電器店與 UNIQLO；午後搭山手線到原宿，沿表參道往六本木。",
       "items": [
         {
-          "place": "uomasa",
-          "start": "11:30",
-          "end": "13:00",
-          "alternatives": [],
-          "note": "青砥必須換成會停四ツ木的普通車；不是一站，途中經京成立石。",
-          "arrivalBuffer": 15
+          "place": "yodobashi_ikebukuro",
+          "start": "09:30",
+          "end": "11:00",
+          "note": "預留 1 小時 30 分；先看主要購買品項。"
+        },
+        {
+          "place": "bic_ikebukuro",
+          "start": "11:15",
+          "end": "12:00",
+          "note": "預留 45 分鐘，再步行到 Sunshine 60 通。"
+        },
+        {
+          "place": "uniqlo_ikebukuro",
+          "start": "12:10",
+          "end": "13:20",
+          "arrivalBuffer": 0
+        },
+        {
+          "place": "ike_kairaku",
+          "start": "13:30",
+          "end": "14:05",
+          "alternatives": [
+            "ike_abc",
+            "ike_pho"
+          ],
+          "mealLabel": "池袋東口午餐",
+          "note": "依排隊狀況換店；買到大箱時先回赤羽飯店放貨。",
+          "arrivalBuffer": 0
         },
         {
           "place": "cosme_tokyo",
-          "start": "14:20",
-          "end": "14:55",
+          "start": "14:50",
+          "end": "15:25",
           "alternatives": [],
           "note": ""
         },
         {
           "place": "takeshita_street",
-          "start": "15:05",
-          "end": "15:35",
+          "start": "15:30",
+          "end": "16:00",
           "alternatives": [],
           "note": "",
           "arrivalBuffer": 0
         },
         {
           "place": "omotesando",
-          "start": "15:50",
-          "end": "16:30",
+          "start": "16:15",
+          "end": "17:05",
           "alternatives": [],
-          "note": "",
+          "note": "當日東京日落約 16:31；日落後看沿街燈飾，17:05 離開。",
           "arrivalBuffer": 0
         },
         {
           "place": "tokyo_midtown",
-          "start": "17:00",
-          "end": "17:45",
+          "start": "17:35",
+          "end": "18:10",
           "alternatives": [],
-          "note": ""
+          "note": "12/20 是泡泡演出最後一天；17:00 起點燈，視人潮等待。"
+        },
+        {
+          "place": "keyakizaka",
+          "start": "18:40",
+          "end": "19:05",
+          "alternatives": [],
+          "note": "先到大屋根廣場逛市集；市集 21:00 結束，再看櫸坂燈飾。"
         },
         {
           "place": "tempura_yamanoue",
-          "start": "18:00",
-          "end": "19:30",
+          "start": "19:35",
+          "end": "20:45",
           "reservation": {
             "status": "unbooked"
           },
           "alternatives": [
             "iruca_roppongi"
           ],
-          "note": "",
+          "note": "市集後往 Midtown 用餐。若選入鹿 TOKYO，需在 19:40 前點餐；排隊時採主選。",
           "arrivalBuffer": 5
-        },
-        {
-          "place": "keyakizaka",
-          "start": "20:00",
-          "end": "21:10",
-          "alternatives": [],
-          "note": ""
         },
         {
           "place": "hotel",
@@ -882,17 +1647,21 @@
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "11:30 魚政、六本木之丘市集與櫸坂"
+      "summary": "池袋電器與 UNIQLO、表參道與六本木泡泡燈飾",
+      "notices": [
+        "池袋買到大箱或購物超過約 2 kg，午餐後先回赤羽放貨；縮短原宿停留，優先保留表參道與六本木。",
+        "12/20 是東京 Midtown 泡泡演出最後一天。六本木之丘市集 21:00 結束，晚餐排在市集和櫸坂後。"
+      ]
     },
     {
       "date": "2026-12-21",
-      "title": "足立採買・東京巨蛋城・丸之內／日比谷",
-      "why": "西新井大師、北千住午餐和 NAPS 依序進行，傍晚看巨蛋城燈飾，再從後樂園直達東京站，沿丸之內仲通向南走到日比谷。",
+      "title": "西新井熊手市・北千住・NAPS・魚政",
+      "why": "足立集中逛西新井、北千住與 NAPS，再從綾瀨搭直達巴士到四木。魚政後回赤羽。",
       "items": [
         {
           "place": "nishiarai_daishi",
-          "start": "10:10",
-          "end": "11:00",
+          "start": "09:30",
+          "end": "10:15",
           "alternatives": [],
           "note": ""
         },
@@ -908,33 +1677,38 @@
         },
         {
           "place": "naps_adachi",
-          "start": "13:30",
-          "end": "15:30",
+          "start": "13:35",
+          "end": "16:15",
           "alternatives": [],
-          "note": "下午至少保留 2 小時逛店，試戴或選購裝備時可再延長。"
+          "note": "含試戴與購物。若買到盒裝安全帽，問門市能否寄到赤羽飯店並確認退房前到貨。"
         },
         {
-          "place": "tokyo_dome_city",
-          "start": "17:00",
-          "end": "17:40",
+          "place": "uomasa",
+          "start": "18:30",
+          "end": "20:30",
           "alternatives": [],
-          "note": "新御茶之水→御茶之水是站外步行換車，需出Metro閘門再進JR。"
-        },
-        {
-          "place": "marunouchi_nakadori",
-          "start": "18:20",
-          "end": "19:35",
-          "alternatives": [],
-          "note": "先看 KITTE 中庭和仲通，晚餐可在丸之內或日比谷一帶彈性處理，店家待選。"
-        },
-        {
-          "place": "hibiya_midtown",
-          "start": "19:55",
-          "end": "21:00"
+          "note": "建議預約 18:30；須於 18:15 前到店。尚未訂位，空位及 12/21 是否臨休待確認。",
+          "arrivalBuffer": 20,
+          "reservation": {
+            "status": "unbooked",
+            "details": [
+              "完全預約制，僅接受網路預約；一般餐點最晚前一日 16:30，套餐最晚兩日前 16:30。",
+              "兩人預約之取消規則：預約時間起算 3 日內取消 50%，2 日內 100%；依預約確認條款為準。",
+              "預約系統列國產品牌鰻魚 7,700 日圓起，超過先前每人 5,000 日圓晚餐預算。"
+            ],
+            "reminders": [
+              "預計預訂 18:30，尚未收到確認。完全預約制，建議 18:10 前到附近。"
+            ]
+          },
+          "mealLabel": "四木鰻魚飯・預計訂位",
+          "departure": {
+            "from": "naps_adachi",
+            "at": "16:45"
+          }
         },
         {
           "place": "hotel",
-          "start": "21:50",
+          "start": "22:00",
           "end": "",
           "arrivalBuffer": 0,
           "alternatives": [],
@@ -943,12 +1717,26 @@
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "西新井熊手市、丸之內與日比谷燈飾"
+      "summary": "西新井熊手市、NAPS 足立、18:30 魚政（預計訂位）",
+      "notices": [
+        "魚政 18:30 預計訂位，尚未確認空位。預約頁所列國產品牌鰻大份 ¥7,700，超過先前每人 ¥5,000 的預算。",
+        "買到安全帽可請 NAPS 確認能否在退房前寄到赤羽飯店。NAPS 公告店頭購物有配送，實際交期與品項依門市。",
+        "隔天 06:35 出發去搭富士回遊。魚政後回飯店。"
+      ],
+      "unplaced": [
+        {
+          "place": "hibiya_midtown",
+          "reason": "隔天 06:35 要前往河口湖，為保留休息時間，本晚先不繞往日比谷；仍保留為候選。"
+        }
+      ],
+      "sources": {
+        "NAPS 門市配送": "https://shops.naps-jp.com/faq/"
+      }
     },
     {
       "date": "2026-12-22",
       "title": "河口湖・富士山",
-      "why": "固定12/22；去程搭富士回遊首班3號07:30新宿→09:28河口湖，回程搭末班48號17:41河口湖→19:48新宿。下午保留回站緩衝。",
+      "why": "固定12/22；去程搭富士回遊首班3號07:30新宿→09:28河口湖，回程搭末班48號17:41河口湖→19:48新宿。下午保留回站緩衝。 回程在西新宿用餐，再回赤羽。",
       "items": [
         {
           "place": "kawaguchiko_station",
@@ -1039,7 +1827,9 @@
             "depart": "12:50",
             "total": 40,
             "walkMinutes": 5,
-            "approach": ["從餺飥店步行到河口湖站前 1 號乘車處 · 約 2 分。"],
+            "approach": [
+              "從餺飥店步行到河口湖站前 1 號乘車處 · 約 2 分。"
+            ],
             "legs": [
               {
                 "line": "fuji_red_bus",
@@ -1073,7 +1863,9 @@
             "depart": "15:20",
             "total": 49,
             "walkMinutes": 3,
-            "approach": ["從大石公園步行至河口湖自然生活館站牌 · 約 3 分。"],
+            "approach": [
+              "從大石公園步行至河口湖自然生活館站牌 · 約 3 分。"
+            ],
             "legs": [
               {
                 "line": "fuji_red_bus",
@@ -1128,36 +1920,10 @@
         },
         {
           "place": "hotel",
-          "start": "22:00",
+          "start": "22:25",
           "end": "",
           "alternatives": [],
-          "note": "",
-          "transport": {
-            "from": "menya_sho",
-            "depart": "21:10",
-            "total": 45,
-            "walkMinutes": 20,
-            "legs": [
-              {
-                "line": "JA",
-                "fromStation": "JA11",
-                "toStation": "JA15",
-                "direction": "往大宮／川越",
-                "minutes": 15
-              }
-            ],
-            "approach": [
-              "餐廳步行到新宿站 · 約 15 分",
-              "候車預留約 10 分"
-            ],
-            "arrivalWalk": [
-              "赤羽出站後步行到飯店 · 約 5 分"
-            ],
-            "arrivalAccess": {
-              "exit": "赤羽西口",
-              "source": "https://www.jreast.co.jp/estation/stations/34.html"
-            }
-          }
+          "note": ""
         }
       ],
       "scheduleSource": "https://www.fujikyu-railway.jp/fujikaiyuu/",
@@ -1167,15 +1933,21 @@
     },
     {
       "date": "2026-12-23",
-      "title": "銀座／新宿・LUMINE 三館與 Hands",
-      "why": "上午逛銀座，13:00 到幸之羽用餐。餐後搭丸之內線直達新宿，先逛東口與南口的 LUMINE 三館，再到新南口旁的 Hands，晚餐後就近從新南改札進站回赤羽。",
+      "title": "秋葉原・銀座預約・新宿購物與夜景",
+      "why": "秋葉原由車站往末廣町，搭銀座線到銀座赴約；午餐後進新宿，從御苑前走向車站南側。",
       "items": [
         {
-          "place": "ginza",
+          "place": "radio_kaikan",
+          "start": "10:00",
+          "end": "10:50",
+          "note": "預留 55 分鐘看模型、公仔及收藏店。"
+        },
+        {
+          "place": "animate_akihabara",
           "start": "11:00",
-          "end": "12:30",
-          "alternatives": [],
-          "note": ""
+          "end": "11:50",
+          "note": "優先看 1 號館周邊。從北側步行到末廣町搭銀座線。",
+          "arrivalBuffer": 0
         },
         {
           "place": "ginza_konoha",
@@ -1194,50 +1966,93 @@
             "details": [
               "套餐原價每位 33,000 日圓（含稅）。本次 2 位用餐，其中 1 位套餐免費。",
               "服務費依用餐人數另計，為套餐未稅價的 10% 加消費稅。",
-              "確認書列可選吧台或包廂，實際座位由餐廳安排。使用手機通話時請留意音量。",
-              "餐廳電話 03-6264-6177。"
+              "確認書列可選吧台或包廂，實際座位由餐廳安排。使用手機通話時請留意音量。"
             ]
           },
           "alternatives": [],
           "note": ""
         },
         {
-          "place": "lumine_est",
+          "place": "sanko_shinjuku",
           "start": "15:30",
-          "end": "17:30",
+          "end": "16:00",
+          "note": "只補 Bic Uniform 尚未買到的 BURTLE 品項。"
+        },
+        {
+          "place": "lumine_est",
+          "start": "16:25",
+          "end": "17:20",
           "note": "先逛 4F、1F、B1、B2 的必逛店，3F、2F 依剩餘時間補逛。"
         },
         {
-          "place": "lumine_2",
-          "start": "17:45",
-          "end": "18:45"
+          "place": "lumine_1",
+          "start": "17:35",
+          "end": "18:25",
+          "arrivalBuffer": 4
         },
         {
-          "place": "lumine_1",
-          "start": "18:55",
-          "end": "19:55"
+          "place": "lumine_2",
+          "start": "18:35",
+          "end": "19:25"
         },
         {
           "place": "hands_shinjuku",
-          "start": "20:10",
+          "start": "19:40",
           "end": "20:55",
-          "note": "21:00 打烊，20:55 前結帳離館。晚餐在新宿新南口附近彈性處理，店家待選。"
+          "note": "20:55 前結帳。已在合羽橋買齊餐具時，優先看文具和輕小用品。"
+        },
+        {
+          "place": "shin_breizh",
+          "start": "21:05",
+          "end": "21:55",
+          "alternatives": [
+            "shin_miguel",
+            "shin_dintaifung"
+          ],
+          "mealLabel": "新宿南口晚餐",
+          "note": "三間在 Hands 同棟的高島屋餐飲樓層。吃完下到 2F 看樹，再走企鵝廣場。"
+        },
+        {
+          "place": "shinjuku_takashimaya_lights",
+          "start": "22:05",
+          "end": "22:15",
+          "arrivalBuffer": 0,
+          "note": "晚餐後從餐飲樓層下到 2F，在 JR 口看樹。"
+        },
+        {
+          "place": "shinjuku_southern_lights",
+          "start": "22:25",
+          "end": "22:35",
+          "note": "拉麵後步行到新宿站新南側；若火車延誤或體力不足，跳過燈飾直接回飯店。",
+          "optional": false
+        },
+        {
+          "place": "daikoku_shinjuku_east",
+          "start": "22:55",
+          "end": "23:15",
+          "note": "只補漏買品，約 0.5–1 kg。已買齊或提太重時，從新宿南口直接回赤羽。",
+          "optional": true,
+          "arrivalBuffer": 5
         },
         {
           "place": "hotel",
-          "start": "22:25",
-          "end": "",
-          "arrivalBuffer": 0
+          "start": "翌日約 00:00",
+          "end": ""
         }
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "13:00 銀座幸之羽、新宿 LUMINE 三館與 Hands"
+      "summary": "秋葉原兩店、13:00 銀座幸之羽、新宿 LUMINE 與 Hands",
+      "notices": [
+        "12:50 到銀座幸之羽，13:00 已預訂。秋葉原 11:50 離開，預留搭車和找店時間。",
+        "買模型盒可在回程會經過的新宿站寄物。服飾與鞋先照已確認品項買，Hands 以文具及輕小用品為主。",
+        "大國安排在晚餐後。只補漏買品，購物量以約 0.5–1 kg 為目標。"
+      ]
     },
     {
       "date": "2026-12-24",
       "title": "橫濱・FTISLAND兩場",
-      "why": "上午從馬車道往新港散步，11:30 在紅磚倉庫吃 bills。午餐後沿港邊步行往國立大廳，預留午場入場時間，兩場中間留在會場附近。",
+      "why": "上午從馬車道往新港散步，11:30 在紅磚倉庫吃 bills。午餐後沿港邊步行往國立大廳，預留午場入場時間，兩場中間留在會場附近。 晚場散場後若時間允許，到鄰近港未來站的美術廣場看燈；否則直接回飯店。",
       "summary": "11:30 bills 紅磚倉庫店（已預訂）、15:00／19:00 FTISLAND",
       "items": [
         {
@@ -1261,7 +2076,7 @@
         {
           "place": "pacifico_yokohama",
           "start": "13:45",
-          "end": "演唱會結束",
+          "end": "午場散場",
           "alternatives": [],
           "note": "中場休息、補給與排隊都留在會場附近。",
           "transport": {
@@ -1275,92 +2090,124 @@
             }
           },
           "appointment": {
-            "time": "15:00／19:00",
-            "label": "FTISLAND 兩場開演"
+            "label": "FTISLAND 午場開演",
+            "time": "15:00"
+          },
+          "operation": "FTISLAND 午場・國立大廳"
+        },
+        {
+          "place": "yoko_chen",
+          "start": "午場散場後・視時間",
+          "end": "17:40",
+          "alternatives": [
+            "yoko_247",
+            "yoko_bubbys"
+          ],
+          "mealLabel": "兩場之間晚餐",
+          "note": "散場時間待確認。17:40 前離開店家，18:00 回國立大廳入場。排隊或散場晚時選外帶，保留入場時間。"
+        },
+        {
+          "place": "pacifico_yokohama",
+          "start": "18:00",
+          "end": "晚場散場",
+          "operation": "FTISLAND 晚場・國立大廳",
+          "appointment": {
+            "label": "FTISLAND 晚場開演",
+            "time": "19:00"
           }
+        },
+        {
+          "place": "yokohama_milaight",
+          "start": "晚場結束後・視時間",
+          "end": "",
+          "optional": true,
+          "note": "結束時間與散場時間未公布，23:00 前有餘裕才走到美術廣場；否則直接搭車回赤羽。兩場之間以休息與準備入場為優先。"
         },
         {
           "place": "hotel",
           "start": "結束後約 1 小時 40 分",
           "end": "",
           "alternatives": [],
-          "note": "",
-          "transport": {
-            "from": "pacifico_yokohama",
-            "depart": "演唱會結束後",
-            "total": 98,
-            "walkMinutes": 29,
-            "legs": [
-              {
-                "line": "MM",
-                "fromStation": "MM03",
-                "toStation": "MM01",
-                "direction": "往橫濱／澀谷方向",
-                "minutes": 3,
-                "wait": 5
-              },
-              {
-                "line": "JS",
-                "fromStation": "JS13",
-                "toStation": "JS22",
-                "direction": "湘南新宿線往大宮，確認停赤羽",
-                "minutes": 55,
-                "interchange": [
-                  "在橫濱轉 JR 湘南新宿線，步行約 9 分、候車預留 6 分。"
-                ]
-              }
-            ],
-            "approach": [
-              "國立大廳步行到港未來站 · 約 15 分",
-              "從 Queen’s Square 連絡口進站"
-            ],
-            "arrivalWalk": [
-              "赤羽出站後步行到飯店 · 約 5 分"
-            ],
-            "notes": [
-              "時間包含散場後步行及候車。若湘南新宿線已收班，須依實際散場時間另查回赤羽的末班路線。"
-            ],
-            "arrivalAccess": {
-              "exit": "赤羽西口",
-              "source": "https://www.jreast.co.jp/estation/stations/34.html"
-            },
-            "source": "https://www.pacifico.co.jp/access"
-          }
+          "note": ""
         }
       ],
       "origin": "hotel",
-      "ready": null
+      "ready": null,
+      "notices": [
+        "晚場散場時間未確認；23:00 熄燈，視散場、體力與末班車決定是否前往。",
+        "聖誕夜店家可能有特別菜單與排隊；依午場實際散場時間選擇當場用餐或外帶。"
+      ]
     },
     {
       "date": "2026-12-25",
-      "title": "武藏小山・澀谷購物・麻布台",
-      "why": "上午去武藏小山，接著逛澀谷。下午在麻布台之丘逛聖誕市集，再步行到東麻布接 17:00 的晚餐預約。",
+      "title": "澀谷購物・麻布台",
+      "why": "從赤羽直達澀谷，先到車站東側的三光白衣，再集中逛澀谷購物地點。下午前往麻布台之丘，赴 17:00 晚餐預約。",
       "items": [
         {
-          "place": "workshop_knuckle",
-          "start": "09:10",
-          "end": "10:00",
-          "arrivalBuffer": 7,
-          "alternatives": [],
-          "note": ""
+          "place": "sanko_shibuya",
+          "start": "10:50",
+          "end": "11:15",
+          "note": "預留 25 分鐘；接續前往 Hikarie，步行時間預留 10 分鐘。",
+          "transport": {
+            "from": "hotel",
+            "depart": "10:00",
+            "total": 45,
+            "walkMinutes": 15,
+            "legs": [
+              {
+                "line": "JA",
+                "fromStation": "JA15",
+                "toStation": "JA10",
+                "direction": "埼京線往新宿、澀谷方向；確認列車停靠澀谷",
+                "minutes": 23,
+                "wait": 7
+              }
+            ],
+            "approach": [
+              "飯店步行至赤羽站並進站，約 5 分"
+            ],
+            "arrivalWalk": [
+              "從 JR 澀谷站前往東出口，再步行至店家；含站內步行預留約 10 分"
+            ],
+            "notes": [
+              "時間為估計，並非已確認列車班次。"
+            ],
+            "sources": {
+              "JR 赤羽站時刻表": "https://timetables.jreast.co.jp/timetable/list0034.html",
+              "三光白衣澀谷店交通": "https://www.sanko-hakui.co.jp/store"
+            }
+          }
         },
         {
           "place": "hikarie_shinqs",
-          "start": "11:00",
+          "start": "11:30",
           "end": "12:10",
           "note": "先在 3F 試鞋和看必逛女裝，再上 4F。"
         },
         {
           "place": "shibuya_scramble_square",
           "start": "12:25",
-          "end": "13:50",
-          "note": "含約 30 分鐘午餐，店家待選。時間有限先看 7F 的 IÉNA 與 4F 的兩家包店。"
+          "end": "13:10",
+          "note": "優先看 7F IÉNA 和 4F 包款。已在新宿買鞋時，今天以服飾與包款為主。"
+        },
+        {
+          "place": "shibu_noodle",
+          "start": "13:20",
+          "end": "13:55",
+          "alternatives": [
+            "shibu_tempura",
+            "shibu_udon"
+          ],
+          "mealLabel": "澀谷 Scramble Square 午餐",
+          "note": "都在同一棟。B2F 候選作為時間有限時的主選；排隊超過約 10 分就切換。",
+          "arrivalBuffer": 2
         },
         {
           "place": "shibuya_109",
           "start": "14:05",
           "end": "14:45",
-          "note": "先逛 3F、4F 的必逛品牌，再看 2F。ROYAL PARTY 依現行店舖目錄與品牌門市資料列在 5F，商場免稅清單仍列 2F。14:45 離開往麻布台。"
+          "note": "先逛 3F、4F 的必逛品牌，再看 2F。ROYAL PARTY 依現行店舖目錄與品牌門市資料列在 5F，商場免稅清單仍列 2F。14:45 離開往麻布台。",
+          "arrivalBuffer": 0
         },
         {
           "place": "azabudai_christmas",
@@ -1392,20 +2239,28 @@
               "每位須加選 11,000 日圓的暢飲或茶飲搭配，或 16,500 日圓的酒精飲品搭配。兩種方案均含稅，不飲酒者可選無酒精飲品。",
               "按用餐人數另收套餐未稅價的 10% 加消費稅服務費。實際金額以店家確認為準。",
               "確認書列每日僅接待 1 組賓客。座位由餐廳安排，可能安排包廂。",
-              "確認信列兩天前、前一天及當天取消費 100%。定休日不計入起算，實際期限請向招待日和確認。",
-              "餐廳電話 03-6426-5422。"
+              "確認信列兩天前、前一天及當天取消費 100%。定休日不計入起算，實際期限請向招待日和確認。"
             ]
           }
+        },
+        {
+          "place": "azabudai_night_lights",
+          "start": "晚餐後・視時間",
+          "end": "",
+          "optional": true,
+          "note": "餐廳結束時間未知，23:00 前有餘裕才走回中央廣場看樹；需額外回走約 15 分。若時間不足，直接從麻布十番搭南北線回飯店。"
+        },
+        {
+          "place": "hotel",
+          "start": "晚餐結束後・時間待確認",
+          "end": "",
+          "note": "由麻布十番搭南北線直達赤羽岩淵，晚餐結束時間與實際班次待確認。"
         }
       ],
       "unplaced": [
         {
           "place": "shibuya_parco",
           "reason": "為麻布台市集與 17:00 晚餐預留時間，先保留為購物候選。"
-        },
-        {
-          "place": "tonkatsu_taiyo",
-          "reason": "週五休息，不能安排 12/25；改期待確認。"
         },
         {
           "place": "ebisu_garden_place",
@@ -1416,7 +2271,10 @@
       "ready": null,
       "summary": "麻布台聖誕市集、17:00 鮨りかく",
       "notices": [
-        "麻布台市集最後一天，排隊太長就先看中央廣場。16:25 離開市集，預留時間到鮨りかく附近，再於預約時間前一刻到店。"
+        "麻布台市集最後一天，排隊太長就先看中央廣場。16:25 離開市集，預留時間到鮨りかく附近，再於預約時間前一刻到店。",
+        "晚餐結束時間未知；惠比壽不是回赤羽的直線動線，保留為候選，不承諾可看到晚間燈飾。",
+        "晚餐後回麻布台看夜間聖誕樹需回走約 15 分；晚餐結束時間未確認，為彈性選逛。",
+        "前往麻布台與用餐前，避免加買大紙箱或大量瓶裝品。"
       ]
     },
     {
@@ -1432,25 +2290,30 @@
         },
         {
           "place": "ueno_park",
-          "start": "12:10",
-          "end": "12:30"
+          "start": "12:05",
+          "end": "12:25",
+          "arrivalBuffer": 0
         },
         {
           "place": "sakura_yoshoku",
-          "start": "12:45",
-          "end": "13:30",
+          "start": "12:40",
+          "end": "13:15",
           "reservation": {
             "status": "unbooked"
           },
-          "alternatives": ["ueno_yabu_soba", "yoshiike_dining"],
-          "note": "主選尚未訂位，午餐預排 45 分鐘。若排隊太久就切換備選，14:00 仍須離開阿美橫町往車站。",
+          "alternatives": [
+            "ueno_yabu_soba",
+            "yoshiike_dining"
+          ],
+          "note": "先看候位狀況；排隊時切換備選，14:00 仍離開上野。",
           "mealLabel": "上野・御徒町午餐"
         },
         {
           "place": "ueno_ameyoko",
-          "start": "13:45",
+          "start": "13:25",
           "end": "14:00",
-          "note": "優先買已鎖定的品項。14:00 離開阿美橫町往上野站。"
+          "note": "二木の菓子等店集中買伴手禮，藥妝僅補漏買小件。14:00 離開上野，回飯店後整理進行李。",
+          "arrivalBuffer": 0
         },
         {
           "place": "hotel",
@@ -1467,7 +2330,7 @@
         {
           "place": "narita_t2",
           "start": "17:15",
-          "end": "20:10",
+          "end": "完成報到、安檢後",
           "alternatives": [],
           "note": "",
           "transport": {
@@ -1518,6 +2381,18 @@
           },
           "luggage": true,
           "operation": "成田 T2 報到與行李托運"
+        },
+        {
+          "place": "narita_kagari",
+          "start": "依報到／安檢進度",
+          "end": "",
+          "optional": true,
+          "alternatives": [
+            "narita_tsuruhan",
+            "narita_mugi"
+          ],
+          "mealLabel": "成田 T2 晚餐・有餘裕再用餐",
+          "note": "優先完成出境，登機時間與登機門以航空公司通知為準。主選在安檢後，兩個備選在安檢前；若時間緊就直接前往登機門。"
         }
       ],
       "origin": "hotel",
@@ -1530,14 +2405,15 @@
   ],
   "routingData": "tokyo-transit.json",
   "coordinates": "tokyo-2026-12-18-map-points.json",
-  "mapChecked": "座標最近補核日 2026-12-01。",
+  "mapChecked": "座標最近補核日 2026-12-08。室內餐廳以航廈、商場或所在街區定位，入口與樓層請看活動卡。",
   "extras": "tokyo-extras.html",
   "notices": [
-    "12/24 FTISLAND 兩場開演 15:00、19:00，入場時間及散場交通請見當日。",
-    "12/22 河口湖富士山一日遊；富士回遊去回程均已購票。",
-    "出發前再次查詢交通班次、活動及店家的臨時異動。",
-    "12/23 下午逛新宿 LUMINE 三館與 Hands。12/25 澀谷購物後逛麻布台聖誕市集，PARCO 保留為候選。",
-    "12/26 板橋本店後逛上野公園與阿美橫町，14:45 回赤羽飯店領行李。"
+    "12/24 FTISLAND 兩場開演 15:00、19:00，入場時間與兩場之間晚餐參考當日。",
+    "12/22 富士回遊去回程均已購票。",
+    "12/21 18:30 魚政預計訂位，尚未確認空位。",
+    "12/19 御徒町先買第一批藥妝；12/23 新宿東口只補缺貨。12/20 若池袋買到大箱，午餐後先回赤羽放貨。",
+    "12/26 保留上野散步與阿美橫町採買，14:00 離開上野，回赤羽領行李。",
+    "新增餐廳評分為 2026/12/08 查閱的 Tabelog 分數；聖誕夜供餐及臨時營業異動以店家公告為準。"
   ],
   "stays": [
     {

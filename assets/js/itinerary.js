@@ -50,6 +50,8 @@
       if (active !== panelId) return;
       const target = stop && document.getElementById(stop);
       if (target) {
+        const grid = target.closest('.meal-grid');
+        if (grid) grid.scrollLeft += target.getBoundingClientRect().left - grid.getBoundingClientRect().left;
         target.tabIndex = -1;
         target.focus({preventScroll: true});
         target.scrollIntoView({block: 'start'});
@@ -73,16 +75,70 @@
     });
   });
 
+  const search = document.getElementById('trip-search');
+  const searchInput = document.getElementById('trip-search-input');
+  const searchStatus = search.querySelector('.search-status');
+  const searchResults = search.querySelector('.search-results');
+  const searchEntries = [];
+  document.querySelectorAll('.panel[data-date]').forEach(panel => {
+    panel.querySelectorAll('.itinerary-list article[data-place]').forEach((card, index) => {
+      const heading = card.querySelector('.activity-content h3');
+      if (!heading) return;
+      if (!card.id) card.id = `${panel.id}-search-${index}`;
+      const name = heading.textContent.trim().replace(/^\d+(?:-\d+)?\s*/, '');
+      const localName = card.querySelector('.local-name')?.textContent.trim() || '';
+      const content = card.querySelector('.activity-content');
+      const group = card.closest('.meal-section');
+      const time = group?.querySelector('.meal-heading')?.textContent.trim() || card.querySelector('.time')?.textContent.trim() || '';
+      searchEntries.push({panel: panel.id, id: card.id, name, time, localName,
+        date: panel.dataset.date.slice(5).replace('-', '/'),
+        text: (name + ' ' + localName + ' ' + content.textContent).normalize('NFKC').toLocaleLowerCase()});
+    });
+  });
+  function updateSearch() {
+    const words = searchInput.value.normalize('NFKC').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    searchResults.replaceChildren();
+    if (!words.length) { searchStatus.textContent = '輸入關鍵字搜尋每日行程'; return; }
+    const matches = searchEntries.filter(entry => words.every(word => entry.text.includes(word)));
+    searchStatus.textContent = matches.length ? `找到 ${matches.length} 筆行程` : '找不到符合的行程，請試試其他關鍵字';
+    matches.forEach(entry => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'search-result';
+      const title = document.createElement('strong');
+      title.textContent = entry.name;
+      const detail = document.createElement('span');
+      detail.textContent = [entry.date, entry.time, entry.localName].filter(Boolean).join(' · ');
+      button.append(title, detail);
+      button.addEventListener('click', () => { search.close(); open(entry.panel, entry.id); });
+      searchResults.append(button);
+    });
+  }
+  document.querySelector('.search-open').addEventListener('click', () => {
+    search.showModal();
+    searchInput.focus();
+  });
+  search.querySelector('.search-close').addEventListener('click', () => search.close());
+  searchInput.addEventListener('input', updateSearch);
+
   function copyAddress(button) {
     const row = button.parentElement;
     const status = row.querySelector('.address-copy-status');
+    let statusTimer;
     button.addEventListener('click', async () => {
       let fallback = row.querySelector('textarea');
+      clearTimeout(statusTimer);
       try {
         await navigator.clipboard.writeText(button.dataset.address);
         fallback?.remove();
-        status.textContent = '';
+        status.classList.add('copy-success');
+        status.textContent = '地址已複製';
+        statusTimer = setTimeout(() => {
+          status.textContent = '';
+          status.classList.remove('copy-success');
+        }, 1000);
       } catch {
+        status.classList.remove('copy-success');
         if (!fallback) {
           fallback = document.createElement('textarea');
           fallback.value = button.dataset.address;
@@ -227,6 +283,119 @@
     map.fitBounds([...groups.values()].map(group => group[0].position), {padding: [24, 24], maxZoom: 15});
     tiles.addTo(map);
     return map;
+  }
+
+  const overviewMap = document.getElementById('overview-map');
+  if (overviewMap && data.overviewMap?.length) {
+    const status = overviewMap.parentElement.querySelector('.map-status');
+    const button = overviewMap.parentElement.querySelector('[data-overview-map-retry]');
+    const scopeButtons = [...overviewMap.parentElement.querySelectorAll('[data-map-scope]')];
+    const areaList = overviewMap.parentElement.querySelector('.overview-area-list');
+    let areaMarkers = [];
+    let arrangeAreas = () => {};
+    let mapScope = 'city';
+    function setMapScope(scope) {
+      mapScope = scope;
+      scopeButtons.forEach(control => control.setAttribute('aria-pressed', String(control.dataset.mapScope === scope)));
+      const map = maps.get('overview');
+      if (map) map.fitBounds(data.overviewMap.filter(point => scope === 'all' || !point.regional).map(point => point.position), {padding: [40, 40], maxZoom: 13});
+    }
+    scopeButtons.forEach(control => control.addEventListener('click', () => setMapScope(control.dataset.mapScope)));
+    async function loadOverviewMap() {
+      if (maps.has('overview') || button.disabled) return;
+      button.disabled = true;
+      overviewMap.hidden = false;
+      status.textContent = '地圖載入中…';
+      try {
+        await loadLeaflet();
+        if (active !== 'overview') { overviewMap.hidden = true; status.textContent = ''; return; }
+        const map = L.map(overviewMap, {scrollWheelZoom: false});
+        const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        });
+        let loaded = false;
+        tiles.on('tileload', () => { loaded = true; status.textContent = ''; });
+        tiles.on('load', () => {
+          if (!loaded) { status.textContent = '底圖載入失敗，請重試。'; button.hidden = false; map.remove(); maps.delete('overview'); overviewMap.hidden = true; }
+        });
+        areaList.replaceChildren();
+        areaMarkers = [];
+        data.overviewMap.forEach((point, index) => {
+          const markerBody = document.createElement('div');
+          markerBody.className = 'overview-area-marker';
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          line.classList.add('overview-area-line');
+          const segment = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          segment.setAttribute('stroke', '#174d32');
+          segment.setAttribute('stroke-width', '1.5');
+          line.append(segment);
+          const label = document.createElement('span');
+          label.className = 'overview-area-label';
+          label.textContent = point.name;
+          markerBody.append(line, label);
+          const popup = document.createElement('span');
+          popup.textContent = `${point.name}：以${point.reference}作為參考點`;
+          const marker = L.marker(point.position, {icon: L.divIcon({className: 'route-map-icon', html: markerBody, iconSize: [1, 1], iconAnchor: [0, 0]}), title: point.name, alt: point.name}).addTo(map).bindPopup(popup);
+          areaMarkers.push(marker);
+          const control = document.createElement('button');
+          control.type = 'button';
+          control.textContent = point.name;
+          control.addEventListener('click', () => {
+            if (point.regional && mapScope !== 'all') setMapScope('all');
+            map.setView(point.position, Math.max(map.getZoom(), 12));
+            areaMarkers[index].openPopup();
+            overviewMap.scrollIntoView({block: 'center'});
+          });
+          areaList.append(control);
+        });
+        arrangeAreas = () => {
+          const occupied = [];
+          const width = overviewMap.clientWidth, height = overviewMap.clientHeight;
+          data.overviewMap.forEach((point, index) => {
+            const marker = areaMarkers[index], el = marker.getElement();
+            if (!el) return;
+            const label = el.querySelector('.overview-area-label');
+            const segment = el.querySelector('line');
+            const p = map.latLngToContainerPoint(point.position);
+            const visible = p.x >= 0 && p.x <= width && p.y >= 0 && p.y <= height;
+            el.style.visibility = visible ? '' : 'hidden';
+            if (!visible) return;
+            const w = label.offsetWidth, h = label.offsetHeight;
+            let best = null;
+            for (let radius = 0; radius <= 220; radius += 12) {
+              for (let dy = -radius; dy <= radius; dy += 12) {
+                for (const dx of radius ? [-radius, radius] : [0]) {
+                  const x = Math.max(3, Math.min(width - w - 3, p.x - w / 2 + dx));
+                  const y = Math.max(3, Math.min(height - h - 3, p.y - h - 5 + dy));
+                  if (occupied.some(r => x < r.x + r.w + 2 && x + w + 2 > r.x && y < r.y + r.h + 2 && y + h + 2 > r.y)) continue;
+                  const distance = Math.hypot(x + w / 2 - p.x, y + h / 2 - p.y);
+                  if (!best || distance < best.distance) best = {x, y, w, h, distance};
+                }
+              }
+              if (best) break;
+            }
+            if (!best) best = {x: Math.max(3, Math.min(width - w - 3, p.x - w / 2)), y: Math.max(3, Math.min(height - h - 3, p.y - h - 5)), w, h};
+            occupied.push(best);
+            const dx = best.x - p.x, dy = best.y - p.y;
+            label.style.transform = `translate(${dx}px, ${dy}px)`;
+            segment.setAttribute('x2', String(dx + w / 2));
+            segment.setAttribute('y2', String(dy + h / 2));
+          });
+        };
+        map.on('moveend zoomend resize', arrangeAreas);
+        maps.set('overview', map);
+        setMapScope(mapScope);
+        tiles.addTo(map);
+        requestAnimationFrame(arrangeAreas);
+        button.hidden = true;
+      } catch {
+        status.textContent = '地圖載入失敗，請重試。';
+        button.hidden = false;
+        overviewMap.hidden = true;
+      } finally { button.disabled = false; }
+    }
+    mapLoaders.set('overview', loadOverviewMap);
+    button.addEventListener('click', loadOverviewMap);
   }
 
   document.querySelectorAll('[data-map-day]').forEach(button => {

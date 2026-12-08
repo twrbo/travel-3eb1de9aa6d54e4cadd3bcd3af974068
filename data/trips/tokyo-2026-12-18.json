@@ -265,8 +265,12 @@
       "source": "https://www.tokyo-midtown.com/jp/shops/info/morning-night/",
       "note": "與 Midtown 同棟區域，避免另跨區吃飯。",
       "sources": {
-        "山之上天婦羅六本木店家頁": "https://www.yamanoue-hotel.co.jp/tempurayamanoue/roppongi/map.html"
-      }
+        "山之上天婦羅六本木店家頁": "https://www.yamanoue-hotel.co.jp/tempurayamanoue/roppongi/map.html",
+        "てんぷら山の上 Roppongi・Tabelog 3.53（12/08）": "https://tabelog.com/tokyo/A1307/A130701/13037326/"
+      },
+      "highlights": [
+        "Tabelog 3.53（2026/12/08 查閱）"
+      ]
     },
     "iruca_roppongi": {
       "name": "入鹿TOKYO",
@@ -277,8 +281,12 @@
       "source": "https://tabelog.com/tokyo/A1307/A130701/13264260/",
       "note": "六本木晚餐備選，取代原本第二次跨區前往六本木。",
       "sources": {
-        "入鹿 TOKYO 店家公告": "https://www.instagram.com/malbo4649/"
-      }
+        "入鹿 TOKYO 店家公告": "https://www.instagram.com/malbo4649/",
+        "入鹿TOKYO・Tabelog 3.91（12/08）": "https://tabelog.com/tokyo/A1307/A130701/13264260/"
+      },
+      "highlights": [
+        "Tabelog 3.91（2026/12/08 查閱）"
+      ]
     },
     "keyakizaka": {
       "name": "六本木之丘・聖誕市集與櫸坂",
@@ -312,7 +320,13 @@
       "hours": "週一午餐 11:00–15:00，晚餐 17:30–22:00。官網未列 L.O.。",
       "recommend": "韭菜炒雞肝定食、雞肉定食",
       "source": "https://kitasenju9.com/menu/",
-      "note": "由原候選選為動線主選；大はし不排為午餐。"
+      "note": "由原候選選為動線主選；大はし不排為午餐。",
+      "highlights": [
+        "Tabelog 3.57（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "ここのつ 北千住本店・Tabelog 3.57（12/08）": "https://tabelog.com/tokyo/A1324/A132402/13158606/"
+      }
     },
     "naps_adachi": {
       "name": "NAPS 足立店",
@@ -380,8 +394,12 @@
       "source": "https://www.town.fujikawaguchiko.lg.jp/upload/file/kanko/gourmet%20guide2025_J.pdf",
       "note": "午餐安排在搭周遊巴士前。",
       "sources": {
-        "餺飥不動河口湖站前店・營業時間對照": "https://tabelog.com/yamanashi/A1903/A190303/19004308/"
-      }
+        "餺飥不動河口湖站前店・營業時間對照": "https://tabelog.com/yamanashi/A1903/A190303/19004308/",
+        "ほうとう不動 河口湖駅前店・Tabelog 3.48（12/08）": "https://tabelog.com/yamanashi/A1903/A190303/19004308/"
+      },
+      "highlights": [
+        "Tabelog 3.48（2026/12/08 查閱）"
+      ]
     },
     "oishi_park": {
       "name": "大石公園",
@@ -402,7 +420,13 @@
       "hours": "週二11:00–15:00／18:00–22:00（L.O.21:45）；湯售完提前收店",
       "recommend": "雞湯鹽味拉麵",
       "source": "https://menya-sho.co.jp/shop/",
-      "note": "河口湖回程後主選；太累可直接回飯店。"
+      "note": "河口湖回程後主選；太累可直接回飯店。",
+      "highlights": [
+        "Tabelog 3.77（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "麺屋 翔 西新宿本店・Tabelog 3.77（12/08）": "https://tabelog.com/tokyo/A1304/A130401/13040181/"
+      }
     },
     "workshop_knuckle": {
       "name": "ワークショップナックル 武蔵小山店",
@@ -1352,6 +1376,119 @@
         "Miguel y Juani・Tabelog 3.48（12/08）": "https://tabelog.com/tokyo/A1304/A130403/13187446/",
         "高島屋分店、營業與菜單": "https://www.restaurants-park.jp/restaurant/?diverge=1&id=172"
       }
+    },
+    "butagumi_roppongi": {
+      "kind": "food",
+      "name": "豚組食堂 六本木之丘",
+      "local": "豚組食堂",
+      "address": "東京都港区六本木6-4-1 六本木ヒルズ メトロハット B2F",
+      "hours": "週日午餐 11:00–16:00（L.O. 15:15）；晚餐 17:30 起，L.O. 21:30。店家列 22:00 關門，商場列 23:00。",
+      "recommend": "ロースかつ膳（里肌豬排御膳）",
+      "note": "看完市集後可在六本木之丘內用餐。回程由六本木站出發。",
+      "highlights": [
+        "Tabelog 3.51（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "豚組食堂・Tabelog 3.51（12/08）": "https://tabelog.com/tokyo/A1307/A130701/13240721/",
+        "豚組食堂・官方營業資訊": "https://butagumi.com/shokudo/access/index.html",
+        "六本木之丘・樓層與營業時間": "https://www.roppongihills.com/gourmet_shops/0157.html"
+      }
+    },
+    "menya_oto_kitasenju": {
+      "kind": "food",
+      "name": "麵屋 音 北千住店",
+      "local": "麺屋 音",
+      "address": "東京都足立区千住3-60 土井川ビル 1F",
+      "hours": "週一 11:00–翌日 00:00（依營運公司）；最後點餐時間未列，年末異動依店家。",
+      "recommend": "煮干しそば（煮干魚湯拉麵）",
+      "note": "北千住站西口一帶，吃完回北千住站搭車往 NAPS。",
+      "highlights": [
+        "Tabelog 3.67（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "麺屋 音・Tabelog 3.67（12/08）": "https://tabelog.com/tokyo/A1324/A132402/13161350/",
+        "麺屋 音・官方營業資訊": "https://www.tenka-ramen.com/about/"
+      }
+    },
+    "asari_shokudo": {
+      "kind": "food",
+      "name": "あさり食堂 北千住",
+      "local": "あさり食堂",
+      "address": "東京都足立区千住1-34-8",
+      "hours": "週一午餐 11:30–15:00；晚餐 18:00–23:00（餐點 L.O. 22:00）。午餐 L.O. 未列。",
+      "recommend": "特製煮込みハンバーグ定食（燉漢堡排定食）",
+      "note": "位於北千住站西側，飯後回車站再續行。",
+      "highlights": [
+        "Tabelog 3.48（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "あさり食堂・Tabelog 3.48（12/08）": "https://tabelog.com/tokyo/A1324/A132402/13161349/",
+        "あさり食堂・官方營業資訊": "https://www.meiju-senju.com/shop.html"
+      }
+    },
+    "koushuya_kawaguchiko": {
+      "kind": "food",
+      "name": "牛炸排 甲州家",
+      "local": "牛かつ専門店 甲州家",
+      "address": "山梨県南都留郡富士河口湖町船津3753-1",
+      "hours": "週二 10:00–21:00（依官網）；最後點餐未列。官網列全年無休，富士急旅遊資料列不定休。",
+      "recommend": "牛かつ定食（炸牛排定食）",
+      "note": "在纜車與河口湖站之間一帶；飯後回河口湖站搭紅線。",
+      "highlights": [
+        "Tabelog 3.37（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "牛かつ専門店 甲州家・Tabelog 3.37（12/08）": "https://tabelog.com/yamanashi/A1903/A190303/19013531/",
+        "牛かつ専門店 甲州家・官方營業資訊": "https://koushuya.com/index.php",
+        "牛かつ専門店 甲州家・富士急旅遊營業資料": "https://www.fujikyu-travel.co.jp/free2/special3/gourmet/168.php"
+      }
+    },
+    "la_luce_kawaguchiko": {
+      "kind": "food",
+      "name": "La Luce 河口湖",
+      "local": "イタリア食堂 ラ ルーチェ",
+      "address": "山梨県南都留郡富士河口湖町船津3317",
+      "hours": "週二午餐 11:30–14:30（L.O. 14:00）；週一休，週一遇國定假日改週二休。",
+      "recommend": "富士山 PIZZA（用富士山熔岩烤製的披薩）",
+      "note": "距河口湖站步行約 7 分。用餐前先確認出餐時間，飯後預留走回河口湖站搭紅線的時間。",
+      "highlights": [
+        "Tabelog 3.47（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "イタリア食堂 ラ ルーチェ・Tabelog 3.47（12/08）": "https://tabelog.com/yamanashi/A1903/A190303/19004188/",
+        "イタリア食堂 ラ ルーチェ・官方營業資訊": "https://laluce-kawaguchiko.com/"
+      }
+    },
+    "tatsunoya_shinjuku": {
+      "kind": "food",
+      "name": "龍の家 新宿小瀧橋通店",
+      "local": "ラーメン龍の家 新宿小滝橋通り店",
+      "address": "東京都新宿区西新宿7-4-5",
+      "hours": "週二 11:00–22:00；22:00 停止受理排隊，年末年始可能異動。",
+      "recommend": "つけ麺 もつ（小瀧橋通店的牛腸沾麵）",
+      "note": "西新宿小瀧橋通，與麺屋武蔵同一側。依當晚候位切換。",
+      "highlights": [
+        "Tabelog 3.52（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "ラーメン龍の家 新宿小滝橋通り店・Tabelog 3.52（12/08）": "https://tabelog.com/tokyo/A1304/A130401/13094166/"
+      }
+    },
+    "musashi_shinjuku": {
+      "kind": "food",
+      "name": "創始 麵屋武藏 新宿總本店",
+      "local": "創始 麺屋武蔵",
+      "address": "東京都新宿区西新宿7-2-6 K1ビル 1F",
+      "hours": "週二 11:00–22:30；Tabelog 列 L.O. 22:30。售完與臨時營業以店家公告為準。",
+      "recommend": "濃厚つけ麺（濃厚沾麵）",
+      "note": "由新宿站往西新宿小瀧橋通一帶；吃完回新宿站搭 JR。",
+      "highlights": [
+        "Tabelog 3.47（2026/12/08 查閱）"
+      ],
+      "sources": {
+        "創始 麺屋武蔵・Tabelog 3.47（12/08）": "https://tabelog.com/tokyo/A1304/A130401/13001013/",
+        "創始 麺屋武蔵・官方營業資訊": "https://menya634.co.jp/storelist/shinjuku/"
+      }
     }
   },
   "days": [
@@ -1631,10 +1768,12 @@
             "status": "unbooked"
           },
           "alternatives": [
-            "iruca_roppongi"
+            "iruca_roppongi",
+            "butagumi_roppongi"
           ],
-          "note": "市集後往 Midtown 用餐。若選入鹿 TOKYO，需在 19:40 前點餐；排隊時採主選。",
-          "arrivalBuffer": 5
+          "note": "看完市集後用餐。想留在六本木之丘就選豚組食堂；入鹿 TOKYO 需在 19:40 前點餐，排隊時改選其他店。",
+          "arrivalBuffer": 5,
+          "mealLabel": "六本木晚餐"
         },
         {
           "place": "hotel",
@@ -1672,8 +1811,12 @@
           "reservation": {
             "status": "unbooked"
           },
-          "alternatives": [],
-          "note": ""
+          "alternatives": [
+            "asari_shokudo",
+            "menya_oto_kitasenju"
+          ],
+          "note": "",
+          "mealLabel": "北千住午餐"
         },
         {
           "place": "naps_adachi",
@@ -1807,14 +1950,18 @@
           "place": "hoto_fudo",
           "start": "11:45",
           "end": "12:45",
-          "alternatives": [],
-          "note": "",
+          "alternatives": [
+            "koushuya_kawaguchiko",
+            "la_luce_kawaguchiko"
+          ],
+          "note": "選備選時，飯後回河口湖站再搭紅線；紅線出發與回河口湖站搭車的緩衝照原排程。",
           "transport": {
             "from": "fuji_ropeway",
             "depart": "11:20",
             "total": 20,
             "walk": "由纜車區步行回河口湖站前店，約15–20分。"
-          }
+          },
+          "mealLabel": "河口湖站周邊午餐"
         },
         {
           "place": "oishi_park",
@@ -1892,8 +2039,11 @@
           "place": "menya_sho",
           "start": "20:15",
           "end": "21:00",
-          "alternatives": [],
-          "note": "若返程延誤或體力不足，可取消拉麵直接回赤羽；麺屋翔週二晚餐L.O.21:45，仍以店家當日狀況為準。",
+          "alternatives": [
+            "tatsunoya_shinjuku",
+            "musashi_shinjuku"
+          ],
+          "note": "富士回遊到新宿後，再依候位與售完狀況選店。兩間備選都在西新宿小瀧橋通。若回程延誤或體力不足，可直接回赤羽。",
           "transport": {
             "from": "kawaguchiko_station",
             "depart": "17:20",
@@ -1916,7 +2066,8 @@
               "全車指定席，回程已購票。途中在大月留在車上。"
             ],
             "source": "https://www.jreast.co.jp/multi/traininformation/azusa_kaiji/index.html"
-          }
+          },
+          "mealLabel": "西新宿晚餐"
         },
         {
           "place": "hotel",

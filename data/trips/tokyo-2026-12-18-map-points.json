@@ -736,6 +736,55 @@
       "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E8%A5%BF%E5%8C%BA%E3%81%BF%E3%81%AA%E3%81%A8%E3%81%BF%E3%82%89%E3%81%842-2",
       "facility_source": "https://yokohama-landmark.jp/shop/detail.html?act=11142",
       "checked": "2026-12-08"
+    },
+    "butagumi_roppongi": {
+      "name": "豚組食堂 六本木之丘・地址參考點",
+      "lat": 35.661423,
+      "lon": 139.729691,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E5%85%AD%E6%9C%AC%E6%9C%A86-4-1",
+      "checked": "2026-12-08"
+    },
+    "menya_oto_kitasenju": {
+      "name": "麵屋 音 北千住店・地址參考點",
+      "lat": 35.751781,
+      "lon": 139.803925,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B6%B3%E7%AB%8B%E5%8C%BA%E5%8D%83%E4%BD%8F3-60",
+      "checked": "2026-12-08"
+    },
+    "asari_shokudo": {
+      "name": "あさり食堂 北千住・地址參考點",
+      "lat": 35.748024,
+      "lon": 139.803741,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B6%B3%E7%AB%8B%E5%8C%BA%E5%8D%83%E4%BD%8F1-34-8",
+      "checked": "2026-12-08"
+    },
+    "koushuya_kawaguchiko": {
+      "name": "牛炸排 甲州家・地址參考點",
+      "lat": 35.500301,
+      "lon": 138.767715,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A53753-1",
+      "checked": "2026-12-08"
+    },
+    "la_luce_kawaguchiko": {
+      "name": "La Luce 河口湖・地址參考點",
+      "lat": 35.494839,
+      "lon": 138.766953,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A53317",
+      "checked": "2026-12-08"
+    },
+    "tatsunoya_shinjuku": {
+      "name": "龍の家 新宿小瀧橋通店・地址參考點",
+      "lat": 35.695961,
+      "lon": 139.698364,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%A5%BF%E6%96%B0%E5%AE%BF7-4-5",
+      "checked": "2026-12-08"
+    },
+    "musashi_shinjuku": {
+      "name": "創始 麵屋武藏 新宿總本店・地址參考點",
+      "lat": 35.695362,
+      "lon": 139.698593,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%A5%BF%E6%96%B0%E5%AE%BF7-2-6",
+      "checked": "2026-12-08"
     }
   }
 }

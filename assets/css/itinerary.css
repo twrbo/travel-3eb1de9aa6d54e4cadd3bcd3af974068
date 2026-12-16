@@ -99,10 +99,10 @@
 .itinerary-trip .dayhead h2 { margin: 0 0 4px; }
 .itinerary-trip .day-reason { margin-bottom: 12px; color: var(--soft); }
 .itinerary-trip .day-reason:empty { display: none; }
-.itinerary-trip :is(.day-stay, .note-list, .reservation-highlights) {
+.itinerary-trip :is(.note-list, .reservation-highlights) {
   padding-inline-start: 1.5em; color: var(--soft);
 }
-.itinerary-trip :is(.day-stay, .reservation-highlights) {
+.itinerary-trip .reservation-highlights {
   padding: 10px 14px 10px 30px; border-inline-start: 2px solid var(--gold);
   border-radius: 4px; background: #241e16; color: #f8dfb4;
 }
@@ -112,6 +112,14 @@
   border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
 }
 .itinerary-trip :is(.card, .daily-map) { padding: 16px; margin: 0 0 12px; }
+.itinerary-trip .day-start { border-color: #36515a; background: #14242a; }
+.itinerary-trip .day-start h3 { font-size: 14px; color: var(--soft); }
+.itinerary-trip .day-start-route { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.itinerary-trip .day-start-route :is(time, strong) { font-size: 22px; font-weight: 750; color: var(--text); }
+.itinerary-trip .day-start time { font-variant-numeric: tabular-nums; }
+.itinerary-trip .day-start-route a { min-width: 0; padding-block: 10px; color: var(--soft); overflow-wrap: anywhere; }
+.itinerary-trip .day-start :is(.day-start-flight, .day-start-notes) { margin-block: 4px; color: var(--soft); }
+.itinerary-trip .day-start-notes { padding-inline-start: 1.5em; }
 .itinerary-trip .overview-section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
 .itinerary-trip .overview-section-heading .section-title { margin-top: 0; }
 .itinerary-trip .overview-section-heading > span { color: var(--muted); font-size: 12px; }
@@ -178,6 +186,15 @@
 .itinerary-trip .place-navigation:hover { background: #2a4735; }
 .itinerary-trip .place-navigation .ui-icon { width: 21px; height: 21px; }
 .itinerary-trip .activity-content h3 { display: flex; align-items: flex-start; gap: 8px; margin: 6px 0; }
+.itinerary-trip .place-title-row { display: flex; align-items: center; gap: 4px; }
+.itinerary-trip .place-title-row h3 { min-width: 0; overflow-wrap: anywhere; }
+.itinerary-trip .place-info-toggle {
+  display: grid; place-items: center; flex: 0 0 44px; min-height: 44px;
+  padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--muted);
+}
+.itinerary-trip .place-info-toggle:hover { background: var(--panel2); color: var(--text); }
+.itinerary-trip .place-info-toggle[aria-expanded="true"] .ui-icon { transform: rotate(180deg); }
+.itinerary-trip .place-info { overflow-wrap: anywhere; }
 .itinerary-trip .place-title-link { color: inherit; text-decoration: none; }
 .itinerary-trip .activity-number {
   display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
@@ -308,6 +325,7 @@
 .itinerary-trip .walking-step { padding: 3px 0 7px 16px; color: var(--soft); font-size: 13px; }
 
 .itinerary-trip .meal-heading { margin: 12px 16px 4px; color: var(--food); font-size: 14px; }
+.itinerary-trip .meal-section > .reservation-highlights { margin: 8px 16px; }
 .itinerary-trip .meal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr)); }
 .itinerary-trip .meal-grid .meal + .meal { border-inline-start: 1px solid var(--line); }
 .itinerary-trip .meal-controls { display: none; }
@@ -331,6 +349,8 @@
 }
 .itinerary-trip .meal-reservation dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
 .itinerary-trip .meal-reservation .note-list { margin: 0 10px 10px; }
+.itinerary-trip .gmail-confirmation { margin-block: 6px; font-size: 13px; overflow-wrap: anywhere; }
+.itinerary-trip .meal-reservation > .gmail-confirmation { margin-inline: 10px; }
 
 .itinerary-trip .daily-map { margin: 16px 0 0; }
 .itinerary-trip .daily-map h3 { margin: 0 0 8px; }
@@ -382,6 +402,42 @@
 }
 .itinerary-trip .reservation-time { white-space: nowrap; color: var(--muted); font-size: 12px; }
 .itinerary-trip .overview-reservations .reservation-badge { font-size: 12px; }
+.itinerary-trip .restaurant-day { margin-block: 0 14px; }
+.itinerary-trip .restaurant-day h3 {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px;
+  margin-block-end: 6px; padding-inline: 2px;
+}
+.itinerary-trip .restaurant-day h3 span { color: var(--muted); font-size: 13px; font-weight: 400; }
+.itinerary-trip :is(.restaurant-list, .restaurant-empty) {
+  margin: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+}
+.itinerary-trip :is(.restaurant-list, .restaurant-choices) { list-style: none; padding: 0; }
+.itinerary-trip .restaurant-meal {
+  display: grid; grid-template-columns: 4.5em minmax(0, 1fr); align-items: start;
+  column-gap: 8px; padding: 4px 12px;
+}
+.itinerary-trip .restaurant-meal + .restaurant-meal { border-top: 1px solid var(--line); }
+.itinerary-trip .restaurant-choices { margin: 0; }
+.itinerary-trip .restaurant-choices > li + li { border-top: 1px solid var(--line); }
+.itinerary-trip .restaurant-choices button {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start;
+  gap: 6px; width: 100%; min-height: 44px; padding: 7px 4px;
+  border: 0; border-radius: 6px; background: transparent; color: var(--text);
+  text-align: start; overflow-wrap: anywhere;
+}
+.itinerary-trip .restaurant-choices button:hover { background: var(--panel2); }
+.itinerary-trip :is(.restaurant-time, .restaurant-details) { display: grid; gap: 1px; }
+.itinerary-trip .restaurant-time { padding-block-start: 7px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.itinerary-trip .restaurant-time b { font-size: 14px; color: var(--food); }
+.itinerary-trip .restaurant-name strong { font-size: 16px; }
+.itinerary-trip .restaurant-choices li + li .restaurant-name strong { font-size: 14px; }
+.itinerary-trip :is(.restaurant-role, .restaurant-name .reservation-badge) { font-size: 12px; white-space: nowrap; }
+.itinerary-trip .restaurant-role { margin-inline-end: 8px; color: var(--muted); }
+.itinerary-trip .restaurant-name .reservation-badge { margin-inline-start: 8px; }
+.itinerary-trip :is(.restaurant-cuisine, .restaurant-dish) { color: var(--soft); }
+.itinerary-trip :is(.restaurant-arrow, .restaurant-empty) { color: var(--muted); }
+.itinerary-trip .restaurant-arrow { align-self: center; font-size: 20px; line-height: 1; }
+.itinerary-trip .restaurant-empty { padding: 10px 12px; }
 .itinerary-trip .overview-notices .place-details { margin-top: 0; }
 .itinerary-trip .overview-notices .place-details:only-child { border-top: 0; }
 .itinerary-trip .plan-extras { margin: 10px 0; overflow: hidden; padding: 0 14px 0; color: var(--soft); }

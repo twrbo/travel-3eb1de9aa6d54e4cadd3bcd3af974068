@@ -174,6 +174,14 @@
       "english": "Kamiyacho",
       "nameSource": "https://www.tokyometro.jp/station/kamiyacho/index.html"
     },
+    "H08": {
+      "name": "日比谷",
+      "local": "日比谷",
+      "line": "H",
+      "english": "Hibiya",
+      "nameSource": "https://www.tokyometro.jp/station/hibiya/index.html",
+      "nameChecked": "2026-12-09"
+    },
     "JK38": {
       "name": "赤羽",
       "local": "赤羽",
@@ -963,13 +971,23 @@
       "name": "綾瀨站",
       "local": "綾瀬駅",
       "line": "KS_BUS_SHINKOIWA",
+      "displayCode": "巴士",
       "nameSource": "https://www.city.adachi.tokyo.jp/kotsu/machi/kotsu/noriba.html",
       "nameChecked": "2026-12-08"
+    },
+    "shinko51_katsushika_police": {
+      "name": "葛飾警察署",
+      "local": "葛飾警察署",
+      "line": "KS_BUS_SHINKOIWA",
+      "displayCode": "巴士",
+      "nameSource": "https://transfer-cloud.navitime.biz/keiseibus-group/courses?busstop=00020425",
+      "nameChecked": "2026-12-09"
     },
     "shinko51_shibue": {
       "name": "澀江公園",
       "local": "渋江公園",
       "line": "KS_BUS_SHINKOIWA",
+      "displayCode": "巴士",
       "nameSource": "https://transfer-cloud.navitime.biz/keiseibus-group/courses?busstop=00020389",
       "nameChecked": "2026-12-08"
     }
@@ -2656,6 +2674,45 @@
     },
     {
       "from": "tempura_miya_ueno",
+      "to": "onitsuka_tiger_parcoya_ueno",
+      "total": 9,
+      "mode": "walking",
+      "walk": "從上野 Marui 旁的天ぷら宮沿中央通往御徒町，走到上野廣小路路口旁的 PARCO_ya 1F。含路口與入店約 9 分。",
+      "sources": {
+        "天ぷら宮上野站前店位置": "https://tabelog.com/tokyo/A1311/A131101/13284827/",
+        "PARCO_ya 周邊地圖": "https://parcoya-ueno.parco.jp/info/?gcd=access"
+      }
+    },
+    {
+      "from": "onitsuka_tiger_parcoya_ueno",
+      "to": "dome_snow_tree",
+      "total": 26,
+      "walkMinutes": 17,
+      "mode": "transit",
+      "approach": [
+        "從 PARCO_ya 1F 步行約 1 分到上野御徒町站 A6 入口，含進站走至月台預留約 5 分。"
+      ],
+      "legs": [
+        {
+          "line": "E",
+          "fromStation": "E09",
+          "toStation": "E07",
+          "direction": "往飯田橋、都廳前方向",
+          "minutes": 3,
+          "wait": 6
+        }
+      ],
+      "arrivalWalk": [
+        "由春日站前往 Central Park 草坪廣場，含出站與場內步行預留約 12 分；循現場燈樹指標。"
+      ],
+      "sources": {
+        "PARCO_ya 至上野御徒町站 A6": "https://parcoya-ueno.parco.jp/info/?gcd=access",
+        "大江戶線乘車時間": "https://transit.yahoo.co.jp/search/result/上野御徒町-春日(東京都)",
+        "巨蛋城交通": "https://www.tokyo-dome.co.jp/access/index.html"
+      }
+    },
+    {
+      "from": "tempura_miya_ueno",
       "to": "dome_snow_tree",
       "total": 29,
       "walkMinutes": 20,
@@ -3545,6 +3602,86 @@
     },
     {
       "from": "naps_adachi",
+      "to": "itoyokado_yotsugi",
+      "total": 59,
+      "walkMinutes": 23,
+      "mode": "transit",
+      "legs": [
+        {
+          "line": "KS_BUS_SHINKOIWA",
+          "fromStation": "shinko51_ayase",
+          "toStation": "shinko51_katsushika_police",
+          "direction": "新小51 往新小岩站（經堀切菖蒲園）",
+          "minutes": 21,
+          "wait": 15
+        }
+      ],
+      "approach": [
+        "從 NAPS 步行約 20 分到綾瀨站 1 號乘車處，候車預留約 15 分。"
+      ],
+      "arrivalWalk": [
+        "在葛飾警察署下車，走到商場並進館約 3 分。"
+      ],
+      "sources": {
+        "綾瀨站官方巴士乘車處": "https://www.city.adachi.tokyo.jp/kotsu/machi/kotsu/noriba.html",
+        "京成巴士葛飾警察署站": "https://transfer-cloud.navitime.biz/keiseibus-group/courses?busstop=00020425",
+        "商場最近巴士站": "https://ekitan.com/transit/access/poi/bmid-9d47888202860a70e88172db31d7a6cf"
+      }
+    },
+    {
+      "from": "itoyokado_yotsugi",
+      "to": "familymart_yotsugi",
+      "total": 11,
+      "mode": "walking",
+      "walk": "從商場步行往京成四木站，預留約 11 分。全家在改札外。",
+      "source": "https://stores.itoyokado.co.jp/detail/527/"
+    },
+    {
+      "from": "naps_adachi",
+      "to": "familymart_yotsugi",
+      "total": 66,
+      "walkMinutes": 28,
+      "mode": "transit",
+      "legs": [
+        {
+          "line": "KS_BUS_SHINKOIWA",
+          "fromStation": "shinko51_ayase",
+          "toStation": "shinko51_shibue",
+          "direction": "新小51 往新小岩站（經堀切菖蒲園）",
+          "minutes": 23,
+          "wait": 15
+        }
+      ],
+      "approach": [
+        "從 NAPS 步行約 20 分到綾瀨站 1 號乘車處，候車預留約 15 分。"
+      ],
+      "arrivalWalk": [
+        "澀江公園下車後往四木站步行約 8 分，全家在改札外。"
+      ],
+      "sources": {
+        "綾瀨站官方巴士乘車處": "https://www.city.adachi.tokyo.jp/kotsu/machi/kotsu/noriba.html",
+        "京成巴士澀江公園站": "https://transfer-cloud.navitime.biz/keiseibus-group/courses?busstop=00020389",
+        "全家京成四木站店": "https://www.keisei.co.jp/keisei/tetudou/accessj/yotsugi.php"
+      }
+    },
+    {
+      "from": "familymart_yotsugi",
+      "to": "uomasa",
+      "total": 2,
+      "mode": "walking",
+      "walk": "由改札外的全家步行前往魚政，預留約 2 分。",
+      "source": "https://unagi-uomasa.jp/faq/"
+    },
+    {
+      "from": "hotel",
+      "to": "lawson_akabane_hotel",
+      "total": 2,
+      "mode": "walking",
+      "walk": "便利商店與飯店同地址，從飯店入口步行預留約 2 分。",
+      "source": "https://map.yahoo.co.jp/v3/place/KKJeMH2BClY"
+    },
+    {
+      "from": "naps_adachi",
       "to": "uomasa",
       "total": 66,
       "walkMinutes": 28,
@@ -3707,35 +3844,35 @@
     },
     {
       "from": "pacifico_yokohama",
-      "to": "yoko_chen",
-      "total": 12,
+      "to": "yoko_uogashi_minatomirai",
+      "total": 8,
       "mode": "walking",
-      "walk": "從國立大廳走往皇后廣場，再按店家指引到東急廣場 Station Core 地下 1F。",
+      "walk": "從國立大廳沿 Queen Mall 橋到皇后廣場，再下到クイーンズタワーA 1F。",
       "source": "https://www.pacifico.co.jp/access"
     },
     {
-      "from": "yoko_chen",
+      "from": "yoko_uogashi_minatomirai",
       "to": "pacifico_yokohama",
-      "total": 12,
+      "total": 8,
       "mode": "walking",
-      "walk": "從 Station Core 走回 PACIFICO 國立大廳，另預留驗票。",
+      "walk": "從皇后廣場 A 棟 1F 回 2F，沿 Queen Mall 橋返回 PACIFICO 國立大廳；驗票另計。",
       "source": "https://www.pacifico.co.jp/access"
     },
     {
       "from": "shibuya_scramble_square",
-      "to": "shibu_noodle",
+      "to": "shibu_tempura",
       "total": 8,
       "mode": "walking",
-      "walk": "同棟商場內搭電梯或手扶梯下到 B2F。",
-      "source": "https://www.shibuya-scramble-square.com/shops_restaurants/index.html?category=shop"
+      "walk": "在 Scramble Square 搭電梯或手扶梯上 13F 餐飲樓層。",
+      "source": "https://www.shibuya-scramble-square.com/floorguide/"
     },
     {
-      "from": "shibu_noodle",
+      "from": "shibu_tempura",
       "to": "shibuya_109",
-      "total": 9,
+      "total": 10,
       "mode": "walking",
-      "walk": "出 Scramble Square 往澀谷站西側，經八公廣場與道玄坂側前往 SHIBUYA109。",
-      "source": "https://www.shibuya-scramble-square.com/shops_restaurants/index.html?category=shop"
+      "walk": "從 13F 下到澀谷站連通樓層，往西側八公廣場與道玄坂走到 SHIBUYA109。",
+      "source": "https://www.shibuya-scramble-square.com/floorguide/"
     },
     {
       "from": "narita_t2",
@@ -3746,7 +3883,7 @@
       "source": "https://www.narita-airport.jp/ja/shop/shop-search/?areas=ASCI&category=restaurant&terminals=T2"
     },
     {
-      "to": "shin_breizh",
+      "to": "shin_komatsuan",
       "total": 5,
       "mode": "walking",
       "walk": "在同一棟 Times Square 往高島屋 13F。",
@@ -3758,8 +3895,8 @@
       "total": 7,
       "mode": "walking",
       "walk": "從餐飲樓層搭電梯下到 2F JR 口。",
-      "source": "https://www.odakyu-ag.co.jp/minamillumi2026/",
-      "from": "shin_breizh"
+      "source": "https://www.takashimaya.co.jp/shinjuku/christmas/",
+      "from": "shin_komatsuan"
     },
     {
       "to": "daikoku_shinjuku_east",
@@ -3793,6 +3930,157 @@
       ],
       "sources": {
         "JR 新宿站構內圖": "https://www.jreast.co.jp/estation/stations/866.html"
+      }
+    },
+    {
+      "from": "daikoku_okachimachi",
+      "to": "donki_okachimachi",
+      "mode": "walking",
+      "total": 4,
+      "walk": "大國御徒町店沿上野 4 丁目商店街步行到唐吉訶德，含入店約 4 分。",
+      "sources": {
+        "大國御徒町店地址": "https://www.daikokudrug.com/store/620/",
+        "唐吉訶德御徒町店位置": "https://www.donki-global.com/cn/store/shop_detail.php?shop_id=639"
+      }
+    },
+    {
+      "from": "donki_okachimachi",
+      "to": "hotel",
+      "mode": "transit",
+      "total": 35,
+      "walkMinutes": 10,
+      "approach": ["門市到 JR 御徒町站約 2 分，含北口進站到月台共預留 5 分。"],
+      "legs": [{"line": "JK", "fromStation": "JK29", "toStation": "JK38", "direction": "北行往赤羽、浦和或大宮，確認停赤羽", "minutes": 17, "wait": 8}],
+      "arrivalWalk": ["赤羽站西口步行回飯店，含出站約 5 分。"],
+      "arrivalAccess": {"exit": "赤羽西口", "source": "https://www.jreast.co.jp/estation/stations/34.html"},
+      "sources": {
+        "唐吉訶德・門市到御徒町站": "https://www.donki-global.com/cn/store/shop_detail.php?shop_id=639",
+        "JR 御徒町站・12 月土休日北行班表": "https://timetables.jreast.co.jp/2612/timetable/tt0355/0355041.html"
+      }
+    },
+    {
+      "from": "uniqlo_ikebukuro",
+      "to": "sundrug_ikebukuro_sunshine",
+      "mode": "walking",
+      "total": 3,
+      "walk": "沿 Sunshine 60 通由東池袋 1-21-4 走到 1-21-1，含出入店約 3 分。",
+      "sources": {
+        "UNIQLO 池袋 Sunshine 60 通店": "https://map.uniqlo.com/jp/ja/detail/10101450",
+        "SUNDRUG 池袋 Sunshine 通店": "https://sundrug-online.com/blogs/search-store/1158"
+      }
+    },
+    {
+      "from": "sundrug_ikebukuro_sunshine",
+      "to": "ike_kairaku",
+      "mode": "walking",
+      "total": 7,
+      "walk": "沿 Sunshine 60 通往池袋站方向，穿過綠大通往南池袋開樂本店，含路口約 7 分。",
+      "source": "https://kailaku.jp/"
+    },
+    {
+      "from": "ueno_ameyoko",
+      "to": "osdrug_ueno",
+      "mode": "walking",
+      "total": 4,
+      "walk": "從阿美橫町沿商店街往 JR 上野站方向，步行至上野 6-11-5，含人潮預留約 4 分。",
+      "source": "https://ameyokostyle.com/shop/osdrug-uenoten/"
+    },
+    {
+      "from": "osdrug_ueno",
+      "to": "hotel",
+      "mode": "transit",
+      "total": 35,
+      "walkMinutes": 12,
+      "approach": ["沿阿美橫町往 JR 上野站，含進站及走到月台約 7 分。"],
+      "legs": [{"line": "JU", "fromStation": "JU02", "toStation": "JU04", "direction": "搭宇都宮線或高崎線往大宮方向，確認停赤羽", "minutes": 11, "wait": 12}],
+      "arrivalWalk": ["赤羽站西口步行回飯店，含出站約 5 分。"],
+      "arrivalAccess": {"exit": "赤羽西口", "source": "https://www.jreast.co.jp/estation/stations/34.html"},
+      "sources": {
+        "JR 上野站・宇都宮線 12 月土休日班表": "https://timetables.jreast.co.jp/2612/timetable/tt0204/0204081.html",
+        "JR 上野站・高崎線 12 月土休日班表": "https://timetables.jreast.co.jp/2612/timetable/tt0204/0204091.html"
+      }
+    },
+    {
+      "from": "sushi_rikaku",
+      "to": "marunouchi_nakadori",
+      "mode": "transit",
+      "total": 39,
+      "walkMinutes": 28,
+      "approach": ["鮨りかく由東麻布步行至神谷町站，含路口與進站預留約 13 分。"],
+      "legs": [{"line": "H", "fromStation": "H05", "toStation": "H08", "direction": "往銀座、北千住方向", "minutes": 6, "wait": 5}],
+      "arrivalWalk": ["下車後循 B7 丸之內側指標出站，經丸之內二丁目步行至 KITTE；含站內步行約 15 分。"],
+      "arrivalAccess": {"exit": "B7（至 23:00），往丸之內二、三丁目", "source": "https://www.tokyometro.jp/station/hibiya/yardmap/index_print.html"},
+      "notes": ["出發時間依晚餐實際結束順延，表列所需時間為估計。"],
+      "sources": {
+        "鮨りかく・地址": "https://sushi-rikaku-azabu.com/",
+        "日比谷站 B7 開放時間": "https://transit.yahoo.co.jp/station/22951/exit",
+        "神谷町至日比谷乘車時間": "https://transit.yahoo.co.jp/search/result/神谷町-日比谷",
+        "KITTE 丸之內交通": "https://marunouchi.jp-kitte.jp/guide/access.jsp"
+      }
+    },
+    {
+      "from": "azabudai_night_lights",
+      "to": "marunouchi_nakadori",
+      "mode": "transit",
+      "total": 33,
+      "walkMinutes": 22,
+      "approach": ["麻布台中央廣場沿館內指標到直結神谷町站 5 號出入口，走到日比谷線月台共約 7 分。"],
+      "legs": [{"line": "H", "fromStation": "H05", "toStation": "H08", "direction": "往銀座、北千住方向", "minutes": 6, "wait": 5}],
+      "arrivalWalk": ["下車後循 B7 丸之內側指標出站，經丸之內二丁目步行至 KITTE；含站內步行約 15 分。"],
+      "arrivalAccess": {"exit": "B7（至 23:00），往丸之內二、三丁目", "source": "https://www.tokyometro.jp/station/hibiya/yardmap/index_print.html"},
+      "sources": {
+        "麻布台之丘・神谷町站直結": "https://www.azabudai-hills.com/access/",
+        "日比谷站 B7 開放時間": "https://transit.yahoo.co.jp/station/22951/exit",
+        "神谷町至日比谷乘車時間": "https://transit.yahoo.co.jp/search/result/神谷町-日比谷",
+        "KITTE 丸之內交通": "https://marunouchi.jp-kitte.jp/guide/access.jsp"
+      }
+    },
+    {
+      "from": "marunouchi_nakadori",
+      "to": "gyoko_illumination",
+      "mode": "walking",
+      "total": 10,
+      "walk": "由 KITTE 周邊經丸之內仲通往丸大樓，轉入行幸通地面步道，含路口與人潮約 10 分。",
+      "source": "https://www.marunouchi.com/lp/brightholiday2026/map.pdf"
+    },
+    {
+      "from": "gyoko_illumination",
+      "to": "hotel",
+      "mode": "transit",
+      "total": 40,
+      "walkMinutes": 14,
+      "approach": ["沿行幸通往東京站紅磚站舍，從丸之內中央口進站走到上野東京線月台，約 9 分。"],
+      "legs": [{"line": "JU", "fromStation": "JU01", "toStation": "JU04", "direction": "上野東京線往宇都宮、高崎方向，確認停赤羽，略過上野終止班次", "minutes": 17, "wait": 9}],
+      "arrivalWalk": ["赤羽站西口出站後步行到飯店，約 5 分。"],
+      "arrivalAccess": {"exit": "赤羽西口", "source": "https://www.jreast.co.jp/estation/stations/34.html"},
+      "sources": {
+        "行幸通與東京站丸之內側位置": "https://visit-chiyoda.tokyo/app/spot/detail/304",
+        "JR 東京站構內圖": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "JR 東京站・12 月上野東京線平日班表": "https://timetables.jreast.co.jp/2612/timetable/tt1039/1039160.html"
+      }
+    },
+    {
+      "from": "hotel",
+      "to": "akabane_ticket_pickup",
+      "total": 5,
+      "mode": "walking",
+      "walk": "由飯店走往 JR 赤羽站西口，沿站內通道前往北改札旁的「みどりの窓口」，含找售票機預留約 5 分。",
+      "source": "https://www.jreast.co.jp/estation/stations/34.html"
+    },
+    {
+      "from": "akabane_ticket_pickup",
+      "to": "ichiran_ikebukuro_ekimae",
+      "total": 29,
+      "mode": "transit",
+      "walkMinutes": 12,
+      "approach": ["領完車票後從北改札進站，循埼京線指標走到月台，預留約 4 分。"],
+      "legs": [{"line": "JA", "fromStation": "JA15", "toStation": "JA12", "direction": "往池袋、新宿方向，確認停池袋", "minutes": 9, "wait": 8}],
+      "arrivalAccess": {"exit": "JR 池袋站東口", "source": "https://ichiran.com/shop/tokyo/ikebukuro-station/index.html"},
+      "arrivalWalk": ["循東口出站後步行至一蘭約 2 分；含站內步行與出站共預留約 8 分。"],
+      "sources": {
+        "JR 赤羽構內圖": "https://www.jreast.co.jp/estation/stations/34.html",
+        "JR 赤羽站・12 月平日埼京線往池袋": "https://timetables.jreast.co.jp/2612/timetable/tt0034/0034050.html",
+        "JR 池袋站構內圖": "https://www.jreast.co.jp/estation/stations/108.html"
       }
     }
   ],

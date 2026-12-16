@@ -9,6 +9,10 @@ from trip_routes import clock, time_label, transfers
 TYPES = {'food': '餐廳', 'shop': '購物', 'spot': '景點', 'stay': '住宿', 'other': '一般活動'}
 RESERVATION_LABELS = {'confirmed': '已預訂', 'pending': '等待回覆', 'unbooked': '未預訂'}
 WEEKDAYS = '一二三四五六日'
+ADDRESS_HALFWIDTH = str.maketrans({
+    **{code: code - 0xFEE0 for code in range(0xFF01, 0xFF5F)},
+    '　': ' ', '−': '-', '–': '-', '—': '-', '〜': '~',
+})
 
 
 def weekday(day):
@@ -21,6 +25,13 @@ def short_date(day):
 
 def external(url, label, cls='btn'):
     return f'<a class="{cls}" href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)}</a>' if url else ''
+
+
+def gmail_confirmation(query):
+    if not query:
+        return ''
+    url = 'https://mail.google.com/mail/u/0/#search/' + quote(query, safe='')
+    return external(url, '已核對・Gmail 確認信 ↗', 'btn gmail-confirmation')
 
 
 def icon(name):
@@ -73,7 +84,7 @@ def reservation_disclosure(reservation, day, start):
     return f'''
         <details {attributes}>
           <summary>{badge}<span>預約詳情</span>{icon('chevron')}</summary>
-          <dl>{rows}</dl>{notes(reservation.get('details'), 'note-list')}
+          <dl>{rows}</dl>{notes(reservation.get('details'), 'note-list')}{gmail_confirmation(reservation.get('gmailSearch'))}
         </details>'''
 
 
@@ -82,6 +93,7 @@ class Cards:
         self.places = data['places']
         self.stations = data.get('stations', {})
         self.lines = data.get('lines', {})
+        self.country = country
         self.language = data.get('localLanguage', {'japan': 'ja', 'korea': 'ko'}.get(country, 'und'))
         self.naver = data.get('navigation', 'naver' if country == 'korea' else 'google') == 'naver'
 
@@ -113,15 +125,37 @@ class Cards:
             return e(title)
         return external(self.google_url(place, search=True), title, 'place-title-link')
 
-    def address(self, place):
-        address = place.get('address')
+    def address(self, place, *, full=False):
+        address = (place.get('address') or '').strip()
+        if not full:
+            address = address.translate(ADDRESS_HALFWIDTH).strip()
+            if self.country == 'japan':
+                address = re.sub(
+                    r'^(?:〒\s*[0-9]{3}-[0-9]{4}(?![0-9-])|[0-9]{3}-[0-9]{4}(?=\s|$))\s*', '', address,
+                )
+            elif self.country == 'korea':
+                address = re.sub(r'^(?:\([0-9]{5}\)|[0-9]{5}(?=\s|$))\s*|\s*\([0-9]{5}\)$', '', address)
         if not address:
-            return ''
+            return '<p>地址待確認</p>' if full else ''
         address = e(address)
         return (f'<div class="info-row address-row"><span class="info-label">地址</span>'
                 f'<button class="addr copy-address" type="button" data-address="{address}" '
                 f'aria-label="複製地址：{address}">{address}</button>'
                 '<span class="address-copy-status" role="status"></span></div>')
+
+    def place_info(self, place, info_id, *, show_hours=False):
+        hours = place.get('hours')
+        rows = ''
+        if (hours and place['kind'] != 'stay') or show_hours:
+            rows = ('<div class="info-row"><span class="info-label">營業</span>'
+                    f'<span>{e(hours or "營業／開放時間待確認")}</span></div>')
+        rows += self.address(place)
+        if not rows:
+            return '', ''
+        toggle = (f'<button type="button" class="place-info-toggle" aria-controls="{e(info_id)}" '
+                  f'aria-expanded="true" aria-label="{e(place["name"])}的地點資訊" hidden>'
+                  f'{icon("chevron")}</button>')
+        return toggle, f'<div class="store-info place-info" id="{e(info_id)}">{rows}</div>'
 
     def place_navigation(self, place):
         url = self.place_url(place)
@@ -292,9 +326,10 @@ class Cards:
               </div>
             </details>'''
 
-    def activity(self, key, item, label, day, anchor='', alternative=False, route=''):
+    def activity(self, key, item, label, day, anchor, *, candidate=None, route=''):
         place = self.places[key]
         kind = place['kind']
+        alternative = bool(candidate)
         classes = 'meal food' if kind == 'food' else f'card itinerary-stop {kind}'
         category = ('備選' if alternative else '主選') if kind == 'food' else TYPES[kind]
         number = icon('home') if kind == 'stay' else e(str(label))
@@ -303,16 +338,17 @@ class Cards:
         reservation = item.get('reservation', {}) if not alternative else {}
         reservation_html = reservation_disclosure(reservation, day, item.get('start'))
         reminders = notes(reservation.get('reminders'), 'reservation-highlights')
+        activity_highlights = notes(item.get('highlights'), 'reservation-highlights') if kind != 'food' else ''
         activity_notes = notes(place.get('note'), 'note note-list')
         if not alternative:
             activity_notes += notes(item.get('note'), 'note note-list')
+            activity_notes += ''.join(external(url, label, 'btn') for label, url in item.get('noteLinks', {}).items())
+            activity_notes += gmail_confirmation(item.get('gmailSearch'))
         local = self.local_name(place)
-        hours = place.get('hours') or ('入住與退房時限待確認' if kind == 'stay' else '營業／開放時間待確認')
+        info_id = f'{anchor}-info' if candidate is None else f'{anchor}-meal-{candidate}-info'
+        toggle, place_info = self.place_info(place, info_id, show_hours=kind != 'stay' and not item.get('operation'))
         recommend = place.get('recommend')
         info = '<div class="store-info">'
-        if kind != 'stay' and (place.get('hours') or not item.get('operation')):
-            info += f'<div class="info-row"><span class="info-label">營業</span><span>{e(hours)}</span></div>'
-        info += self.address(place)
         if recommend and not item.get('operation'):
             recommendation = notes(recommend, 'note-list') if isinstance(recommend, list) else f'<span>{e(recommend)}</span>'
             info += (f'<div class="info-row reco"><span class="info-label">{"推薦" if kind == "food" else "重點"}</span>'
@@ -325,19 +361,19 @@ class Cards:
         title = item.get('operation') or place['name']
         if item.get('operation'):
             local = f'<p class="local-name">{e(place["name"])}</p>' + local
-        anchor_attr = f' id="{anchor}"' if anchor else ''
+        anchor_attr = f' id="{anchor}-meal-{candidate}"' if candidate is not None else f' id="{anchor}"'
         return f'''
             <article{anchor_attr} class="{classes}" data-kind="{kind}" data-place="{e(key)}">
               <div class="activity-content">
                 <div class="place-heading"><div>
                   <div class="time">{time}<span class="badge">{category}</span>{designation}</div>
-                  <h3><span class="activity-number">{number}</span>{self.place_title(place, title)}</h3>{local}
+                  <div class="place-title-row"><h3><span class="activity-number">{number}</span>{self.place_title(place, title)}</h3>{toggle}</div>{local}
                 </div>{self.place_navigation(place)}</div>
-                {reservation_html}{reminders}{notes(place.get('highlights'), 'reservation-highlights')}{activity_notes}{info}
+                {reservation_html}{reminders}{notes(place.get('highlights'), 'reservation-highlights')}{activity_highlights}{activity_notes}{place_info}{info}
               </div>{route}
             </article>'''
 
-    def stay(self, booking):
+    def stay(self, booking, *, full_address=False):
         place = self.places[booking['place']]
         station = f'<p>{e(booking["station"])}</p>' if booking.get('station') else ''
         times = []
@@ -350,7 +386,8 @@ class Cards:
         if not time_note and not (booking.get('checkInTime') or booking.get('checkOutTime')):
             time_note = place.get('hours') or '入住與退房時限待確認'
         phone = f'<p>電話：{e(place.get("phone") or "待確認")}</p>'
-        details = self.address(place) + phone + station + notes(booking.get('notes'), 'note-list')
+        details = self.address(place, full=full_address) + phone + station + notes(booking.get('notes'), 'note-list')
+        details += gmail_confirmation(booking.get('gmailSearch'))
         details_html = disclosure('住宿詳情', details) if details else ''
         return f'''
             <article class="card stay-summary" data-kind="stay">
@@ -378,7 +415,8 @@ def flight(data):
 
     flight_details = [f'飛行 {hours} 小時 {remaining} 分']
     flight_details.extend((f'座位 {data.get("seats") or "資料未提供"}', f'行李 {data.get("baggage") or "資料未提供"}'))
-    flight_details_html = disclosure('航班詳情', notes(flight_details, 'note-list') + notes(data.get('notes'), 'note-list'))
+    flight_details_html = disclosure('航班詳情', notes(flight_details, 'note-list')
+                                     + notes(data.get('notes'), 'note-list') + gmail_confirmation(data.get('gmailSearch')))
     return f'''
         <article class="flight">
           <div class="flight-top">

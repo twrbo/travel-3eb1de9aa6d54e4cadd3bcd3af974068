@@ -1,12 +1,12 @@
 ﻿# 旅程頁共用元件
 
-[2026-12-18 東京行程](../japan/2026-12-18/index.html) 是後續旅程的樣式與操作範例。建置會從同一份活動資料產生每日摘要、活動卡、交通區塊、指定地點索引和地圖編號。頁面共用 `templates/trip.html`、`assets/css/itinerary.css` 與 `assets/js/itinerary.js`。開啟日期面板時自動載入當日地圖，載入失敗可重試。
+[2026-12-18 東京行程](../japan/2026-12-18/index.html) 是後續旅程的版型、樣式與互動基準。新增或遷移旅程時沿用 `templates/trip.html`、`assets/css/itinerary.css` 與 `assets/js/itinerary.js`，以旅程資料帶入內容。建置會從同一份活動資料產生每日摘要、活動卡、交通區塊、指定地點索引和地圖編號。開啟日期面板時自動載入當日地圖，載入失敗可重試。
 
 ## 新增旅程
 
 1. 在 `data/trips.json` 新增目錄項目，填寫唯一的 `id`、`country`、`city`、`startDate`、`endDate`，並用 `data` 指向 `data/trips/` 下的 JSON 檔名。
 2. 在旅程 JSON 定義 `timezone`、`places`、`days`。每日依目錄日期順序列出，每一天有 `date`、`title`、`items`，以 `origin` 指定起點、`ready` 指定可出發時間，需要理由時加 `why`。旅程中段有住宿的日期可用 `showStays` 展開完整住宿資料。
-3. 在 `items` 依實際順序列出 `place`、`start`、`end`。每個 `place` 都指向 `places` 的穩定 ID。活動時間未知可省略。餐廳用 `alternatives` 列備選 ID，指定地點在 `places` 設 `required: true`。用 `operation` 標記入住、領行李或報到等實際操作。已確認預約、班次或演出可加 `appointment: { "label": "…", "time": "…" }`，省略 `time` 時採用活動開始時間。
+3. 在 `items` 依實際順序列出 `place`、`start`、`end`。每個 `place` 都指向 `places` 的穩定 ID。活動時間未知可省略。每日首卡從起點與第一段交通取得預計出發時間，出發前的退房或寄放行李等提醒可放在 `beforeDeparture` 字串陣列。餐廳用 `alternatives` 列備選 ID，指定地點在 `places` 設 `required: true`。用 `operation` 標記入住、領行李或報到等實際操作。已確認預約、班次或演出可加 `appointment: { "label": "…", "time": "…" }`，省略 `time` 時採用活動開始時間。
 4. 有航班或住宿時加入 `flights`、`stays`。航班用含 UTC 偏移的 ISO 8601 起降時間。住宿引用 `places` 中的住宿 ID，地址及電話分別記錄在該地點的 `address`、`phone`；電話缺漏時顯示待確認。入住與退房時間用 `checkInTime`、`checkOutTime`（`HH:MM`），若屬飯店標準時段，以 `timeNote` 說明適用範圍。取消期限等重要住宿資訊放在 `reminders`。總覽直接顯示航班與住宿時間，其他資訊可展開。旅程中段適用的日期也共用這些元件。首末日以 `items` 記錄實際的入住、退房、領行李或機場報到，以 `notices` 記錄必要提醒。
 
 使用者要求隱藏指定地點索引時，可設定 `hideScheduledRequiredPlaces: true`；只有所有 `required` 地點均列為每日主要活動時才隱藏，否則自動顯示。
@@ -37,11 +37,23 @@
 
 `recommend` 可使用字串或條列陣列。購物商場可依逛店順序逐條列出樓層、品牌與購買品項。選逛的購物點可在 `items[]` 設 `optional: true`，並在卡片名稱和備註寫出選逛條件。地圖保留該點標記，主要虛線略過該點。下一個正式活動會顯示依兩個起點計算的交通。
 
-新增景點、餐廳或店家須查核對應分店的 `address`、造訪日期適用的 `hours` 及 `source`。營業時間列出已核實的午休、最後點餐／入場、定休或節日特別時段。商圈與公園可寫適用的開放範圍或具名店家的時段。多個來源用 `sources` 的「連結名稱 → 網址」記錄，來源不一致時在時段文字標註。卡片依序顯示營業、地址、推薦或重點。地址以一般文字樣式呈現，可點按複製。
+活動備註需要附操作文件時，在 `items[].noteLinks` 填寫「連結名稱 → 公開網址」，連結會顯示在該活動的備註下方。
+
+依當天安排而異的提醒放在 `items[].note`；需要醒目提示的時間限制或行李事項可用 `items[].highlights`。餐廳活動的 `highlights` 顯示在候選群組，切換候選仍看得到。只有出門前需要處理的事項放入 `beforeDeparture`。
+
+新增景點、餐廳或店家須查核對應分店的 `address`、造訪日期適用的 `hours` 及 `source`。營業時間列出已核實的午休、最後點餐／入場、定休或節日特別時段。商圈與公園可寫適用的開放範圍或具名店家的時段。多個來源用 `sources` 的「連結名稱 → 網址」記錄，來源不一致時在時段文字標註。每日及指定地點卡片透過名稱旁的箭頭展開 `hours` 和 `address`，地址可點按複製。推薦與重點直接顯示，當日會影響行程的限制可另列在可見的 `highlights` 或 `reservation.reminders`。
 
 「本日查證資料」由當日呈現的地點、餐廳候選及實際採用的交通方案產生，同一網址在同一面板顯示一次。當日額外的來源可放在 `days[].sources`，本日班表可用 `scheduleSource` 記錄。總覽引用航班、住宿及旅程層級的 `sources`，指定地點頁籤引用所列地點的資料。
 
-餐廳預約放在對應日期的 `items[].reservation`。`status` 使用 `confirmed`（已預訂）、`pending`（等待回覆）或 `unbooked`（未預訂）。`partySize`、`channel`、`course` 有確認資料才填。`reminders` 放報到及遲到等直接可見的提醒，`details` 放可展開的費用或取消規則。日期與時段引用活動資料，已預訂會出現在本日固定安排，已預訂與等待回覆都會出現在總覽。`mealLabel` 可為群組標題加上「午餐」等文字，群組時間由 `start`、`end` 產生。
+每個餐廳活動的 `mealLabel` 填「早餐」「早午餐」「午餐」「晚餐」或「點心」，需要地區或情境時使用「午餐｜淺草」格式。群組標題先顯示 `start`、`end` 產生的時間，再顯示 `mealLabel`，例如「12:00–13:30 午餐｜淺草」。主選與備選共用標題，單家餐廳也採用相同格式。
+
+有餐廳活動時，建置會從每日活動與地點資料產生「餐廳」頁籤。每餐顯示開始時間、主選與所有備選，點選可跳到對應的餐廳卡。在餐廳的 `places[].cuisine` 填料理類型或代表餐點短名稱，例如「豚骨拉麵」，顯示在店名後。主選顯示已知預約狀態，菜名優先取用 `items[].reservation.course`，其次取用主選地點的 `recommend`。
+
+餐廳預約放在對應日期的 `items[].reservation`。`status` 使用 `confirmed`（已預訂）、`pending`（等待回覆）或 `unbooked`（未預訂）。`partySize`、`channel`、`course` 有確認資料才填。`reminders` 放報到及遲到等直接可見的提醒，`details` 放可展開的費用或取消規則。日期與時段引用活動資料，已預訂會出現在本日固定安排，已預訂與等待回覆都會出現在總覽。
+
+總覽住宿詳情直接使用含郵遞區號的完整 `address`。其他卡片由同一欄位產生半形、不含郵遞區號的顯示和複製文字。日本郵遞區號放在地址開頭（例如 `〒115-0055`），韓國郵遞區號可用括號放在地址前後（例如 `(03126) 서울특별시 …`）。
+
+已與 Gmail 核對的餐廳預約、航班、住宿及活動票券可設定 `gmailSearch`，放在 `reservation`、航段、住宿或 `items[]`。查詢只使用寄件網域、日期、店家名稱、班次等非私人條件；私人信件的識別碼、取票碼及訂單資料留在 Gmail。
 
 ## 交通如何自動帶入
 

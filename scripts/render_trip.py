@@ -48,6 +48,9 @@ def validate(trip, data):
     for key, place in places.items():
         if not re.fullmatch(r'[a-z0-9_-]+', key) or place['kind'] not in TYPES or not place['name'].strip():
             raise ValueError(f'Invalid place: {key}')
+        if 'cuisine' in place and (place['kind'] != 'food' or not isinstance(place['cuisine'], str)
+                                   or not place['cuisine'].strip()):
+            raise ValueError(f'Invalid restaurant cuisine: {key}')
     stations, lines = data.get('stations', {}), data.get('lines', {})
     for key, station in stations.items():
         if station['line'] not in lines:
@@ -111,6 +114,10 @@ def validate(trip, data):
             raise ValueError(f'Unknown origin: {day["origin"]}')
         for item in day['items']:
             place = places[item['place']]
+            if place['kind'] == 'food' and not re.fullmatch(
+                r'(早餐|早午餐|午餐|晚餐|點心)(?:｜\S.*)?', item.get('mealLabel') or '',
+            ):
+                raise ValueError(f'Missing or invalid meal label: {day["date"]} {item["place"]}')
             for alternative in item.get('alternatives', []):
                 if alternative == item['place'] or places[alternative]['kind'] != 'food' or place['kind'] != 'food':
                     raise ValueError(f'Invalid restaurant candidate: {alternative}')
@@ -172,6 +179,7 @@ def render_day(day, data, cards, planner, flights, stays):
     previous = day.get('origin')
     previous_end = day.get('ready')
     before_optional = None
+    first_transport = None
     items, map_points, jumps, appointments = [], [], [], []
     transport_sources = {}
     map_id = f'map-{panel}'
@@ -203,6 +211,8 @@ def render_day(day, data, cards, planner, flights, stays):
         optional = item.get('optional', False)
         if previous != key and (previous or day.get('originRequired')):
             route = planner.resolve(previous, item, day_date, previous_end, luggage)
+            if first_transport is None and previous == day.get('origin'):
+                first_transport = (route.get('depart'), previous, title, anchor)
             via_optional = before_optional is not None and not optional
             context = '有選逛' if via_optional else ''
             route_html = cards.transport(previous, key, route, transport_sources, context=context)
@@ -221,14 +231,13 @@ def render_day(day, data, cards, planner, flights, stays):
                     <span aria-live="polite" data-meal-count>1 / {count}</span>
                     <button type="button" data-meal-shift="1" aria-label="下一間餐廳">下一間 →</button>
                   </div>'''
-            meal_label = item.get('mealLabel') or (f'{count} 間餐廳' if count > 1 else '')
-            heading = escape(' · '.join(filter(None, (timing(item), meal_label))))
+            heading = escape(f'{timing(item)} {item["mealLabel"]}')
             grid = ''.join(cards.activity(candidate, item, label if not offset else f'{label}-{offset}',
-                                          day_date, alternative=bool(offset))
+                                          day_date, anchor, candidate=offset)
                            for offset, candidate in enumerate(candidates))
             items.append(f'''
               <section id="{anchor}" class="meal-section itinerary-stop" data-kind="food">
-                <h3 class="meal-heading">{heading}</h3>{controls}
+                <h3 class="meal-heading">{heading}</h3>{notes(item.get('highlights'), 'reservation-highlights')}{controls}
                 <div class="meal-grid{' single-meal' if count == 1 else ''}">{grid}</div>
                 {route_html}
               </section>''')
@@ -293,14 +302,38 @@ def render_day(day, data, cards, planner, flights, stays):
     agenda = f'<details class="agenda"><summary>本日行程速覽</summary><ol>{shortcuts}</ol></details>' if shortcuts else ''
     fixed = ('<section class="appointments"><h3>本日固定安排</h3><ul>'
              + ''.join(appointments) + '</ul></section>') if appointments else ''
+    start_card = day_start_card(day, data['days'][0]['date'], cards, flights, first_transport)
     return f'''
       <section class="panel" id="{panel}" data-date="{day['date']}" hidden>
         <div class="dayhead"><h2>{short_date(day_date)}｜{escape(day['title'])}</h2></div>
         <p class="day-reason">{escape(day.get('why', ''))}</p>
-        {fixed}{notes(day.get('notices'), 'day-stay')}{flight_html}{day_stay_html}{agenda}
+        {start_card}{fixed}{flight_html}{day_stay_html}{agenda}
         <div class="itinerary-list">{"".join(items) or '<p>行程待安排</p>'}{departure_html}{unplaced_html}</div>
-        {map_html}{sources}
+        {notes(day.get('notices'), 'note-list')}{map_html}{sources}
       </section>''', map_points
+
+
+def day_start_card(day, first_date, cards, flights, first_transport):
+    depart, origin, destination, anchor = first_transport or (None, None, None, None)
+    departure = f'<time datetime="{escape(depart)}">{escape(depart)}</time>' if depart else '<strong>時間待安排</strong>'
+    route = ''
+    if origin and destination:
+        start = escape(cards.places[origin]['name'])
+        route = f'<a href="#{escape(anchor)}">{start} → {escape(destination)}</a>'
+    flight_note = ''
+    if day['date'] == first_date:
+        outbound = next((segment for segment in flights if segment['departure']['at'][:10] == first_date), None)
+        if outbound:
+            endpoint = outbound['departure']
+            at = datetime.fromisoformat(endpoint['at'])
+            flight_note = (f'<p class="day-start-flight"><time datetime="{escape(endpoint["at"])}">{at:%H:%M}</time> '
+                           f'{escape(endpoint["code"])} 起飛（機場當地時間）</p>')
+    return f'''
+        <section class="card day-start">
+          <h3>本日預計出發</h3>
+          {notes(day.get('beforeDeparture'), 'day-start-notes')}{flight_note}
+          <div class="day-start-route">{departure}{route}</div>
+        </section>'''
 
 
 def map_payload(data, cards, points):
@@ -333,7 +366,7 @@ def map_payload(data, cards, points):
 
 def overview(data, cards, flights, stays):
     flight_html = ''.join(flight(segment) for segment in flights) or '<p>航班資料未提供</p>'
-    stay_html = ''.join(cards.stay(booking) for booking in stays) or '<p>住宿資料未提供</p>'
+    stay_html = ''.join(cards.stay(booking, full_address=True) for booking in stays) or '<p>住宿資料未提供</p>'
     summaries, reservation_rows = [], []
     for day in data['days']:
         when = date.fromisoformat(day['date'])
@@ -412,6 +445,70 @@ def overview(data, cards, flights, stays):
       </section>'''
 
 
+def restaurant_overview(data, cards):
+    days = []
+    for day in data['days']:
+        when = date.fromisoformat(day['date'])
+        panel = panel_id(day['date'])
+        meals = []
+        for index, item in enumerate(day['items'], start=1):
+            key = item['place']
+            place = cards.places[key]
+            if place['kind'] != 'food':
+                continue
+            meal = item['mealLabel'].partition('｜')[0]
+            start = item.get('start') or '時間待安排'
+            reservation = item.get('reservation', {})
+            status = reservation.get('status')
+            badge = (f'<span class="reservation-badge">{RESERVATION_LABELS[status]}</span>'
+                     if status else '')
+            course = reservation.get('course')
+            recommendation = place.get('recommend')
+            if isinstance(recommendation, list):
+                recommendation = '、'.join(recommendation)
+            dish = course or recommendation
+            dish_label = '已選' if course else '推薦'
+            dish_html = (f'<span class="restaurant-dish">{dish_label}｜{escape(dish)}</span>'
+                         if dish else '')
+            alternatives = item.get('alternatives', [])
+            choices = []
+            for candidate, place_id in enumerate([key, *alternatives]):
+                restaurant = cards.places[place_id]
+                cuisine = restaurant.get('cuisine')
+                cuisine_html = f'<span class="restaurant-cuisine">・{escape(cuisine)}</span>' if cuisine else ''
+                label = f'備選 {candidate}' if candidate else '主選'
+                role = f'<small class="restaurant-role">{label}</small>' if alternatives else ''
+                details = '' if candidate else dish_html
+                reservation_badge = '' if candidate else badge
+                choice_status = '' if candidate else (status or '')
+                choices.append(f'''
+                  <li><button type="button" data-open-day="{panel}" data-stop="{panel}-stop-{index}-meal-{candidate}"
+                              data-reservation="{choice_status}">
+                    <span class="restaurant-details">
+                      <span class="restaurant-name">{role}<span><strong>{escape(restaurant['name'])}</strong>{cuisine_html}</span>{reservation_badge}</span>
+                      {details}
+                    </span>
+                    <span class="restaurant-arrow" aria-hidden="true">›</span>
+                  </button></li>''')
+            meals.append(f'''
+              <li class="restaurant-meal">
+                <span class="restaurant-time"><b>{escape(meal)}</b><span>{escape(start)}</span></span>
+                <ol class="restaurant-choices">{"".join(choices)}</ol>
+              </li>''')
+        rows = (f'<ul class="restaurant-list">{"".join(meals)}</ul>' if meals
+                else '<p class="restaurant-empty">本日無用餐安排資料</p>')
+        days.append(f'''
+          <section class="restaurant-day">
+            <h3><time datetime="{when}">{short_date(when)}</time><span>{escape(day['title'])}</span></h3>
+            {rows}
+          </section>''')
+    return f'''
+      <section class="panel" id="restaurants" hidden>
+        <h2 class="section-title">餐廳</h2>
+        {"".join(days)}
+      </section>'''
+
+
 def required_places(data, cards):
     schedule = {}
     for day in data['days']:
@@ -425,11 +522,13 @@ def required_places(data, cards):
         date_links = ''.join(f'<button type="button" class="btn" data-open-day="{panel_id(when)}" '
                              f'data-stop="{panel_id(when)}-stop-{index}">{short_date(date.fromisoformat(when))}</button>'
                              for when, index in schedule.get(key, [])) or '<span>尚未排入日程</span>'
+        toggle, place_info = cards.place_info(place, f'places-{key}-info')
         items.append(f'''
           <article class="card"><div class="place-heading"><div>
-            <h3>{cards.place_title(place)}</h3>{cards.local_name(place)}</div>{cards.place_navigation(place)}</div>
+            <div class="place-title-row"><h3>{cards.place_title(place)}</h3>{toggle}</div>
+            {cards.local_name(place)}</div>{cards.place_navigation(place)}</div>
             <div class="actions">{date_links}</div>
-            {cards.address(place)}
+            {place_info}
           </article>''')
     sources = render_sources((('地點與營業時間', source_links(places)),))
     return ('<section class="panel" id="places" hidden><h2 class="section-title">指定地點</h2>'
@@ -448,6 +547,9 @@ def render_trip(trip):
     scheduled_keys = {item['place'] for day in data['days'] for item in day['items']}
     show_required_places = not (data.get('hideScheduledRequiredPlaces') and required_keys and required_keys <= scheduled_keys)
     tabs = [('overview', '總覽')]
+    has_restaurants = any(cards.places[key]['kind'] == 'food' for key in scheduled_keys)
+    if has_restaurants:
+        tabs.append(('restaurants', '餐廳'))
     options = []
     for day in data['days']:
         key = panel_id(day['date'])
@@ -468,6 +570,7 @@ def render_trip(trip):
     values = {
         'TITLE': title, 'DATES': date_range, 'NAV': NAV_PLACEHOLDER, 'TABS': tab_html, 'OPTIONS': '\n'.join(options),
         'OVERVIEW': overview(data, cards, flights, stays), 'DAYS': '\n'.join(rendered_days),
+        'RESTAURANTS': restaurant_overview(data, cards) if has_restaurants else '',
         'PLACES': required_places(data, cards) if show_required_places else '', 'FOOTER': footer, 'PAYLOAD': map_payload(data, cards, map_entries),
     }
     html = re.sub(r'\{\{([A-Z]+)\}\}', lambda match: values[match[1]], template('trip.html'))

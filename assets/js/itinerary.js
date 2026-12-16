@@ -68,7 +68,7 @@
   document.querySelectorAll('[data-open-day]').forEach(button => {
     button.addEventListener('click', () => open(button.dataset.openDay, button.dataset.stop));
   });
-  document.querySelectorAll('.agenda a, .appointments a').forEach(link => {
+  document.querySelectorAll('.day-start a, .agenda a, .appointments a').forEach(link => {
     link.addEventListener('click', event => {
       event.preventDefault();
       open(active, link.hash.slice(1));
@@ -120,6 +120,17 @@
   });
   search.querySelector('.search-close').addEventListener('click', () => search.close());
   searchInput.addEventListener('input', updateSearch);
+
+  document.querySelectorAll('.place-info-toggle').forEach(button => {
+    const info = document.getElementById(button.getAttribute('aria-controls'));
+    info.hidden = true;
+    button.setAttribute('aria-expanded', 'false');
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      info.hidden = !info.hidden;
+      button.setAttribute('aria-expanded', String(!info.hidden));
+    });
+  });
 
   function copyAddress(button) {
     const row = button.parentElement;

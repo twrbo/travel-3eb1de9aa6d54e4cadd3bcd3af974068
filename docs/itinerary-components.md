@@ -35,6 +35,8 @@
 
 `kind` 可用 `food`、`shop`、`spot`、`stay`、`other`。地點可加 `local`、`address`、`hours`、`recommend`、`highlights`、`note` 及 `source`，完整內容可查看 [東京旅程資料](../data/trips/tokyo-2026-12-18.json)。
 
+各類活動卡的地點名稱都可開啟旅程設定的地圖服務。地點有指定 `navigationUrl` 時使用該連結。缺少可用位置或明確設定 `navigation: false` 時，名稱顯示為文字。
+
 `recommend` 可使用字串或條列陣列。購物商場可依逛店順序逐條列出樓層、品牌與購買品項。選逛的購物點可在 `items[]` 設 `optional: true`，並在卡片名稱和備註寫出選逛條件。地圖保留該點標記，主要虛線略過該點。下一個正式活動會顯示依兩個起點計算的交通。
 
 活動備註需要附操作文件時，在 `items[].noteLinks` 填寫「連結名稱 → 公開網址」，連結會顯示在該活動的備註下方。

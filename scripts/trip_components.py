@@ -121,9 +121,8 @@ class Cards:
 
     def place_title(self, place, title=None):
         title = title or place['name']
-        if self.naver or place['kind'] not in ('food', 'spot') or place.get('navigation') is False:
-            return e(title)
-        return external(self.google_url(place, search=True), title, 'place-title-link')
+        url = self.place_url(place, search=True)
+        return external(url, title, 'place-title-link') if url else e(title)
 
     def address(self, place, *, full=False):
         address = (place.get('address') or '').strip()
@@ -391,7 +390,7 @@ class Cards:
         details_html = disclosure('住宿詳情', details) if details else ''
         return f'''
             <article class="card stay-summary" data-kind="stay">
-              <div class="place-heading"><div><h3>{icon('home')} {e(place['name'])}</h3>{self.local_name(place)}</div>{self.place_navigation(place)}</div>
+              <div class="place-heading"><div><h3>{icon('home')} {self.place_title(place)}</h3>{self.local_name(place)}</div>{self.place_navigation(place)}</div>
               <dl class="stay-times">{"".join(times)}</dl>
               {f'<p class="stay-time-note">{e(time_note)}</p>' if time_note else ''}
               {notes(booking.get('reminders'), 'reservation-highlights')}{details_html}

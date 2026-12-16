@@ -823,14 +823,15 @@
       "name": "龜之子束子西尾商店 本店",
       "local": "亀の子束子西尾商店 本店",
       "address": "東京都北区滝野川6-14-8",
-      "hours": "第 2、4 個週六 10:00–17:00，依 2026/10/03 本店公告。12/26 為第 4 個週六，年末臨休依店家公告。",
-      "recommend": "看經典「亀の子束子1号」、白いたわし、木の葉型「亀の子スポンジ Do」與直營店限定小物。",
+      "hours": "12/25（五）10:00–14:00，為年內最後一天；12/26 起年末休業。",
+      "recommend": "找「亀の子束子PRO 鉄器洗い（大）」及「白いたわし サイザル麻」；現貨未確認。",
       "required": true,
       "source": "https://www.kamenoko-tawashi.co.jp/about/directshops",
       "sources": {
-        "本店第 2、4 個週六營業公告": "https://www.kamenoko-tawashi.co.jp/shopinfo/14558",
-        "亀の子束子・產品一覽": "https://www.kamenoko-tawashi.co.jp/lineup",
-        "本店最新公告": "https://www.kamenoko-tawashi.co.jp/archive"
+        "12/25 提早打烊公告": "https://www.kamenoko-tawashi.co.jp/shopinfo/14820",
+        "12/26 起年末休業": "https://www.kamenoko-tawashi.co.jp/shopinfo/14810",
+        "PRO 鐵器刷（大）": "https://shop.kamenoko-tawashi.co.jp/c/kamenokotawashi-pro/kamenokotawashi-PRO-ironl",
+        "白色劍麻刷（小）": "https://shop.kamenoko-tawashi.co.jp/c/white-tawashi/white-ss"
       }
     },
     "hands_shinjuku": {
@@ -2291,43 +2292,79 @@
     },
     {
       "date": "2026-12-25",
-      "title": "澀谷購物・麻布台",
-      "why": "從赤羽直達澀谷，先到車站東側的三光白衣，再集中逛澀谷購物地點。下午前往麻布台之丘，赴 17:00 晚餐預約。",
+      "title": "板橋本店・澀谷購物・麻布台",
+      "why": "龜之子本店 12/26 起休業，改在赤羽前往澀谷途中到板橋採買。接著逛三光白衣及澀谷，下午前往麻布台之丘，17:00 晚餐預約不變。",
       "items": [
         {
-          "place": "sanko_shibuya",
-          "start": "10:50",
-          "end": "11:15",
-          "note": "預留 25 分鐘；接續前往 Hikarie，步行時間預留 10 分鐘。",
+          "place": "kamenoko_honten",
+          "start": "10:05",
+          "end": "10:20",
+          "arrivalBuffer": 2,
+          "note": "10:00 開門；先找 PRO 鐵器洗い（大）與白いたわし（サイザル麻），現貨未確認。為接 10:38 列車，建議 10:20 離店。",
           "transport": {
             "from": "hotel",
-            "depart": "10:00",
-            "total": 45,
-            "walkMinutes": 15,
+            "depart": "09:40",
+            "total": 23,
+            "walkMinutes": 16,
             "legs": [
               {
                 "line": "JA",
                 "fromStation": "JA15",
+                "toStation": "JA13",
+                "direction": "埼京線往新宿，赤羽 09:47 → 板橋 09:52",
+                "minutes": 5,
+                "wait": 2
+              }
+            ],
+            "approach": [
+              "從飯店步行到 JR 赤羽站埼京線月台，預留 5 分。"
+            ],
+            "arrivalAccess": {
+              "exit": "板橋站東口（滝野川口）",
+              "source": "https://www.kamenoko-tawashi.co.jp/about/directshops"
+            },
+            "arrivalWalk": [
+              "出站後沿商店街走到本店；地面約 8 分，另留出站約 3 分。"
+            ],
+            "sources": {
+              "JR 東日本 09:47 赤羽 → 板橋": "https://timetables.jreast.co.jp/2612/train/150/153781.html",
+              "本店交通": "https://www.kamenoko-tawashi.co.jp/about/directshops"
+            }
+          }
+        },
+        {
+          "place": "sanko_shibuya",
+          "start": "11:05",
+          "end": "11:15",
+          "note": "只查尚缺品項，11:15 離店，步行約 10 分到 Hikarie。若錯過板橋 10:38，可搭 10:56 → 11:10；為保留 11:30 Hikarie，三光白衣視時間略過。",
+          "transport": {
+            "from": "kamenoko_honten",
+            "depart": "10:20",
+            "total": 42,
+            "walkMinutes": 21,
+            "legs": [
+              {
+                "line": "JA",
+                "fromStation": "JA13",
                 "toStation": "JA10",
-                "direction": "埼京線往新宿、澀谷方向；確認列車停靠澀谷",
-                "minutes": 23,
+                "direction": "埼京線快速往新木場，板橋 10:38 → 澀谷 10:52",
+                "minutes": 14,
                 "wait": 7
               }
             ],
             "approach": [
-              "飯店步行至赤羽站並進站，約 5 分"
+              "從本店走回 JR 板橋站東口，含進站約 11 分。"
             ],
             "arrivalWalk": [
-              "從 JR 澀谷站前往東出口，再步行至店家；含站內步行預留約 10 分"
-            ],
-            "notes": [
-              "時間為估計，並非已確認列車班次。"
+              "循 JR 澀谷站東出口前往三光白衣，含出站步行預留 10 分。"
             ],
             "sources": {
-              "JR 赤羽站時刻表": "https://timetables.jreast.co.jp/timetable/list0034.html",
+              "JR 東日本 10:38 板橋 → 澀谷": "https://timetables.jreast.co.jp/2612/train/060/060411.html",
+              "JR 東日本備用 10:56 板橋 → 澀谷": "https://timetables.jreast.co.jp/2612/train/060/060421.html",
               "三光白衣澀谷店交通": "https://www.sanko-hakui.co.jp/store"
             }
-          }
+          },
+          "arrivalBuffer": 2
         },
         {
           "place": "hikarie_shinqs",
@@ -2420,7 +2457,7 @@
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "麻布台聖誕市集、17:00 鮨りかく",
+      "summary": "板橋龜之子、澀谷購物、17:00 鮨りかく",
       "notices": [
         "麻布台市集最後一天，排隊太長就先看中央廣場。16:25 離開市集，預留時間到鮨りかく附近，再於預約時間前一刻到店。",
         "晚餐結束時間未知；惠比壽不是回赤羽的直線動線，保留為候選，不承諾可看到晚間燈飾。",
@@ -2431,19 +2468,44 @@
     {
       "date": "2026-12-26",
       "showDepartureAtEnd": true,
-      "title": "板橋本店・上野散步・返台",
-      "why": "退房後寄放行李，先去板橋本店，再到上野公園散步，經不忍池走到上野廣小路用午餐，餐後逛阿美橫町。14:00 離開上野，回赤羽取行李後去成田。",
+      "title": "上野散步・返台",
+      "why": "退房寄放行李後從赤羽直接前往上野公園，經不忍池去上野廣小路用午餐，餐後逛阿美橫町。14:00 離開上野，回赤羽取行李後去成田。",
       "items": [
-        {
-          "place": "kamenoko_honten",
-          "start": "10:30",
-          "end": "11:10"
-        },
         {
           "place": "ueno_park",
           "start": "12:05",
           "end": "12:25",
-          "arrivalBuffer": 0
+          "arrivalBuffer": 0,
+          "transport": {
+            "from": "hotel",
+            "depart": "11:20",
+            "total": 42,
+            "walkMinutes": 24,
+            "legs": [
+              {
+                "line": "JU",
+                "fromStation": "JU04",
+                "toStation": "JU02",
+                "direction": "宇都宮線／高崎線往上野，確認列車停靠上野",
+                "minutes": 11,
+                "wait": 7
+              }
+            ],
+            "approach": [
+              "由飯店步行至 JR 赤羽站，含進站約 7 分。"
+            ],
+            "arrivalAccess": {
+              "exit": "公園口",
+              "source": "https://www.kensetsu.metro.tokyo.lg.jp/jimusho/toubuk/ueno/access"
+            },
+            "arrivalWalk": [
+              "出公園口後經上野公園步行至不忍池，約 17 分。"
+            ],
+            "sources": {
+              "JR 赤羽站週六班表": "https://timetables.jreast.co.jp/2612/timetable/tt0034/0034031.html",
+              "上野公園交通": "https://www.kensetsu.metro.tokyo.lg.jp/jimusho/toubuk/ueno/access"
+            }
+          }
         },
         {
           "place": "sakura_yoshoku",

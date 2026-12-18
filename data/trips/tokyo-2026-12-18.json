@@ -969,8 +969,7 @@
       "recommend": "天然とんこつラーメン（經典豚骨拉麵）。可加半熟鹽味蛋（半熟塩ゆでたまご）或半份加麵（半替玉）。",
       "source": "https://ichiran.com/shop/tokyo/ikebukuro-station/index.html",
       "sources": {
-        "一蘭・臨時休業公告": "https://ichiran.com/shop/maintenance.html",
-        "赤羽備案・自家製麵 伊藤": "https://www.niboshi-ito.com/shop.html"
+        "一蘭・臨時休業公告": "https://ichiran.com/shop/maintenance.html"
       }
     },
     "sanko_shinjuku": {
@@ -1747,13 +1746,30 @@
       "sources": {
         "UP Noodle TOKYO・Tabelog 3.42（12/08）": "https://tabelog.com/tokyo/A1303/A130301/13260834/"
       }
+    },
+    "ito_akabane": {
+      "name": "自家製麵 伊藤 赤羽店",
+      "local": "自家製麺 伊藤 赤羽店",
+      "kind": "food",
+      "cuisine": "煮干拉麵",
+      "address": "東京都北区赤羽1-2-4",
+      "hours": "週五 11:00–24:00；Tabelog 列最後點餐 23:00。食材售完可能提早打烊。",
+      "highlights": [
+        "入住後可從赤羽站東口步行約 70 公尺、1 分鐘到店，無須再搭車。",
+        "Tabelog 3.74（12/18 核對）；店面小，建議先放行李再去。"
+      ],
+      "recommend": "肉そば（叉燒煮干拉麵）",
+      "source": "https://www.niboshi-ito.com/shop.html",
+      "sources": {
+        "伊藤赤羽店・評分、東口步行與最後點餐": "https://tabelog.com/tokyo/A1323/A132305/13090799/"
+      }
     }
   },
   "days": [
     {
       "date": "2026-12-18",
       "title": "抵達東京・赤羽入住與取票・池袋晚餐",
-      "why": "入住赤羽並放好行李後，步行到 JR 赤羽站領富士回遊去回程車票，再搭車去池袋吃一蘭；有時間再去西口看燈飾。",
+      "why": "入住赤羽後可先放行李，再就近去伊藤吃拉麵；若想照原計畫逛池袋，則可選一蘭與西口燈飾。富士回遊車票仍可依原計畫在赤羽領取。",
       "items": [
         {
           "place": "hotel",
@@ -1762,7 +1778,7 @@
           "alternatives": [],
           "note": [
             "成田入境與領行李預留至約 19:45，再搭車到飯店。",
-            "先辦理入住、放好行李，帶原付款信用卡和手機到赤羽站領票後再去池袋用餐。"
+            "先辦理入住、放好行李；若當晚要取富士回遊車票，帶原付款信用卡和手機去 JR 赤羽站。晚餐可就近選伊藤赤羽店。"
           ],
           "transport": {
             "from": "narita_t1",
@@ -1833,11 +1849,14 @@
           "place": "ichiran_ikebukuro_ekimae",
           "start": "22:30",
           "end": "23:05",
-          "mealLabel": "晚餐｜池袋",
+          "mealLabel": "晚餐｜池袋／赤羽",
           "note": [
             "點餐時在「秘伝のたれ」欄填 3 倍。",
             "用餐時段含排隊估計。若入境或入住較晚，依當晚排隊和回程列車調整。",
-            "若 22:00 後才辦完入住或已累，留赤羽用餐、略過池袋燈飾。自家製麵 伊藤赤羽店週五 11:00–24:00，現金、售完提前關。"
+            "想留在飯店附近，就改選「自家製麵 伊藤 赤羽店」；從赤羽站東口走約 70 公尺、1 分鐘。選這間就不用搭車去池袋，池袋燈飾也可跳過。"
+          ],
+          "alternatives": [
+            "ito_akabane"
           ]
         },
         {
@@ -1861,7 +1880,7 @@
         "入境與領行李預留至約 19:45。",
         "搭機當天台灣時間 12:25 前抵達桃園 T1 為目標；酷航櫃台 13:25 截止。抵達日本後，Skyliner 依出關時間再選班次。"
       ],
-      "summary": "成田抵達、放行李後吃一蘭池袋站前店"
+      "summary": "赤羽入住・晚餐可就近吃伊藤拉麵"
     },
     {
       "date": "2026-12-19",
@@ -3248,6 +3267,13 @@
       "lon": 139.69931,
       "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%A1%9C%E4%B8%98%E7%94%BA29-5",
       "checked": "2026-12-16"
+    },
+    "ito_akabane": {
+      "name": "自家製麺 伊藤 赤羽店・地址參考點",
+      "lat": 35.778221,
+      "lon": 139.721466,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8C%97%E5%8C%BA%E8%B5%A4%E7%BE%BD1-2-4",
+      "checked": "2026-12-18"
     }
   },
   "stations": {

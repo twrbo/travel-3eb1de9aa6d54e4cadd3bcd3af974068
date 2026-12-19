@@ -768,7 +768,7 @@
         "4F 必逛：PROPORTION BODY DRESSING（魚尾裙、針織）、LILLIAN CARAT（洋裝、裙裝）、RANDA（芭蕾鞋、低跟鞋）。推薦：MISCH MASCH（日常上衣、外套）、WILLSELECTION（約會洋裝）。",
         "1F 必逛：LILY BROWN（設計款洋裝、針織、裙裝）。",
         "B1 必逛：MERCURYDUO（洋裝、長裙）、DIANA（跟鞋、平底鞋、短靴）。推薦：CHARLES & KEITH（鞋包）。",
-        "B2 必逛：LE TALON（平底鞋、低跟鞋）。",
+        "B2 同品牌分店另有 LE TALON；本次二選一已排池袋店和 LUMINE 2・2F 的 GRISE，不必再加逛 B2。",
         "3F 推薦：dazzlin（洋裝、裙裝）、ORiental TRaffic（平底鞋、跟鞋）。可逛：VIS（通勤上衣）。",
         "2F 推薦：MAJESTIC LEGON（裙裝、針織）。可逛：Heather（日常上衣、裙裝）。"
       ],
@@ -1763,6 +1763,32 @@
       "sources": {
         "伊藤赤羽店・評分、東口步行與最後點餐": "https://tabelog.com/tokyo/A1323/A132305/13090799/"
       }
+    },
+    "le_talon_ikebukuro": {
+      "kind": "shop",
+      "name": "LE TALON｜池袋 LUMINE 2F",
+      "local": "LE TALON ルミネ池袋店",
+      "address": "東京都豊島区西池袋1-11-1 ルミネ池袋 2F",
+      "hours": "週日 11:00–21:00。",
+      "recommend": "與 12/23 新宿 GRISE 二選一，現場試鞋；不必兩間都逛。",
+      "source": "https://www.lumine.ne.jp/ikebukuro/floorguide/detail/?scd=000455",
+      "sources": {
+        "池袋 LUMINE・JR 南改札入口": "https://www.lumine.ne.jp/ikebukuro/access/index.html",
+        "使用者提供的 Google 地圖": "https://maps.app.goo.gl/mwxBoE2QL582hzyQ7?g_st=il"
+      }
+    },
+    "le_talon_grise_shinjuku": {
+      "kind": "shop",
+      "name": "LE TALON GRISE｜新宿 LUMINE 2・2F",
+      "local": "LE TALON GRISE ルミネ新宿店",
+      "address": "東京都新宿区新宿3-38-2 ルミネ2 2F",
+      "hours": "週三 11:00–21:00。",
+      "recommend": "池袋沒逛才看這間；不是 LUMINE EST B2 那家 LE TALON。",
+      "source": "https://www.lumine.ne.jp/shinjuku/floorguide/detail/index_scd-000209.html",
+      "sources": {
+        "LUMINE 2 交通": "https://www.lumine.ne.jp/shinjuku/access/",
+        "使用者提供的 Google 地圖": "https://maps.app.goo.gl/uSmn2sPt414aPLC17?g_st=il"
+      }
     }
   },
   "days": [
@@ -2111,11 +2137,52 @@
           "arrivalBuffer": 5
         },
         {
+          "place": "le_talon_ikebukuro",
+          "start": "14:15",
+          "end": "14:25",
+          "optional": true,
+          "arrivalBuffer": 0,
+          "note": "池袋午餐後的可選站。若午餐等太久、要先回赤羽放貨，或想在新宿試鞋，直接略過。",
+          "transport": {
+            "from": "ike_kairaku",
+            "total": 10,
+            "mode": "walking",
+            "walk": "從東口側午餐地點回池袋站，往 JR 南改札旁的 LUMINE 入口，上 2F。商場內換樓層含在估時。",
+            "source": "https://www.lumine.ne.jp/ikebukuro/access/index.html"
+          }
+        },
+        {
           "place": "cosme_tokyo",
-          "start": "14:50",
+          "start": "15:00",
           "end": "15:25",
           "alternatives": [],
-          "note": ""
+          "note": "略過池袋試鞋可照原本約 14:50 抵達。",
+          "transport": {
+            "from": "le_talon_ikebukuro",
+            "total": 31,
+            "walkMinutes": 11,
+            "mode": "transit",
+            "legs": [
+              {
+                "line": "JY",
+                "fromStation": "JY13",
+                "toStation": "JY19",
+                "direction": "經新宿往原宿、澀谷",
+                "minutes": 15,
+                "wait": 5
+              }
+            ],
+            "approach": [
+              "從 LUMINE 2F 下到 JR 池袋南改札並進站至山手線月台，估約 6 分。"
+            ],
+            "arrivalWalk": [
+              "原宿站步行到 @cosme TOKYO，估約 5 分。"
+            ],
+            "sources": {
+              "池袋 LUMINE 南改札入口": "https://www.lumine.ne.jp/ikebukuro/access/index.html",
+              "JR 東京近郊路線": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf"
+            }
+          }
         },
         {
           "place": "takeshita_street",
@@ -2220,7 +2287,8 @@
       "notices": [
         "池袋買到大箱或購物超過約 2 kg，午餐後先回赤羽放貨；縮短原宿停留，優先保留表參道與六本木。",
         "12/20 是東京 Midtown 泡泡演出最後一天。六本木之丘市集 21:00 結束，晚餐排在市集和櫸坂後。",
-        "遇雨先縮短竹下通或戶外市集，優先室內購物與 Midtown；泡泡特效 12/20 最後一天，依場方當天公告。"
+        "遇雨先縮短竹下通或戶外市集，優先室內購物與 Midtown；泡泡特效 12/20 最後一天，依場方當天公告。",
+        "試鞋二選一：12/20 池袋 LUMINE 2F 或 12/23 新宿 LUMINE 2・2F 的 GRISE。沒空就直接略過。"
       ]
     },
     {
@@ -2617,9 +2685,32 @@
           "arrivalBuffer": 4
         },
         {
-          "place": "lumine_2",
+          "place": "le_talon_grise_shinjuku",
           "start": "18:35",
-          "end": "19:25"
+          "end": "18:45",
+          "optional": true,
+          "arrivalBuffer": 0,
+          "note": "就在原定 LUMINE 2 的 2F，不另跑一棟。已在池袋逛過就跳過。",
+          "transport": {
+            "from": "lumine_1",
+            "total": 5,
+            "mode": "walking",
+            "walk": "從 LUMINE 1 沿 JR 新宿站南口前往 LUMINE 2，入館到 2F。",
+            "source": "https://www.lumine.ne.jp/shinjuku/access/"
+          }
+        },
+        {
+          "place": "lumine_2",
+          "start": "18:47",
+          "end": "19:25",
+          "note": "若略過 GRISE，照原時間 18:35 直接逛 LUMINE 2。",
+          "transport": {
+            "from": "le_talon_grise_shinjuku",
+            "total": 2,
+            "mode": "walking",
+            "walk": "同館 2F 續逛，不用出商場。",
+            "source": "https://www.lumine.ne.jp/shinjuku/floorguide/detail/index_scd-000209.html"
+          }
         },
         {
           "place": "hands_shinjuku",
@@ -3274,6 +3365,20 @@
       "lon": 139.721466,
       "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8C%97%E5%8C%BA%E8%B5%A4%E7%BE%BD1-2-4",
       "checked": "2026-12-18"
+    },
+    "le_talon_ikebukuro": {
+      "name": "ルミネ池袋・地址參考點",
+      "lat": 35.728321,
+      "lon": 139.709702,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=東京都豊島区西池袋1丁目11番1号",
+      "checked": "2026-12-19"
+    },
+    "le_talon_grise_shinjuku": {
+      "name": "ルミネ新宿 ルミネ2・同館 2F",
+      "lat": 35.689422,
+      "lon": 139.701242,
+      "source_url": "https://www.lumine.ne.jp/shinjuku/floorguide/detail/index_scd-000209.html",
+      "checked": "2026-12-19"
     }
   },
   "stations": {

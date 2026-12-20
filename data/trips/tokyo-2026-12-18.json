@@ -1822,6 +1822,32 @@
       "hours": "10:00–21:00（到店前確認）",
       "recommend": "選逛：試穿 GORE-TEX 男鞋，優先 2002RX、1906R GTX、880 GTX；已買到就跳過。庫存與尺寸待確認。",
       "navigationUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%90%E3%83%A9%E3%83%B3%E3%82%B9%20%E6%B8%8B%E8%B0%B7%E3%82%B9%E3%82%AF%E3%83%A9%E3%83%B3%E3%83%96%E3%83%AB%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B72-24-12"
+    },
+    "bic_shinjuku_east": {
+      "name": "Bic Camera 新宿東口店",
+      "local": "ビックカメラ新宿東口店",
+      "kind": "shop",
+      "address": "東京都新宿区新宿3-29-1",
+      "hours": "10:00–22:00；依店家公告。",
+      "recommend": "優先比較 Panasonic 電動牙刷、吹風機、附自動清潔底座的電動刮鬍刀；確認現場價、免稅、折價券、耗材與台灣電壓。美容家電 1F；購物後同棟直接逛 UNIQLO。",
+      "source": "https://www.biccamera.com/bc/i/shop/shoplist/shop116.jsp"
+    },
+    "uniqlo_shinjuku_east": {
+      "name": "UNIQLO 新宿本店",
+      "local": "ユニクロ 新宿本店",
+      "kind": "shop",
+      "address": "東京都新宿区新宿3-29-1（1–3F，與 Bic Camera 同棟）",
+      "hours": "10:00–22:00；依店家公告。",
+      "recommend": "由 Bic Camera 同棟轉往 UNIQLO，挑衣服、試穿及結帳。",
+      "source": "https://map.uniqlo.com/jp/ja/detail/130028"
+    },
+    "ichiran_ikebukuro": {
+      "name": "一蘭 池袋店",
+      "local": "一蘭 池袋店",
+      "kind": "food",
+      "cuisine": "豚骨拉麵",
+      "address": "東京都豊島区東池袋1-39-11",
+      "source": "https://ichiran.com/shop/tokyo/ikebukuro/"
     }
   },
   "days": [
@@ -2125,8 +2151,8 @@
     },
     {
       "date": "2026-12-20",
-      "title": "池袋電器・新宿購物・六本木泡泡秀",
-      "why": "池袋東口採買後搭 JR 埼京線直達新宿，以室內購物避雨；17:55 前收尾，搭大江戶線前往六本木 Midtown，優先看最後一天泡泡秀。",
+      "title": "池袋・新宿東口 Bic Camera / UNIQLO・六本木泡泡秀",
+      "why": "Bic Camera 與 UNIQLO 改至新宿東口同棟，減少移動；時間允許再逛 Alpen 與 LUMINE EST。17:55 前離開新宿，優先保留六本木最後一天泡泡秀；新宿南口購物挪到 12/23。",
       "items": [
         {
           "place": "yodobashi_ikebukuro",
@@ -2135,116 +2161,40 @@
           "note": "預留 1 小時 30 分；先看主要購買品項。"
         },
         {
-          "place": "bic_ikebukuro",
-          "start": "11:15",
-          "end": "12:00",
-          "note": "預留 45 分鐘，再步行到 Sunshine 60 通。"
-        },
-        {
-          "place": "uniqlo_ikebukuro",
-          "start": "12:10",
-          "end": "12:57",
-          "arrivalBuffer": 0
-        },
-        {
-          "place": "sundrug_ikebukuro_sunshine",
-          "start": "13:00",
-          "end": "13:18",
-          "arrivalBuffer": 0,
-          "optional": true,
-          "note": "UNIQLO 試穿或結帳久等時可略過，13:30 照原定時間在池袋東口用餐。"
-        },
-        {
-          "place": "ike_kairaku",
+          "place": "ichiran_ikebukuro",
           "start": "13:30",
           "end": "14:05",
-          "alternatives": [
-            "ike_abc",
-            "ike_ootoya_east"
-          ],
-          "mealLabel": "午餐｜池袋東口",
-          "highlights": [
-            "池袋買到大箱或購物超過約 2 kg，午餐後先回赤羽飯店放貨。縮短原宿停留，優先保留表參道與六本木。"
-          ],
-          "note": "三間都在池袋站東側。開樂需候位時可改走大戶屋，從 SUNDRUG 沿 Sunshine 60 通往車站方向估約 5–7 分。",
-          "arrivalBuffer": 5
+          "mealLabel": "午餐｜池袋",
+          "note": "旅途中回報在一蘭池袋店；時間沿用原預排午餐區間，非實際打卡。"
         },
         {
-          "place": "le_talon_ikebukuro",
-          "start": "14:15",
-          "end": "14:25",
-          "optional": true,
+          "place": "bic_shinjuku_east",
+          "start": "15:15",
+          "end": "16:20",
+          "note": "改至新宿東口店。牙刷、吹風機、電動刮鬍刀及免稅優先；實際抵達時間依現場調整。"
+        },
+        {
+          "place": "uniqlo_shinjuku_east",
+          "start": "16:25",
+          "end": "17:00",
           "arrivalBuffer": 0,
-          "note": "池袋午餐後的可選站。若午餐等太久、要先回赤羽放貨，或想在新宿試鞋，直接略過。",
-          "transport": {
-            "from": "ike_kairaku",
-            "total": 10,
-            "mode": "walking",
-            "walk": "從東口側午餐地點回池袋站，往 JR 南改札旁的 LUMINE 入口，上 2F。商場內換樓層含在估時。",
-            "source": "https://www.lumine.ne.jp/ikebukuro/access/index.html"
-          }
-        },
-        {
-          "place": "lumine_est",
-          "start": "14:55",
-          "end": "15:25",
-          "note": "先逛必逛品牌；防水鞋優先，其他未買齊的服飾可 12/23 晚間回新宿補逛。"
+          "note": "與 Bic Camera 同棟，免出館再搭車。"
         },
         {
           "place": "alpen_shinjuku",
-          "optional": true,
+          "start": "17:10",
+          "end": "17:25",
           "arrivalBuffer": 0,
-          "note": "優先試 Gore-Tex 防水鞋；已買到可跳過。若試穿久等，縮短其他新宿購物。",
-          "start": "15:35",
-          "end": "15:55"
-        },
-        {
-          "place": "lumine_1",
-          "start": "16:15",
-          "end": "16:40",
-          "arrivalBuffer": 4
-        },
-        {
-          "place": "le_talon_grise_shinjuku",
-          "start": "16:50",
-          "end": "16:55",
           "optional": true,
+          "note": "GORE-TEX 防水鞋；若 Bic 或 UNIQLO 花較久，直接跳過。"
+        },
+        {
+          "place": "lumine_est",
+          "start": "17:35",
+          "end": "17:50",
           "arrivalBuffer": 0,
-          "note": "在 LUMINE 2 2F；已逛過池袋分店可跳過。",
-          "transport": {
-            "from": "lumine_1",
-            "total": 5,
-            "mode": "walking",
-            "walk": "從 LUMINE 1 沿 JR 新宿站南口前往 LUMINE 2，入館到 2F。",
-            "source": "https://www.lumine.ne.jp/shinjuku/access/"
-          }
-        },
-        {
-          "place": "lumine_2",
-          "start": "16:57",
-          "end": "17:15",
-          "note": "優先逛重點品牌；選逛 GRISE 同館，不另跑一棟。",
-          "transport": {
-            "from": "le_talon_grise_shinjuku",
-            "total": 2,
-            "mode": "walking",
-            "walk": "同館 2F 續逛，不用出商場。",
-            "source": "https://www.lumine.ne.jp/shinjuku/floorguide/detail/index_scd-000209.html"
-          }
-        },
-        {
-          "place": "nb_newoman",
           "optional": true,
-          "arrivalBuffer": 0,
-          "note": "若尚未買到防水鞋再選逛；已買到可略過。",
-          "start": "17:20",
-          "end": "17:27"
-        },
-        {
-          "place": "hands_shinjuku",
-          "start": "17:40",
-          "end": "17:55",
-          "note": "17:55 前收尾離開新宿；若需較長採買或退稅，12/23 再回來補逛。"
+          "note": "只逛最想買的品牌；時間不足略過，12/23 再選逛。"
         },
         {
           "place": "tokyo_midtown",
@@ -2330,12 +2280,12 @@
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "池袋電器與 UNIQLO、新宿 LUMINE・Hands、六本木泡泡秀",
+      "summary": "池袋午餐、新宿東口同棟購物、六本木泡泡秀",
       "notices": [
-        "池袋買到大箱或購物超過約 2 kg，先回赤羽放貨；縮短新宿購物，優先保留六本木。",
-        "12/20 是 Midtown 泡泡演出最後一天，17:00–23:00；雨雪可能臨時影響演出，依官方現場公告。",
-        "17:55 前離開新宿，未完成的購物移到 12/23 備用時段；晚間視雪況縮短戶外活動並提早回飯店。",
-        "試鞋二選一：池袋 LUMINE 2F 或新宿 LUMINE 2・2F 的 GRISE。防水鞋優先 Alpen 與 NEWoMan；不必重複逛。"
+        "池袋 Bic Camera 與 UNIQLO 改至新宿東口同棟；池袋藥妝與鞋店不再安排於今日後續行程。",
+        "15:15 起為彈性預估；電器或衣服買得較久時，優先跳過 Alpen、LUMINE EST。",
+        "12/20 是 Midtown 泡泡演出最後一天，17:00–23:00；雨雪可能影響演出，以官方現場公告為準。",
+        "17:55 前出發前往六本木（大江戶線新宿 E27 → 六本木 E23）；LUMINE 1、LUMINE 2、Hands 及選逛鞋店移至 12/23。"
       ]
     },
     {
@@ -2749,11 +2699,41 @@
           "arrivalBuffer": 0
         },
         {
+          "place": "lumine_1",
+          "start": "18:35",
+          "end": "18:55",
+          "arrivalBuffer": 5,
+          "note": "由 12/20 移來的補逛時段，重點品牌優先；已買齊可跳過。"
+        },
+        {
+          "place": "lumine_2",
+          "start": "19:05",
+          "end": "19:30",
+          "arrivalBuffer": 5,
+          "note": "由 12/20 移來；同館可順逛 2F LE TALON GRISE。"
+        },
+        {
+          "place": "le_talon_grise_shinjuku",
+          "start": "19:32",
+          "end": "19:35",
+          "arrivalBuffer": 0,
+          "optional": true,
+          "note": "同館選逛，已買到鞋可略過。"
+        },
+        {
+          "place": "nb_newoman",
+          "start": "19:42",
+          "end": "19:50",
+          "arrivalBuffer": 0,
+          "optional": true,
+          "note": "仍缺防水鞋再選逛。"
+        },
+        {
           "place": "hands_shinjuku",
-          "start": "18:30",
+          "start": "20:00",
           "end": "20:30",
-          "note": "12/20 若逛不完新宿，這段作為 LUMINE EST、LUMINE 1/2、NEWoMan、Hands 等補逛時段；已買齊可延長原宿表參道停留。Hands 若辦免稅須先問 5F 櫃台最後受理時間。",
-          "optional": true
+          "arrivalBuffer": 0,
+          "note": "補買生活用品；先向 5F 詢問免稅最後受理時間。若 12/20 沒逛 LUMINE EST，可在此段彈性替換部分商場。"
         },
         {
           "place": "shin_komatsuan",
@@ -2797,10 +2777,10 @@
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "秋葉原、13:00 銀座幸之羽、原宿表參道、新宿備用購物及燈飾",
+      "summary": "秋葉原、13:00 銀座幸之羽、原宿表參道、新宿 LUMINE・Hands 補逛及燈飾",
       "notices": [
         "12:50 到銀座幸之羽，13:00 已預訂。秋葉原 11:50 離開，預留搭車和找店時間。",
-        "12/20 新宿購物若未完成，18:30–20:30 為補逛時段；不需要就延長原宿表參道停留。",
+        "12/20 新宿東口購物後未完成的 LUMINE 1/2、GRISE、NEWoMan、Hands 移至 18:35–20:30；LUMINE EST 若未逛可彈性替換，已買齊就延長原宿表參道停留。",
         "買模型盒可在銀座、原宿或新宿寄物，依當日實際置物櫃空位；Hands 免稅先問最後受理時間。",
         "大國安排在晚餐後；只補漏買品，提重物時直接回赤羽。"
       ]
@@ -3422,6 +3402,41 @@
       "lon": 139.701242,
       "source_url": "https://www.lumine.ne.jp/shinjuku/floorguide/detail/index_scd-000209.html",
       "checked": "2026-12-19"
+    },
+    "bic_shinjuku_east": {
+      "name": "Bic Camera 新宿東口店（同棟參考點）",
+      "lat": 35.69109,
+      "lon": 139.703305,
+      "source_url": "https://www.navitime.co.jp/poi?spot=06074-005178",
+      "checked": "2026-12-20"
+    },
+    "uniqlo_shinjuku_east": {
+      "name": "UNIQLO 新宿本店（同棟參考點）",
+      "lat": 35.69109,
+      "lon": 139.703305,
+      "source_url": "https://www.navitime.co.jp/poi?spot=06074-005178",
+      "checked": "2026-12-20"
+    },
+    "ichiran_ikebukuro": {
+      "name": "一蘭 池袋店",
+      "lat": 35.732554,
+      "lon": 139.714127,
+      "source_url": "https://www.navitime.co.jp/poi?spot=02301-r071416",
+      "checked": "2026-12-20"
+    },
+    "alpen_shinjuku": {
+      "name": "Alpen TOKYO",
+      "lat": 35.693319,
+      "lon": 139.700843,
+      "source_url": "https://www.navitime.co.jp/poi?spot=02022-10147976",
+      "checked": "2026-12-20"
+    },
+    "nb_newoman": {
+      "name": "NEWoMan 新宿（建物參考點）",
+      "lat": 35.688855,
+      "lon": 139.701834,
+      "source_url": "https://www.navitime.co.jp/poi?spot=02301-1400514",
+      "checked": "2026-12-20"
     }
   },
   "stations": {
@@ -3439,5 +3454,222 @@
       "displayCode": "紅線",
       "nameSource": "https://bus.fujikyu.co.jp/fujitour/kawaguchiko/"
     }
-  }
+  },
+  "routes": [
+    {
+      "from": "ichiran_ikebukuro",
+      "to": "bic_shinjuku_east",
+      "total": 32,
+      "mode": "transit",
+      "walkMinutes": 21,
+      "legs": [
+        {
+          "line": "JA",
+          "fromStation": "JA12",
+          "toStation": "JA11",
+          "direction": "往新宿・大崎方向",
+          "minutes": 5,
+          "wait": 6
+        }
+      ],
+      "approach": [
+        "池袋東口步行至 JR 埼京線月台，約 12 分。"
+      ],
+      "arrivalWalk": [
+        "新宿站東口步行至 Bic Camera 新宿東口店，含出站約 9 分。"
+      ],
+      "sources": {
+        "JR 近郊路線圖": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf",
+        "Bic 新宿東口": "https://www.biccamera.com/bc/i/shop/shoplist/shop116.jsp"
+      }
+    },
+    {
+      "to": "ichiran_ikebukuro",
+      "total": 12,
+      "mode": "walking",
+      "walk": "池袋站東口一帶步行至一蘭池袋店，依實際位置估約 10–12 分。",
+      "source": "https://ichiran.com/shop/tokyo/ikebukuro/",
+      "from": "yodobashi_ikebukuro"
+    },
+    {
+      "to": "uniqlo_shinjuku_east",
+      "total": 5,
+      "mode": "walking",
+      "walk": "同棟樓層間移動，含等電扶梯約 5 分。",
+      "source": "https://map.uniqlo.com/jp/ja/detail/130028",
+      "from": "bic_shinjuku_east"
+    },
+    {
+      "to": "alpen_shinjuku",
+      "total": 8,
+      "mode": "walking",
+      "walk": "沿新宿通、靖國通方向步行至 Alpen TOKYO。",
+      "source": "https://store.alpen-group.jp/Form/RealShop/ShopDetail.aspx?rsid=5200",
+      "from": "uniqlo_shinjuku_east"
+    },
+    {
+      "to": "lumine_est",
+      "total": 6,
+      "mode": "walking",
+      "walk": "沿新宿通步行往 JR 新宿站東口，進入 LUMINE EST。",
+      "source": "https://www.lumine.ne.jp/est/access/",
+      "from": "uniqlo_shinjuku_east"
+    },
+    {
+      "to": "lumine_est",
+      "total": 8,
+      "mode": "walking",
+      "walk": "返回 JR 新宿站東口 LUMINE EST。",
+      "source": "https://www.lumine.ne.jp/est/access/",
+      "from": "alpen_shinjuku"
+    },
+    {
+      "from": "lumine_est",
+      "to": "tokyo_midtown",
+      "total": 35,
+      "mode": "transit",
+      "walkMinutes": 21,
+      "legs": [
+        {
+          "line": "E",
+          "fromStation": "E27",
+          "toStation": "E23",
+          "direction": "往代代木・六本木・大門",
+          "minutes": 9,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "由 LUMINE EST 經新宿站南側前往都營大江戶線新宿站（E27）月台，約 14 分。"
+      ],
+      "arrivalWalk": [
+        "六本木站 8 號出口直通 Midtown，前往 Midtown Garden 約 7 分"
+      ],
+      "sources": {
+        "大江戶線新宿站": "https://www.kotsu.metro.tokyo.jp/subway/map/shinjyuku.html",
+        "Midtown 8 號出口": "https://www.tokyo-midtown.com/jp/access/public-transport/"
+      }
+    },
+    {
+      "from": "uniqlo_shinjuku_east",
+      "to": "tokyo_midtown",
+      "total": 38,
+      "mode": "transit",
+      "walkMinutes": 24,
+      "legs": [
+        {
+          "line": "E",
+          "fromStation": "E27",
+          "toStation": "E23",
+          "direction": "往代代木・六本木・大門",
+          "minutes": 9,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "由新宿東口步行至新宿站南側都營大江戶線新宿站（E27）月台，約 17 分。"
+      ],
+      "arrivalWalk": [
+        "六本木站 8 號出口直通 Midtown，前往 Midtown Garden 約 7 分"
+      ],
+      "sources": {
+        "大江戶線新宿站": "https://www.kotsu.metro.tokyo.jp/subway/map/shinjyuku.html",
+        "Midtown 8 號出口": "https://www.tokyo-midtown.com/jp/access/public-transport/"
+      }
+    },
+    {
+      "from": "alpen_shinjuku",
+      "to": "tokyo_midtown",
+      "total": 40,
+      "mode": "transit",
+      "walkMinutes": 26,
+      "legs": [
+        {
+          "line": "E",
+          "fromStation": "E27",
+          "toStation": "E23",
+          "direction": "往代代木・六本木・大門",
+          "minutes": 9,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "由 Alpen 步行至都營大江戶線新宿站（E27）月台，約 19 分。"
+      ],
+      "arrivalWalk": [
+        "六本木站 8 號出口直通 Midtown，前往 Midtown Garden 約 7 分"
+      ],
+      "sources": {
+        "大江戶線新宿站": "https://www.kotsu.metro.tokyo.jp/subway/map/shinjyuku.html",
+        "Midtown 8 號出口": "https://www.tokyo-midtown.com/jp/access/public-transport/"
+      }
+    },
+    {
+      "from": "omotesando",
+      "to": "lumine_1",
+      "total": 37,
+      "mode": "transit",
+      "walkMinutes": 27,
+      "legs": [
+        {
+          "line": "F",
+          "fromStation": "F15",
+          "toStation": "F13",
+          "direction": "往池袋・和光市",
+          "minutes": 5,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "表參道沿街往明治神宮前副都心線月台，含步行入站約 12 分"
+      ],
+      "arrivalWalk": [
+        "新宿三丁目站往 JR 新宿南口 LUMINE 1，含出站約 15 分。"
+      ],
+      "sources": {
+        "明治神宮前站": "https://www.tokyometro.jp/station/meiji-jingumae/index.html",
+        "新宿三丁目站 E8": "https://www.tokyometro.jp/station/shinjuku-sanchome/index.html"
+      }
+    },
+    {
+      "to": "le_talon_grise_shinjuku",
+      "total": 5,
+      "mode": "walking",
+      "walk": "從 LUMINE 1 沿 JR 新宿南口至 LUMINE 2・2F。",
+      "source": "https://www.lumine.ne.jp/shinjuku/access/",
+      "from": "lumine_1"
+    },
+    {
+      "to": "lumine_2",
+      "total": 2,
+      "mode": "walking",
+      "walk": "同館續逛。",
+      "source": "https://www.lumine.ne.jp/shinjuku/access/",
+      "from": "le_talon_grise_shinjuku"
+    },
+    {
+      "to": "le_talon_grise_shinjuku",
+      "total": 2,
+      "mode": "walking",
+      "walk": "同館 2F，利用 LUMINE 2 逛街時間。",
+      "source": "https://www.lumine.ne.jp/shinjuku/access/",
+      "from": "lumine_2"
+    },
+    {
+      "to": "nb_newoman",
+      "total": 5,
+      "mode": "walking",
+      "walk": "從 LUMINE 2 往 NEWoMan。",
+      "source": "https://www.newoman.jp/shinjuku/access/",
+      "from": "le_talon_grise_shinjuku"
+    },
+    {
+      "to": "hands_shinjuku",
+      "total": 10,
+      "mode": "walking",
+      "walk": "從 LUMINE 2 沿南口往高島屋 Times Square。",
+      "source": "https://store.hands.net/shinjuku/",
+      "from": "le_talon_grise_shinjuku"
+    }
+  ]
 }

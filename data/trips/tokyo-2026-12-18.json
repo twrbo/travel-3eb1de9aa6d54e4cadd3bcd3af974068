@@ -1,6 +1,6 @@
 {
   "timezone": "Asia/Tokyo",
-  "checked": "2026-12-09",
+  "checked": "2026-12-21",
   "hideScheduledRequiredPlaces": true,
   "overviewMap": {
     "title": "東京市區位置圖",
@@ -844,7 +844,7 @@
       "recommend": [
         "7F 必逛：Le Dome ÉDIFICE et IÉNA（簡約洋裝、針織）。推薦：TOMORROWLAND（剪裁外套）、PUBLIC TOKYO（設計款上衣）、UNITED TOKYO（剪裁單品）。",
         "8F 推薦：UNITED ARROWS（經典衣飾）。可逛：JOURNAL STANDARD（休閒上衣、外套）。",
-        "4F 必逛：VASIC（日常肩背包、手提包）、ANTEPRIMA（Wirebag、小包）。試穿鞋可順路去 5F 的 COLE HAAN（通勤鞋）與 ABC-MART SPORTS SHIBUYA（休閒鞋、運動鞋）。"
+        "4F 必逛：VASIC（日常肩背包、手提包）、ANTEPRIMA（Wirebag、小包）。5F 可選逛 COLE HAAN（通勤鞋）。"
       ],
       "source": "https://www.shibuya-scramble-square.com/access/",
       "sources": {
@@ -1082,14 +1082,16 @@
       "local": "ヨドバシカメラ マルチメディアAkiba",
       "kind": "shop",
       "address": "〒101-0028 東京都千代田区神田花岡町1-1",
-      "hours": "週一 09:30–22:00；個別櫃位依公告。",
-      "recommend": "6F 看玩具、模型與扭蛋，也可查看相機、3C 及家電。",
-      "note": "地點與秋葉原站相連；預留 35 分鐘，優先看目標樓層。",
+      "hours": "每日 09:30–22:00；個別櫃位依公告。",
+      "recommend": "優先家電、3C、相機；6F 玩具、模型、扭蛋。",
+      "note": "秋葉原站旁，12/23 早上補逛。",
       "source": "https://www.yodobashi.com/ec/store/0018/",
       "sources": {
         "秋葉原店交通": "https://www.yodobashi-akiba.com/information/access_map.html",
-        "6F 扭蛋": "https://www.yodobashi.com/store/100088/"
-      }
+        "6F 扭蛋": "https://www.yodobashi.com/store/100088/",
+        "官方營業時間": "https://global.yodobashi/stores/yodobashi_camera/akiba/"
+      },
+      "required": true
     },
     "radio_kaikan": {
       "name": "秋葉原 Radio 會館",
@@ -1123,7 +1125,7 @@
       "local": "アニメイト秋葉原 1号館",
       "kind": "shop",
       "address": "〒101-0021 東京都千代田区外神田4-3-1",
-      "hours": "週一 10:00–21:00。",
+      "hours": "10:00–21:00；依官方店舖公告。",
       "recommend": "1F–6F 看動漫角色周邊、遊戲及影像商品；實際樓層與庫存依店內公告。",
       "note": "預留 40 分鐘。",
       "source": "https://www.animate.co.jp/shop/akihabara/",
@@ -1776,24 +1778,6 @@
         "使用者提供的 Google 地圖": "https://maps.app.goo.gl/uSmn2sPt414aPLC17?g_st=il"
       }
     },
-    "nb_harajuku": {
-      "kind": "shop",
-      "name": "New Balance 原宿旗艦店",
-      "local": "ニューバランス原宿",
-      "address": "東京都渋谷区神宮前4-32-16",
-      "hours": "11:00–19:00（到店前確認）",
-      "recommend": "選逛：試穿 GORE-TEX 男鞋，優先 2002RX、1906R GTX、880 GTX；已買到就跳過。庫存與尺寸待確認。",
-      "navigationUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%90%E3%83%A9%E3%83%B3%E3%82%B9%E5%8E%9F%E5%AE%BF%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%AE%AE%E5%89%8D4-32-16"
-    },
-    "abc_harajuku": {
-      "kind": "shop",
-      "name": "ABC-MART GRAND STAGE 原宿店",
-      "local": "ABC-MART GRAND STAGE 原宿店",
-      "address": "東京都渋谷区神宮前",
-      "hours": "營業時間待確認",
-      "recommend": "選逛：試穿 GORE-TEX 男鞋，優先 2002RX、1906R GTX、880 GTX；已買到就跳過。庫存與尺寸待確認。",
-      "navigationUrl": "https://www.google.com/maps/search/?api=1&query=ABC-MART%20GRAND%20STAGE%20%E5%8E%9F%E5%AE%BF%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%AE%AE%E5%89%8D"
-    },
     "alpen_shinjuku": {
       "kind": "shop",
       "name": "Alpen TOKYO 新宿旗艦店",
@@ -1803,25 +1787,6 @@
       "recommend": "選逛：試穿 GORE-TEX 男鞋，優先 2002RX、1906R GTX、880 GTX；已買到就跳過。庫存與尺寸待確認。",
       "navigationUrl": "https://www.google.com/maps/search/?api=1&query=Alpen%20TOKYO%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%96%B0%E5%AE%BF3-23-7",
       "source": "https://store.alpen-group.jp/Form/RealShop/ShopDetail.aspx?rsid=5200"
-    },
-    "nb_newoman": {
-      "kind": "shop",
-      "name": "New Balance NEWoMan 新宿店",
-      "local": "ニューバランス NEWoMan 新宿",
-      "address": "東京都新宿区新宿4-1-6 NEWoMan M2F",
-      "hours": "週日 11:00–20:00；週一至週六 11:00–20:30。",
-      "recommend": "選逛：試穿 GORE-TEX 男鞋，優先 2002RX、1906R GTX、880 GTX；已買到就跳過。庫存與尺寸待確認。",
-      "navigationUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%90%E3%83%A9%E3%83%B3%E3%82%B9%20NEWoMan%20%E6%96%B0%E5%AE%BF%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%96%B0%E5%AE%BF4-1-6%20NEWoMan%20M2F",
-      "source": "https://www.newoman.jp/shinjuku/floorguide/detail/?scd=001821"
-    },
-    "nb_shibuya": {
-      "kind": "shop",
-      "name": "New Balance 澀谷 Scramble Square 店",
-      "local": "ニューバランス 渋谷スクランブルスクエア",
-      "address": "東京都渋谷区渋谷2-24-12",
-      "hours": "10:00–21:00（到店前確認）",
-      "recommend": "選逛：試穿 GORE-TEX 男鞋，優先 2002RX、1906R GTX、880 GTX；已買到就跳過。庫存與尺寸待確認。",
-      "navigationUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%90%E3%83%A9%E3%83%B3%E3%82%B9%20%E6%B8%8B%E8%B0%B7%E3%82%B9%E3%82%AF%E3%83%A9%E3%83%B3%E3%83%96%E3%83%AB%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B72-24-12"
     },
     "bic_shinjuku_east": {
       "name": "Bic Camera 新宿東口店",
@@ -1848,6 +1813,60 @@
       "cuisine": "豚骨拉麵",
       "address": "東京都豊島区東池袋1-39-11",
       "source": "https://ichiran.com/shop/tokyo/ikebukuro/"
+    },
+    "aimerfeel_ueno": {
+      "kind": "shop",
+      "name": "aimerfeel 上野 Marui 4F",
+      "local": "エメフィール 上野マルイ店",
+      "address": "東京都台東区上野6-15-1 上野マルイ 4F",
+      "hours": "11:00–20:00；年末異動依商場公告。",
+      "recommend": "逛內衣、內褲與居家服，試穿／採寸依現場服務與排隊狀況；若前一站已買齊即可略過。",
+      "source": "https://www.0101.co.jp/058/shop-guide/shop-detail.html?shop_id=1665",
+      "sources": {
+        "aimerfeel 東京都店舖一覧": "https://shop.aimerfeel.jp/shop-list/store/sPREF13"
+      }
+    },
+    "aimerfeel_shibuya": {
+      "kind": "shop",
+      "name": "aimerfeel PLATINUM｜澀谷109 B1F",
+      "local": "MITSUMARU aimerfeel PLATINUM",
+      "address": "東京都渋谷区道玄坂2-29-1 SHIBUYA109 B1F",
+      "hours": "10:00–21:00；依商場公告。",
+      "recommend": "逛內衣、內褲與居家服，試穿／採寸依現場服務與排隊狀況；若前一站已買齊即可略過。",
+      "source": "https://shibuya109.jp/topics/shops/mitsumaru-aimerfeel-platinum/",
+      "sources": {
+        "aimerfeel 東京都店舖一覧": "https://shop.aimerfeel.jp/shop-list/store/sPREF13"
+      }
+    },
+    "aimerfeel_yokohama": {
+      "kind": "shop",
+      "name": "aimerfeel 橫濱 VIVRE 4F",
+      "local": "エメフィール 横浜ビブレ店",
+      "address": "神奈川県横浜市西区南幸2-15-13 横浜ビブレ 4F",
+      "hours": "平日 11:00–21:00；土日祝 10:00–21:00。",
+      "recommend": "逛內衣、內褲與居家服，試穿／採寸依現場服務與排隊狀況；若前一站已買齊即可略過。",
+      "source": "https://www.vivre-shop.jp/yokohama/shop/238",
+      "sources": {
+        "aimerfeel 神奈川店舖一覧": "https://shop.aimerfeel.jp/shop-list/store/sPREF14"
+      }
+    },
+    "yodobashi_yokohama": {
+      "kind": "shop",
+      "name": "Yodobashi Camera 橫濱",
+      "local": "ヨドバシカメラ マルチメディア横浜",
+      "address": "神奈川県横浜市西区北幸1-2-7",
+      "hours": "09:30–22:00；個別賣場異動依店家公告。",
+      "recommend": "若秋葉原已買齊就跳過；家電、3C、相機、玩具模型。",
+      "source": "https://www.yodobashi.com/ec/store/map/0033/"
+    },
+    "yodobashi_ueno": {
+      "kind": "shop",
+      "name": "Yodobashi Camera 上野",
+      "local": "ヨドバシカメラ マルチメディア上野",
+      "address": "東京都台東区上野4-10-10",
+      "hours": "09:30–22:00；年末異動依店家公告。",
+      "recommend": "最後一天補漏買小件；秋葉原或橫濱買齊就跳過。",
+      "source": "https://www.yodobashi.com/ec/store/0025/"
     }
   },
   "days": [
@@ -2155,12 +2174,6 @@
       "why": "Bic Camera 與 UNIQLO 改至新宿東口同棟，減少移動；時間允許再逛 Alpen 與 LUMINE EST。17:55 前離開新宿，優先保留六本木最後一天泡泡秀；新宿南口購物挪到 12/23。",
       "items": [
         {
-          "place": "yodobashi_ikebukuro",
-          "start": "09:30",
-          "end": "11:00",
-          "note": "預留 1 小時 30 分；先看主要購買品項。"
-        },
-        {
           "place": "ichiran_ikebukuro",
           "start": "13:30",
           "end": "14:05",
@@ -2285,7 +2298,8 @@
         "池袋 Bic Camera 與 UNIQLO 改至新宿東口同棟；池袋藥妝與鞋店不再安排於今日後續行程。",
         "15:15 起為彈性預估；電器或衣服買得較久時，優先跳過 Alpen、LUMINE EST。",
         "12/20 是 Midtown 泡泡演出最後一天，17:00–23:00；雨雪可能影響演出，以官方現場公告為準。",
-        "17:55 前出發前往六本木（大江戶線新宿 E27 → 六本木 E23）；LUMINE 1、LUMINE 2、Hands 及選逛鞋店移至 12/23。"
+        "17:55 前出發前往六本木（大江戶線新宿 E27 → 六本木 E23）；LUMINE 1、LUMINE 2、Hands 及選逛鞋店移至 12/23。",
+        "Yodobashi 池袋當天未逛，移至 12/23 秋葉原補逛。"
       ]
     },
     {
@@ -2621,20 +2635,29 @@
     {
       "date": "2026-12-23",
       "title": "秋葉原・銀座預約・原宿表參道・新宿夜景",
-      "why": "秋葉原搭銀座線前往銀座固定午餐；餐後搭銀座線到表參道，先逛原宿再回表參道看燈飾，晚間由副都心線到新宿補買並用餐、回赤羽。",
+      "why": "早上先逛秋葉原 Yodobashi，再走至 Radio 會館與 animate，11:50 離開往銀座固定午餐。餐後原宿竹下通與表參道，晚間新宿 LUMINE、Hands 補逛及用餐。",
       "items": [
         {
+          "place": "yodobashi_akiba",
+          "start": "09:35",
+          "end": "10:25",
+          "note": "池袋分店尚未逛，改此大型店優先補逛；10:25 離開往電氣街。",
+          "optional": false,
+          "arrivalBuffer": 0
+        },
+        {
           "place": "radio_kaikan",
-          "start": "10:00",
-          "end": "10:50",
+          "start": "10:35",
+          "end": "11:05",
           "note": [
-            "預留 55 分鐘看模型、公仔及收藏店。",
-            "買模型盒可在回程會經過的 JR 新宿站寄物。"
-          ]
+            "集中看模型、公仔及收藏店，預留 30 分。",
+            "買模型盒可在銀座、原宿、新宿寄物。"
+          ],
+          "arrivalBuffer": 0
         },
         {
           "place": "animate_akihabara",
-          "start": "11:00",
+          "start": "11:15",
           "end": "11:50",
           "note": "優先看 1 號館周邊。11:50 離開秋葉原，從北側步行到末廣町搭銀座線，預留時間到銀座幸之羽報到。",
           "arrivalBuffer": 0
@@ -2661,7 +2684,11 @@
             ]
           },
           "alternatives": [],
-          "note": ""
+          "note": "",
+          "departure": {
+            "from": "animate_akihabara",
+            "at": "11:50"
+          }
         },
         {
           "place": "cosme_tokyo",
@@ -2677,18 +2704,6 @@
           "alternatives": [],
           "note": "",
           "arrivalBuffer": 0
-        },
-        {
-          "place": "abc_harajuku",
-          "optional": true,
-          "arrivalBuffer": 0,
-          "note": "利用竹下通與表參道的購物時間選逛，若已買到防水鞋可略過。"
-        },
-        {
-          "place": "nb_harajuku",
-          "optional": true,
-          "arrivalBuffer": 0,
-          "note": "利用同區購物時間選逛，已買到可略過。"
         },
         {
           "place": "omotesando",
@@ -2719,14 +2734,6 @@
           "arrivalBuffer": 0,
           "optional": true,
           "note": "同館選逛，已買到鞋可略過。"
-        },
-        {
-          "place": "nb_newoman",
-          "start": "19:42",
-          "end": "19:50",
-          "arrivalBuffer": 0,
-          "optional": true,
-          "note": "仍缺防水鞋再選逛。"
         },
         {
           "place": "hands_shinjuku",
@@ -2777,26 +2784,44 @@
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "秋葉原、13:00 銀座幸之羽、原宿表參道、新宿 LUMINE・Hands 補逛及燈飾",
+      "summary": "09:35 Yodobashi 秋葉原、13:00 銀座幸之羽、原宿表參道及新宿補逛",
       "notices": [
         "12:50 到銀座幸之羽，13:00 已預訂。秋葉原 11:50 離開，預留搭車和找店時間。",
-        "12/20 新宿東口購物後未完成的 LUMINE 1/2、GRISE、NEWoMan、Hands 移至 18:35–20:30；LUMINE EST 若未逛可彈性替換，已買齊就延長原宿表參道停留。",
+        "12/20 未完成的 LUMINE 1/2、GRISE、Hands 保留；鞋店 ABC-MART 與 New Balance 已逛，後續不再安排。LUMINE EST 若未逛可彈性替換，已買齊就延長原宿表參道停留。",
         "買模型盒可在銀座、原宿或新宿寄物，依當日實際置物櫃空位；Hands 免稅先問最後受理時間。",
-        "大國安排在晚餐後；只補漏買品，提重物時直接回赤羽。"
+        "大國安排在晚餐後；只補漏買品，提重物時直接回赤羽。",
+        "09:35–10:25 優先逛 Yodobashi 秋葉原；若購物拖延，縮短 Radio 會館或 animate，不影響 13:00 已訂午餐。"
       ]
     },
     {
       "date": "2026-12-24",
-      "title": "橫濱・FTISLAND兩場",
-      "why": "上午在港未來活動，13:00 用午餐，14:00 離開紅磚倉庫步行去 PACIFICO；午晚兩場之間只在附近補給。",
+      "title": "橫濱站順路購物・港未來・FTISLAND兩場",
+      "why": "先在橫濱站西口選逛 Yodobashi（缺品才去）及 VIVRE aimerfeel，再搭港未來線到馬車道／港邊。13:00 紅磚倉庫午餐與兩場演唱會固定；商店已買齊就直達港邊。",
       "summary": "13:00 bills 紅磚倉庫店（已預訂）、15:00／19:00 FTISLAND",
       "items": [
         {
-          "place": "minatomirai",
+          "place": "yodobashi_yokohama",
           "start": "10:00",
+          "end": "10:40",
+          "note": "横浜站西口備選，只有秋葉原尚未買齊才逛；已完成就直接前往 VIVRE 或港未來。",
+          "optional": true,
+          "arrivalBuffer": 5
+        },
+        {
+          "place": "aimerfeel_yokohama",
+          "start": "11:00",
+          "end": "11:35",
+          "note": "橫濱站西口順路第一間；已買齊可跳過。11:35 離開往馬車道，13:00 午餐固定。",
+          "optional": true,
+          "arrivalBuffer": 5
+        },
+        {
+          "place": "minatomirai",
+          "start": "12:10",
           "end": "12:35",
           "alternatives": [],
-          "note": "預計 09:55 抵達萬國橋／新港側。午餐前可在港邊散步、拍照或休息，12:35 收尾，步行到紅磚倉庫。"
+          "note": "若兩家都略過，可提早抵達港邊散步；12:35 前收尾前往紅磚倉庫。",
+          "arrivalBuffer": 0
         },
         {
           "place": "bills_yokohama",
@@ -2874,7 +2899,11 @@
         }
       ],
       "origin": "hotel",
-      "ready": null
+      "ready": null,
+      "notices": [
+        "橫濱站購物全部為備選，11:35 須離開往港未來；過時或排隊立即跳過，確保 13:00 已訂午餐、14:30 入場及 15:00 午場演出。",
+        "晚餐維持原安排，兩場之間勿再跨區購物。"
+      ]
     },
     {
       "date": "2026-12-25",
@@ -2961,19 +2990,13 @@
         {
           "place": "shibuya_scramble_square",
           "start": "12:25",
-          "end": "13:10",
-          "note": "優先看 7F IÉNA 和 4F 包款。已在新宿買鞋時，今天以服飾與包款為主。"
-        },
-        {
-          "place": "nb_shibuya",
-          "optional": true,
-          "arrivalBuffer": 0,
-          "note": "利用同區原有購物時間選逛，不延誤後續固定行程；已買到可跳過。時間及交通待現場確認。"
+          "end": "12:55",
+          "note": "優先 7F IÉNA 與 4F 包款，ABC-MART、New Balance 已逛，不再排入。"
         },
         {
           "place": "shibu_hatsukoi",
-          "start": "13:25",
-          "end": "13:55",
+          "start": "13:10",
+          "end": "13:40",
           "alternatives": [
             "shibu_hayashi",
             "shibu_kokuu",
@@ -2990,15 +3013,23 @@
         },
         {
           "place": "shibuya_109",
-          "start": "14:10",
-          "end": "14:45",
-          "note": "先逛 3F、4F 的必逛品牌，再看 2F。ROYAL PARTY 依現行店舖目錄與品牌門市資料列在 5F，商場免稅清單仍列 2F。14:45 離開往麻布台。",
+          "start": "13:50",
+          "end": "14:15",
+          "note": "優先看 3F、4F 的指定品牌，之後到 B1 aimerfeel。若上衣或洋裝要試穿，可在同館兩段購物時間彈性調配；14:45 需離開。",
           "arrivalBuffer": 0,
           "transport": {
             "from": "shibu_hatsukoi",
             "total": 8,
             "walk": "沿道玄坂往澀谷站方向步行到 SHIBUYA109，含過街與入館預留 8 分。"
           }
+        },
+        {
+          "place": "aimerfeel_shibuya",
+          "start": "14:20",
+          "end": "14:45",
+          "note": "同一棟 SHIBUYA109 B1F，免搭車；前一天若已買齊，改延長原商場購物；14:45 固定離開。",
+          "optional": true,
+          "arrivalBuffer": 0
         },
         {
           "place": "azabudai_christmas",
@@ -3081,25 +3112,42 @@
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "板橋龜之子、澀谷購物、17:00 鮨りかく",
+      "summary": "板橋龜之子、澀谷109 aimerfeel、17:00 鮨りかく",
       "notices": [
         "麻布台市集最後一天，排隊太長就先看中央廣場。16:25 離開市集，預留時間到鮨りかく附近，再於預約時間前一刻到店。",
         "晚餐結束時間未知；惠比壽不是回赤羽的直線動線，保留為候選，不承諾可看到晚間燈飾。",
         "晚餐後回麻布台看夜間聖誕樹需回走約 15 分；晚餐結束時間未確認，為彈性選逛。",
         "前往麻布台與用餐前，避免加買大紙箱或大量瓶裝品。",
-        "錯過板橋 10:38 列車，或風扇服前幾天已買齊，就略過三光白衣；保持 Hikarie 與 17:00 鮨りかく。"
+        "錯過板橋 10:38 列車，或風扇服前幾天已買齊，就略過三光白衣；保持 Hikarie 與 17:00 鮨りかく。",
+        "SHIBUYA109 B1F 有 aimerfeel；12/24 若已在橫濱買到，可用同館時段逛其他品牌。14:45 必須離館前往麻布台。"
       ]
     },
     {
       "date": "2026-12-26",
       "showDepartureAtEnd": true,
-      "title": "上野散步・返台",
-      "why": "退房寄放行李後從赤羽直達御徒町，先吃午餐再散步逛街；14:00 離開上野、回赤羽取行李，搭 Skyliner 往成田 T2。",
+      "title": "上野補買・阿美橫町・返台",
+      "why": "退房寄放行李後從赤羽直達上野，站附近兩家商店只補缺品；午餐後散步逛阿美橫町。14:00 離開上野、回赤羽取行李、搭 Skyliner 往成田 T2。",
       "items": [
         {
+          "place": "yodobashi_ueno",
+          "start": "10:00",
+          "end": "10:40",
+          "note": "回國前只補漏買小件；若前兩間已買齊，略過。",
+          "optional": true,
+          "arrivalBuffer": 5
+        },
+        {
+          "place": "aimerfeel_ueno",
+          "start": "11:00",
+          "end": "11:30",
+          "note": "上野 Marui 4F，最後補買；若橫濱或澀谷已買齊，略過並保留散步時間。",
+          "optional": true,
+          "arrivalBuffer": 5
+        },
+        {
           "place": "sakura_yoshoku",
-          "start": "11:30",
-          "end": "12:25",
+          "start": "11:45",
+          "end": "12:40",
           "reservation": {
             "status": "unbooked"
           },
@@ -3107,7 +3155,7 @@
             "ueno_yabu_soba",
             "yoshiike_dining"
           ],
-          "note": "尚未確認訂位。11:30 開門先吃；等候太久就換店，14:00 仍從上野離開。",
+          "note": "尚未確認訂位。若未逛上野兩家商店，11:30 開門即可先吃；等候過久就換店，14:00 仍固定離開上野。",
           "mealLabel": "午餐｜上野・御徒町",
           "arrivalBuffer": 3,
           "transport": {
@@ -3138,19 +3186,20 @@
         },
         {
           "place": "ueno_park",
-          "start": "12:40",
-          "end": "13:00",
+          "start": "12:55",
+          "end": "13:05",
           "arrivalBuffer": 0,
           "transport": {
             "from": "sakura_yoshoku",
             "total": 10,
             "walk": "由上野廣小路向北走到不忍池，約 10 分。"
-          }
+          },
+          "note": "時間緊可縮短散步或直接走向阿美橫町。"
         },
         {
           "place": "ueno_ameyoko",
-          "start": "13:10",
-          "end": "14:00",
+          "start": "13:15",
+          "end": "13:40",
           "note": "二木の菓子等店集中買伴手禮，藥妝僅補漏買小件。14:00 離開上野，回飯店後整理進行李。",
           "arrivalBuffer": 0,
           "transport": {
@@ -3161,8 +3210,8 @@
         },
         {
           "place": "osdrug_ueno",
-          "start": "13:47",
-          "end": "14:00",
+          "start": "13:45",
+          "end": "13:55",
           "arrivalBuffer": 0,
           "optional": true,
           "note": "有缺品才進店。排隊就略過，最晚 14:00 走向 JR 上野站，回赤羽取行李後搭車去成田。"
@@ -3257,16 +3306,18 @@
       "notices": [
         "09:00 退房、寄放行李。",
         "14:00 固定離開上野，15:10 前拿好行李。優先搭日暮里 16:05 Skyliner 63；16:25 的 65 號為備用。",
-        "要辦日本退稅：護照與免稅品放在可查驗的位置，先到成田 T2 本館 3F 做海關確認，再托運。機場晚餐可跳過。"
+        "要辦日本退稅：護照與免稅品放在可查驗的位置，先到成田 T2 本館 3F 做海關確認，再托運。機場晚餐可跳過。",
+        "上野兩站可任選／全略過；若試穿、排隊或購物拖延，縮短公園散步，不得延遲 14:00 離開上野。"
       ],
-      "summary": "御徒町早午餐、14:00 離開上野、16:41 到成田 T2 站"
+      "summary": "Yodobashi／aimerfeel 上野備選、14:00 離開上野、16:41 到成田 T2 站"
     }
   ],
   "routingData": "tokyo-transit.json",
   "coordinates": "tokyo-2026-12-18-map-points.json",
-  "mapChecked": "座標最近補核日 2026-12-09。室內餐廳以航廈、商場或所在街區定位，入口與樓層請看活動卡。",
+  "mapChecked": "座標最近補核日 2026-12-21。室內商店以所在商場定位，入口與樓層請看活動卡。",
   "extras": "tokyo-extras.html",
   "notices": [
+    "購物更新 12/21：ABC-MART、New Balance 已逛，後續移除。Yodobashi 先逛 12/23 秋葉原；aimerfeel 12/24 橫濱、12/25 澀谷109、12/26 上野皆為順路選項，買齊即可跳過。",
     "12/24 FTISLAND 兩場開演 15:00、19:00，入場時間與兩場之間晚餐參考當日。",
     "12/26 保留上野散步與阿美橫町採買，14:00 離開上野，回赤羽領行李。",
     "12/22 富士回遊來回已買，建議 12/19–21 先到 JR 赤羽站領票，向站務確認乘車券起訖與進站方式。",
@@ -3429,13 +3480,6 @@
       "lat": 35.693319,
       "lon": 139.700843,
       "source_url": "https://www.navitime.co.jp/poi?spot=02022-10147976",
-      "checked": "2026-12-20"
-    },
-    "nb_newoman": {
-      "name": "NEWoMan 新宿（建物參考點）",
-      "lat": 35.688855,
-      "lon": 139.701834,
-      "source_url": "https://www.navitime.co.jp/poi?spot=02301-1400514",
       "checked": "2026-12-20"
     }
   },
@@ -3656,20 +3700,316 @@
       "from": "lumine_2"
     },
     {
-      "to": "nb_newoman",
-      "total": 5,
-      "mode": "walking",
-      "walk": "從 LUMINE 2 往 NEWoMan。",
-      "source": "https://www.newoman.jp/shinjuku/access/",
-      "from": "le_talon_grise_shinjuku"
-    },
-    {
       "to": "hands_shinjuku",
       "total": 10,
       "mode": "walking",
       "walk": "從 LUMINE 2 沿南口往高島屋 Times Square。",
       "source": "https://store.hands.net/shinjuku/",
       "from": "le_talon_grise_shinjuku"
+    },
+    {
+      "from": "hotel",
+      "to": "ichiran_ikebukuro",
+      "total": 35,
+      "walkMinutes": 20,
+      "mode": "transit",
+      "approach": [
+        "飯店步行至赤羽站並進站，約 5 分。"
+      ],
+      "legs": [
+        {
+          "line": "JA",
+          "fromStation": "JA15",
+          "toStation": "JA12",
+          "direction": "往池袋、新宿方向，確認停池袋",
+          "minutes": 10,
+          "wait": 5
+        }
+      ],
+      "arrivalWalk": [
+        "池袋站東口出站後步行至一蘭池袋店，預留約 15 分。"
+      ],
+      "sources": {
+        "JR 路線圖": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf",
+        "一蘭店舖": "https://ichiran.com/shop/tokyo/ikebukuro/"
+      }
+    },
+    {
+      "from": "hotel",
+      "to": "yodobashi_akiba",
+      "total": 38,
+      "walkMinutes": 12,
+      "mode": "transit",
+      "legs": [
+        {
+          "line": "JK",
+          "fromStation": "JK38",
+          "toStation": "JK28",
+          "direction": "往東京、品川方向，秋葉原下車",
+          "minutes": 21,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "飯店步行到赤羽站，含進站與月台預留約 7 分。"
+      ],
+      "arrivalWalk": [
+        "秋葉原站昭和通口側出站往 Yodobashi，含出站約 5 分。"
+      ],
+      "sources": {
+        "JR 東京近郊路線": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf",
+        "Yodobashi Akiba 交通": "https://www.yodobashi.com/ec/store/map/0018/"
+      }
+    },
+    {
+      "from": "hotel",
+      "to": "yodobashi_yokohama",
+      "total": 77,
+      "mode": "transit",
+      "walkMinutes": 13,
+      "legs": [
+        {
+          "line": "JS",
+          "fromStation": "JS22",
+          "toStation": "JS13",
+          "direction": "湘南新宿線往逗子／小田原，須停橫濱",
+          "minutes": 55,
+          "wait": 9
+        }
+      ],
+      "approach": [
+        "飯店步行至赤羽站約 5 分。"
+      ],
+      "arrivalWalk": [
+        "橫濱站西口出站，步行至店內（含樓層移動）約 8 分。"
+      ],
+      "sources": {
+        "JR 近郊路線圖": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf",
+        "店家": "https://www.yodobashi.com/ec/store/map/0033/"
+      }
+    },
+    {
+      "from": "hotel",
+      "to": "aimerfeel_yokohama",
+      "total": 81,
+      "mode": "transit",
+      "walkMinutes": 17,
+      "legs": [
+        {
+          "line": "JS",
+          "fromStation": "JS22",
+          "toStation": "JS13",
+          "direction": "湘南新宿線往逗子／小田原，須停橫濱",
+          "minutes": 55,
+          "wait": 9
+        }
+      ],
+      "approach": [
+        "飯店步行至赤羽站約 5 分。"
+      ],
+      "arrivalWalk": [
+        "橫濱站西口出站，步行至店內（含樓層移動）約 12 分。"
+      ],
+      "sources": {
+        "JR 近郊路線圖": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf",
+        "店家": "https://www.vivre-shop.jp/yokohama/shop/238"
+      }
+    },
+    {
+      "from": "yodobashi_yokohama",
+      "to": "aimerfeel_yokohama",
+      "total": 12,
+      "mode": "walking",
+      "walk": "從 Yodobashi 橫濱向西南步行至 VIVRE 4F，含樓層移動預估約 12 分。",
+      "source": "https://www.vivre-shop.jp/yokohama/shop/238"
+    },
+    {
+      "from": "aimerfeel_yokohama",
+      "to": "minatomirai",
+      "total": 33,
+      "mode": "transit",
+      "walkMinutes": 22,
+      "legs": [
+        {
+          "line": "MM",
+          "fromStation": "MM01",
+          "toStation": "MM04",
+          "direction": "往元町・中華街，馬車道下車",
+          "minutes": 6,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "步行回橫濱站，進港未來線月台含轉樓層約 12 分。"
+      ],
+      "arrivalWalk": [
+        "馬車道站出站步行到萬國橋／新港側約 10 分。"
+      ],
+      "sources": {
+        "港未來線": "https://www.mm21railway.co.jp/",
+        "馬車道站": "https://www.mm21railway.co.jp/station/basyamichi/index.html"
+      }
+    },
+    {
+      "from": "yodobashi_yokohama",
+      "to": "minatomirai",
+      "total": 31,
+      "mode": "transit",
+      "walkMinutes": 20,
+      "legs": [
+        {
+          "line": "MM",
+          "fromStation": "MM01",
+          "toStation": "MM04",
+          "direction": "往元町・中華街，馬車道下車",
+          "minutes": 6,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "步行回橫濱站，進港未來線月台含轉樓層約 10 分。"
+      ],
+      "arrivalWalk": [
+        "馬車道站出站步行到萬國橋／新港側約 10 分。"
+      ],
+      "sources": {
+        "港未來線": "https://www.mm21railway.co.jp/",
+        "馬車道站": "https://www.mm21railway.co.jp/station/basyamichi/index.html"
+      }
+    },
+    {
+      "from": "shibuya_109",
+      "to": "aimerfeel_shibuya",
+      "total": 5,
+      "mode": "walking",
+      "walk": "SHIBUYA109 館內搭電梯或手扶梯至 B1F，預估約 5 分。",
+      "source": "https://shibuya109.jp/topics/shops/mitsumaru-aimerfeel-platinum/"
+    },
+    {
+      "walkMinutes": 20,
+      "from": "aimerfeel_shibuya",
+      "to": "azabudai_christmas",
+      "total": 35,
+      "mode": "transit",
+      "approach": [
+        "從 SHIBUYA109 走至 JR 澀谷站山手線月台，含進站約 9 分。"
+      ],
+      "legs": [
+        {
+          "line": "JY",
+          "fromStation": "JY20",
+          "toStation": "JY21",
+          "direction": "山手線內環往品川方向，下一站惠比壽",
+          "minutes": 2,
+          "wait": 4
+        },
+        {
+          "line": "H",
+          "fromStation": "H02",
+          "toStation": "H05",
+          "direction": "往北千住方向，過六本木後在神谷町下車",
+          "minutes": 7,
+          "interchange": [
+            "惠比壽出 JR 改札轉日比谷線，步行約 6 分、候車預留 2 分。"
+          ]
+        }
+      ],
+      "arrivalWalk": [
+        "神谷町站由 5 號出口直通麻布台之丘，依中央廣場指標走約 5 分。"
+      ],
+      "arrivalAccess": {
+        "exit": "神谷町站 5 號出口",
+        "source": "https://www.azabudai-hills.com/access/"
+      },
+      "notes": [
+        "都營巴士渋88 可從澀谷站 59 號乘車處直達麻布台之丘，往新橋站前方向。聖誕節有訂位時間限制，預排使用鐵路。"
+      ],
+      "sources": {
+        "東京 Metro 日比谷線": "https://www.tokyometro.jp/station/line_hibiya/index.html",
+        "都營巴士・澀谷站乘車處": "https://www.kotsu.metro.tokyo.jp/bus/noriba/shibuya.html"
+      }
+    },
+    {
+      "walkMinutes": 12,
+      "from": "hotel",
+      "total": 34,
+      "legs": [
+        {
+          "line": "JK",
+          "fromStation": "JK38",
+          "toStation": "JK30",
+          "direction": "往大船",
+          "minutes": 17,
+          "wait": 5
+        }
+      ],
+      "to": "yodobashi_ueno",
+      "approach": [
+        "飯店步行到赤羽站 · 約 5 分"
+      ],
+      "arrivalWalk": [
+        "上野站出站至店家，預留約 7 分（含樓層移動）。"
+      ],
+      "arrivalAccess": {
+        "exit": "JR 上野站不忍口",
+        "source": "https://media.jreast.co.jp/articles/1015"
+      },
+      "sources": {
+        "店家": "https://www.yodobashi.com/ec/store/0025/"
+      }
+    },
+    {
+      "walkMinutes": 12,
+      "from": "hotel",
+      "total": 34,
+      "legs": [
+        {
+          "line": "JK",
+          "fromStation": "JK38",
+          "toStation": "JK30",
+          "direction": "往大船",
+          "minutes": 17,
+          "wait": 5
+        }
+      ],
+      "to": "aimerfeel_ueno",
+      "approach": [
+        "飯店步行到赤羽站 · 約 5 分"
+      ],
+      "arrivalWalk": [
+        "上野站出站至店家，預留約 7 分（含樓層移動）。"
+      ],
+      "arrivalAccess": {
+        "exit": "JR 上野站不忍口",
+        "source": "https://media.jreast.co.jp/articles/1015"
+      },
+      "sources": {
+        "店家": "https://www.0101.co.jp/058/shop-guide/shop-detail.html?shop_id=1665"
+      }
+    },
+    {
+      "from": "yodobashi_ueno",
+      "to": "aimerfeel_ueno",
+      "total": 8,
+      "mode": "walking",
+      "walk": "兩店均在上野站不忍口一帶，步行到上野 Marui 4F 預估約 8 分。",
+      "source": "https://www.0101.co.jp/058/shop-guide/shop-detail.html?shop_id=1665"
+    },
+    {
+      "from": "aimerfeel_ueno",
+      "to": "sakura_yoshoku",
+      "total": 12,
+      "mode": "walking",
+      "walk": "從上野 Marui 步行往上野御徒町／湯島，含大樓電梯預估約 12 分。",
+      "source": "https://www.yoshoku-sakurai.com/access/"
+    },
+    {
+      "from": "yodobashi_ueno",
+      "to": "sakura_yoshoku",
+      "total": 12,
+      "mode": "walking",
+      "walk": "沿上野中央通往御徒町，含大樓電梯約 12 分。",
+      "source": "https://www.yoshoku-sakurai.com/access/"
     }
   ]
 }

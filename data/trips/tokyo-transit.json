@@ -4239,22 +4239,6 @@
       "source": "https://www.lumine.ne.jp/shinjuku/access/"
     },
     {
-      "from": "lumine_2",
-      "to": "nb_newoman",
-      "total": 4,
-      "mode": "walking",
-      "walk": "從 LUMINE 2 往新南改札旁 NEWoMan，含入館預留約 4 分。",
-      "source": "https://www.newoman.jp/shinjuku/access/"
-    },
-    {
-      "from": "nb_newoman",
-      "to": "hands_shinjuku",
-      "total": 7,
-      "mode": "walking",
-      "walk": "從 NEWoMan 往高島屋 Times Square 採買區，含入館約 7 分。",
-      "source": "https://store.hands.net/shinjuku/"
-    },
-    {
       "from": "hands_shinjuku",
       "to": "tokyo_midtown",
       "total": 33,
@@ -4371,30 +4355,6 @@
       }
     },
     {
-      "from": "takeshita_street",
-      "to": "abc_harajuku",
-      "total": 5,
-      "mode": "walking",
-      "walk": "同一商圈，依竹下通與門店指標步行約 5 分。",
-      "source": "https://www.abc-mart.net/"
-    },
-    {
-      "from": "abc_harajuku",
-      "to": "nb_harajuku",
-      "total": 8,
-      "mode": "walking",
-      "walk": "原宿商圈內步行，含過街約 8 分。",
-      "source": "https://company.newbalance.jp/store"
-    },
-    {
-      "from": "nb_harajuku",
-      "to": "omotesando",
-      "total": 9,
-      "mode": "walking",
-      "walk": "沿原宿商圈往表參道，約 9 分。",
-      "source": "https://www.omotesandohills.com/press_release/pdf/press_release261125.pdf"
-    },
-    {
       "from": "lumine_2",
       "to": "tokyo_midtown",
       "total": 30,
@@ -4412,33 +4372,6 @@
       ],
       "approach": [
         "從 LUMINE 2 往 JR 新宿南口，循都營大江戶線指標走至月台約 9 分"
-      ],
-      "arrivalWalk": [
-        "六本木站 8 號出口直通 Midtown，前往 Midtown Garden 約 7 分"
-      ],
-      "sources": {
-        "大江戶線新宿站": "https://www.kotsu.metro.tokyo.jp/subway/map/shinjyuku.html",
-        "Midtown 8 號出口": "https://www.tokyo-midtown.com/jp/access/public-transport/"
-      }
-    },
-    {
-      "from": "nb_newoman",
-      "to": "tokyo_midtown",
-      "total": 32,
-      "mode": "transit",
-      "walkMinutes": 18,
-      "legs": [
-        {
-          "line": "E",
-          "fromStation": "E27",
-          "toStation": "E23",
-          "direction": "往代代木・六本木・大門",
-          "minutes": 9,
-          "wait": 5
-        }
-      ],
-      "approach": [
-        "從 NEWoMan 往 JR 南口並循大江戶線指標進站約 11 分"
       ],
       "arrivalWalk": [
         "六本木站 8 號出口直通 Midtown，前往 Midtown Garden 約 7 分"

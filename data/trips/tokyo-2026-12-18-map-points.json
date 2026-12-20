@@ -842,6 +842,41 @@
       "lon": 139.698593,
       "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%A5%BF%E6%96%B0%E5%AE%BF7-2-6",
       "checked": "2026-12-08"
+    },
+    "aimerfeel_ueno": {
+      "name": "上野マルイ（aimerfeel 4F）",
+      "lat": 35.71082895,
+      "lon": 139.77580377,
+      "source_url": "https://www.0101.co.jp/058/shop-guide/shop-detail.html?shop_id=1665",
+      "checked": "2026-12-21"
+    },
+    "aimerfeel_shibuya": {
+      "name": "SHIBUYA109（aimerfeel B1F）",
+      "lat": 35.6596,
+      "lon": 139.69876,
+      "source_url": "https://shibuya109.jp/topics/shops/mitsumaru-aimerfeel-platinum/",
+      "checked": "2026-12-21"
+    },
+    "aimerfeel_yokohama": {
+      "name": "横浜ビブレ（aimerfeel 4F）",
+      "lat": 35.464938888888895,
+      "lon": 139.61822777777778,
+      "source_url": "https://mapfan.com/spots/SCQ5Q%2C00I%2C5",
+      "checked": "2026-12-21"
+    },
+    "yodobashi_yokohama": {
+      "name": "ヨドバシカメラ マルチメディア横浜",
+      "lat": 35.46756388888889,
+      "lon": 139.62060555555556,
+      "source_url": "https://mapfan.com/spots/SCQ55%2CESD%2CY",
+      "checked": "2026-12-21"
+    },
+    "yodobashi_ueno": {
+      "name": "ヨドバシカメラ マルチメディア上野",
+      "lat": 35.711165,
+      "lon": 139.774419,
+      "source_url": "https://www.navitime.co.jp/poi?spot=00011-030736251",
+      "checked": "2026-12-21"
     }
   }
 }

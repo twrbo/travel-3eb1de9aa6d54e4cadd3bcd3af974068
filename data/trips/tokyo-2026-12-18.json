@@ -146,10 +146,10 @@
       "local": "JR 赤羽駅",
       "kind": "other",
       "address": "東京都北区赤羽1-1-1",
-      "hours": "指定席售票機的 JR 東日本網路訂票取票時段為 05:00–23:30。",
+      "hours": "指定席售票機えきねっと取票 05:00–23:30；人工綠色窗口 09:30–19:00（JR 東日本官方）。",
       "mapName": "JR赤羽駅 北改札口 みどりの窓口",
       "highlights": [
-        "到北改札旁「みどりの窓口」內的指定席售票機。JR 東日本網路訂票最晚 23:30 取票。"
+        "北改札旁「みどりの窓口」內的指定席售票機，05:00 起可領 JR 東日本網路訂票。"
       ],
       "sources": {
         "JR 赤羽站・指定席售票機取票時間": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=34",
@@ -1084,7 +1084,7 @@
       "address": "〒101-0028 東京都千代田区神田花岡町1-1",
       "hours": "每日 09:30–22:00；個別櫃位依公告。",
       "recommend": "優先家電、3C、相機；6F 玩具、模型、扭蛋。",
-      "note": "秋葉原站旁，12/23 早上補逛。",
+      "note": "秋葉原站旁，12/21 上野尚未買齊再補逛。",
       "source": "https://www.yodobashi.com/ec/store/0018/",
       "sources": {
         "秋葉原店交通": "https://www.yodobashi-akiba.com/information/access_map.html",
@@ -1865,8 +1865,11 @@
       "local": "ヨドバシカメラ マルチメディア上野",
       "address": "東京都台東区上野4-10-10",
       "hours": "09:30–22:00；年末異動依店家公告。",
-      "recommend": "最後一天補漏買小件；秋葉原或橫濱買齊就跳過。",
-      "source": "https://www.yodobashi.com/ec/store/0025/"
+      "recommend": "今日優先補逛家電、3C、相機等；12/26 如仍有漏買再回訪小件。",
+      "source": "https://www.yodobashi.com/ec/store/0025/",
+      "sources": {
+        "官方營業時間": "https://global.yodobashi/stores/yodobashi_camera/ueno/"
+      }
     }
   },
   "days": [
@@ -1943,7 +1946,7 @@
             "機台選「繁體中文」→「領取預訂的車票」→「JR東日本網路訂票系統」。",
             "選信用卡取票，插入兩筆訂單共用的原付款實體信用卡；在預約清單分別選 12/22 去程 3 號和回程 48 號出票，確認去回程各有 2 人。",
             "沒帶原卡，就分別掃兩封確認信的取票 QR 碼，或手動輸入取票代碼。",
-            "若入住太晚或當晚未領到，改在 12/20 白天用 JR 池袋站的指定席售票機領，去回程一起領完。"
+            "12/21 更新：尚未領票，已改排 12/21 早上赤羽站，毋須再依此舊時段。"
           ],
           "noteLinks": {
             "繁中取票操作圖（第 3 頁）": "https://www.jrhokkaido.co.jp/global/pdf/tw-tr-machine.pdf#page=3"
@@ -2299,14 +2302,30 @@
         "15:15 起為彈性預估；電器或衣服買得較久時，優先跳過 Alpen、LUMINE EST。",
         "12/20 是 Midtown 泡泡演出最後一天，17:00–23:00；雨雪可能影響演出，以官方現場公告為準。",
         "17:55 前出發前往六本木（大江戶線新宿 E27 → 六本木 E23）；LUMINE 1、LUMINE 2、Hands 及選逛鞋店移至 12/23。",
-        "Yodobashi 池袋當天未逛，移至 12/23 秋葉原補逛。"
+        "Yodobashi 池袋當天未逛，移至 12/21 上野先補逛，12/23 秋葉原備選。"
       ]
     },
     {
       "date": "2026-12-21",
-      "title": "西新井熊手市・北千住・NAPS・魚政",
-      "why": "足立集中逛西新井、北千住與 NAPS，再由綾瀨搭新小51到渋江公園，步行去魚政；晚餐後回赤羽。",
+      "title": "赤羽取富士回遊票・西新井・NAPS・魚政・上野 Yodobashi",
+      "why": "早上先在 JR 赤羽站領富士回遊來回紙票，再從東口搭巴士到西新井；白天集中足立、北千住、NAPS。魚政晚餐後經四木、淺草到上野 Yodobashi，購物後搭 JR 回赤羽。",
       "items": [
+        {
+          "place": "akabane_ticket_pickup",
+          "start": "07:50",
+          "end": "08:20",
+          "arrivalBuffer": 0,
+          "operation": "JR 赤羽站・領富士回遊來回紙票",
+          "note": [
+            "今日優先領票：12/22 去程富士回遊 3 號（新宿 07:30 → 河口湖 09:28）與回程 48 號（河口湖 17:41 → 新宿 19:48），每筆兩位。",
+            "攜帶原付款實體信用卡、手機內兩筆確認信及取票 QR 碼（建議備妥護照）。機台選繁體中文 → 領取預訂的車票 → JR 東日本網路訂票系統；分別領取去回程。",
+            "確認去程 3 號車 3A／3B、回程 3 號車 4C／4D，並向站務確認乘車券涵蓋區間、赤羽至新宿是否另付及進站方式；未核對勿重複購票。",
+            "取票機 05:00 起可領えきねっと；若機台無法領票，先請站務協助。人工綠色窗口 09:30–19:00，必要時優先處理取票、縮短西新井散步。"
+          ],
+          "noteLinks": {
+            "繁中取票操作圖（第 3 頁）": "https://www.jrhokkaido.co.jp/global/pdf/tw-tr-machine.pdf#page=3"
+          }
+        },
         {
           "place": "nishiarai_daishi",
           "start": "09:30",
@@ -2361,34 +2380,54 @@
           }
         },
         {
+          "place": "yodobashi_ueno",
+          "start": "21:15",
+          "end": "21:50",
+          "optional": true,
+          "arrivalBuffer": 3,
+          "departure": {
+            "from": "uomasa",
+            "at": "20:30"
+          },
+          "note": [
+            "今日先逛 Yodobashi 上野，店家 22:00 打烊；購物優先看仍缺的家電／3C。",
+            "若用餐晚於約 20:40 結束或當晚交通延誤，直接回赤羽，改 12/23 秋葉原旗艦店，不影響隔天早起。"
+          ]
+        },
+        {
           "place": "hotel",
-          "start": "22:00",
+          "start": "22:25",
           "end": "",
           "arrivalBuffer": 0,
           "alternatives": [],
           "highlights": [
-            "魚政用餐後直接回赤羽。隔天 06:35 從飯店出發搭富士回遊。"
-          ]
+            "Yodobashi 上野 21:50 離開，預估 22:25 回赤羽；若跳過購物，魚政後直接返飯店。隔天 06:35 出發搭富士回遊。"
+          ],
+          "departure": {
+            "from": "uomasa",
+            "at": "20:30"
+          }
         },
         {
           "place": "lawson_akabane_hotel",
-          "start": "22:02",
-          "end": "22:12",
+          "start": "22:27",
+          "end": "22:35",
           "arrivalBuffer": 0,
           "departure": {
             "from": "hotel",
-            "at": "22:00"
+            "at": "22:25"
           },
           "note": "和飯店同地址。回到飯店後順手買早餐；若晚餐或回程延後，就依實際抵達時間採買。"
         }
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "西新井熊手市、NAPS 足立、18:30 魚政（已預訂）",
+      "summary": "07:50 赤羽取票、西新井／NAPS、18:30 魚政、上野 Yodobashi",
       "notices": [
+        "富士回遊尚未領票，07:50 到赤羽站北改札旁指定席售票機；若機台取票遇問題，優先處理票券，不趕替代景點。",
         "魚政 18:30 已預訂兩位，不必再訂。建議 18:10–18:15 抵達附近。",
         "買到安全帽可請 NAPS 確認能否在退房前寄到赤羽飯店。NAPS 公告店頭購物有配送，實際交期與品項依門市。",
-        "隔天 06:35 出發去搭富士回遊。魚政後回飯店。"
+        "隔天 06:35 出發搭富士回遊。今日先領票；魚政後若準時結束就去上野 Yodobashi，22:00 打烊，21:50 離開。"
       ],
       "unplaced": [
         {
@@ -2628,21 +2667,21 @@
       "origin": "hotel",
       "ready": null,
       "notices": [
-        "富士回遊來回已購票。12/19–21 先在 JR 赤羽站領紙票，請站務確認「乘車券」涵蓋區間和閘門走法；不要未核對就重買赤羽→新宿。",
+        "富士回遊來回已購票；12/21 07:50 在 JR 赤羽站領紙票，請站務確認「乘車券」涵蓋區間和閘門走法；不要未核對就重買赤羽→新宿。",
         "纜車能否搭以當天公告與排隊為準。若停駛改山梨寶石博物館（週二可去）；河口湖美術館週二休館，公車站仍可上下車。"
       ]
     },
     {
       "date": "2026-12-23",
       "title": "秋葉原・銀座預約・原宿表參道・新宿夜景",
-      "why": "早上先逛秋葉原 Yodobashi，再走至 Radio 會館與 animate，11:50 離開往銀座固定午餐。餐後原宿竹下通與表參道，晚間新宿 LUMINE、Hands 補逛及用餐。",
+      "why": "若 12/21 上野仍有缺品，早上先逛秋葉原 Yodobashi；否則直接前往 Radio 會館與 animate，11:50 離開往銀座固定午餐。餐後原宿竹下通與表參道，晚間新宿 LUMINE、Hands 補逛及用餐。",
       "items": [
         {
           "place": "yodobashi_akiba",
           "start": "09:35",
           "end": "10:25",
-          "note": "池袋分店尚未逛，改此大型店優先補逛；10:25 離開往電氣街。",
-          "optional": false,
+          "note": "12/21 上野若已買齊可略過，直接逛 Radio 會館；否則 09:35 優先補逛大型秋葉原店，10:25 離開往電氣街。",
+          "optional": true,
           "arrivalBuffer": 0
         },
         {
@@ -2784,13 +2823,13 @@
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "09:35 Yodobashi 秋葉原、13:00 銀座幸之羽、原宿表參道及新宿補逛",
+      "summary": "Yodobashi 秋葉原（備選）、13:00 銀座幸之羽、原宿表參道及新宿補逛",
       "notices": [
         "12:50 到銀座幸之羽，13:00 已預訂。秋葉原 11:50 離開，預留搭車和找店時間。",
         "12/20 未完成的 LUMINE 1/2、GRISE、Hands 保留；鞋店 ABC-MART 與 New Balance 已逛，後續不再安排。LUMINE EST 若未逛可彈性替換，已買齊就延長原宿表參道停留。",
         "買模型盒可在銀座、原宿或新宿寄物，依當日實際置物櫃空位；Hands 免稅先問最後受理時間。",
         "大國安排在晚餐後；只補漏買品，提重物時直接回赤羽。",
-        "09:35–10:25 優先逛 Yodobashi 秋葉原；若購物拖延，縮短 Radio 會館或 animate，不影響 13:00 已訂午餐。"
+        "上野尚未買齊才在 09:35–10:25 逛 Yodobashi 秋葉原；若購物拖延，縮短 Radio 會館或 animate，不影響 13:00 已訂午餐。"
       ]
     },
     {
@@ -3317,10 +3356,10 @@
   "mapChecked": "座標最近補核日 2026-12-21。室內商店以所在商場定位，入口與樓層請看活動卡。",
   "extras": "tokyo-extras.html",
   "notices": [
-    "購物更新 12/21：ABC-MART、New Balance 已逛，後續移除。Yodobashi 先逛 12/23 秋葉原；aimerfeel 12/24 橫濱、12/25 澀谷109、12/26 上野皆為順路選項，買齊即可跳過。",
+    "購物更新 12/21：ABC-MART、New Balance 已逛，後續移除。Yodobashi 先逛 12/21 上野，12/23 秋葉原仍保留為備選；aimerfeel 12/24 橫濱、12/25 澀谷109、12/26 上野皆為順路選項，買齊即可跳過。",
     "12/24 FTISLAND 兩場開演 15:00、19:00，入場時間與兩場之間晚餐參考當日。",
     "12/26 保留上野散步與阿美橫町採買，14:00 離開上野，回赤羽領行李。",
-    "12/22 富士回遊來回已買，建議 12/19–21 先到 JR 赤羽站領票，向站務確認乘車券起訖與進站方式。",
+    "12/22 富士回遊來回已買，建議 12/21 07:50 到 JR 赤羽站領票，向站務確認乘車券起訖與進站方式。",
     "12/21 魚政 18:30 已預訂兩位。",
     "12/24 bills 紅磚倉庫 13:00 已預訂兩位，11:30 舊訂位已改期。",
     "12/19 若留巨蛋城看聯名燈樹，藥妝移到 12/23 新宿。12/20 池袋買到大箱，午餐後先回赤羽放貨。",
@@ -3497,6 +3536,14 @@
       "line": "fuji_red_bus",
       "displayCode": "紅線",
       "nameSource": "https://bus.fujikyu.co.jp/fujitour/kawaguchiko/"
+    },
+    "A18": {
+      "name": "淺草",
+      "local": "浅草",
+      "line": "A",
+      "english": "Asakusa",
+      "nameSource": "https://www.kotsu.metro.tokyo.jp/subway/stations/asakusa.html",
+      "nameChecked": "2026-12-21"
     }
   },
   "routes": [
@@ -4010,6 +4057,116 @@
       "mode": "walking",
       "walk": "沿上野中央通往御徒町，含大樓電梯約 12 分。",
       "source": "https://www.yoshoku-sakurai.com/access/"
+    },
+    {
+      "walkMinutes": 10,
+      "from": "akabane_ticket_pickup",
+      "total": 60,
+      "legs": [
+        {
+          "line": "BUS",
+          "fromStation": "bus_akabane",
+          "toStation": "bus_daishi",
+          "direction": "環七經由西新井站方向",
+          "minutes": 40
+        }
+      ],
+      "to": "nishiarai_daishi",
+      "approach": [
+        "領票後走往 JR 赤羽站東口赤27 巴士站，約 5 分。",
+        "赤27 候車預留約 10 分。"
+      ],
+      "arrivalWalk": [
+        "西新井大師站牌下車後步行到寺院 · 約 5 分"
+      ],
+      "notes": [
+        "道路壅塞可能拉長車程。"
+      ],
+      "sources": {
+        "赤27 時刻與路線": "https://transfer-cloud.navitime.biz/5931bus/courses?busstop=00020451",
+        "JR 赤羽站構內圖": "https://www.jreast.co.jp/estation/stations/34.html"
+      }
+    },
+    {
+      "from": "uomasa",
+      "to": "yodobashi_ueno",
+      "mode": "transit",
+      "total": 42,
+      "walkMinutes": 14,
+      "approach": [
+        "魚政步行回四ツ木站並進站約 4 分。"
+      ],
+      "legs": [
+        {
+          "line": "KS",
+          "fromStation": "KS48",
+          "toStation": "KS45",
+          "direction": "往押上，搭停四ツ木並直通都營淺草線的列車",
+          "minutes": 5,
+          "wait": 8
+        },
+        {
+          "line": "A",
+          "fromStation": "A20",
+          "toStation": "A18",
+          "direction": "直通都營淺草線往西馬込／京急線，在淺草下車",
+          "minutes": 3,
+          "through": true
+        },
+        {
+          "line": "G",
+          "fromStation": "G19",
+          "toStation": "G16",
+          "direction": "往澀谷，在上野下車",
+          "minutes": 7,
+          "wait": 5,
+          "interchange": [
+            "淺草站依指標轉乘東京 Metro 銀座線，預留步行約 6 分、候車約 5 分。"
+          ]
+        }
+      ],
+      "arrivalWalk": [
+        "上野站出站步行至 Yodobashi 上野店約 4 分。"
+      ],
+      "notes": [
+        "選直通都營淺草線列車，不需在押上換車；班次、候車時間均為規劃估計。若到店時間過晚直接返赤羽。"
+      ],
+      "sources": {
+        "四木至上野路線估計": "https://www.navitime.co.jp/route/comparison?dnvNodeCode=00004067&orvNodeCode=00003177",
+        "都營淺草站": "https://www.kotsu.metro.tokyo.jp/subway/stations/asakusa.html",
+        "Yodobashi 上野": "https://global.yodobashi/stores/yodobashi_camera/ueno/"
+      }
+    },
+    {
+      "walkMinutes": 10,
+      "from": "yodobashi_ueno",
+      "to": "hotel",
+      "total": 29,
+      "mode": "transit",
+      "approach": [
+        "由 Yodobashi 上野步行到 JR 上野站月台，含進站約 5 分。"
+      ],
+      "legs": [
+        {
+          "line": "JU",
+          "fromStation": "JU02",
+          "toStation": "JU04",
+          "direction": "搭宇都宮線或高崎線往大宮方向，確認停赤羽",
+          "minutes": 11,
+          "wait": 8
+        }
+      ],
+      "arrivalWalk": [
+        "赤羽站出站步行回飯店，含出站約 5 分。"
+      ],
+      "arrivalAccess": {
+        "exit": "赤羽西口",
+        "source": "https://www.jreast.co.jp/estation/stations/34.html"
+      },
+      "sources": {
+        "JR 上野站班表入口": "https://timetables.jreast.co.jp/timetable/list0204.html",
+        "Yodobashi 上野交通": "https://global.yodobashi/stores/yodobashi_camera/ueno/"
+      }
     }
   ]
 }

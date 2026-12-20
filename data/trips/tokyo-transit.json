@@ -120,6 +120,11 @@
       "name": "京成巴士東京 新小51",
       "color": "#3873a6",
       "source": "https://www.city.adachi.tokyo.jp/kotsu/machi/kotsu/noriba.html"
+    },
+    "F": {
+      "name": "副都心線",
+      "color": "#9c5e31",
+      "source": "https://www.tokyometro.jp/station/line_fukutoshin/index.html"
     }
   },
   "stations": {
@@ -990,6 +995,27 @@
       "displayCode": "巴士",
       "nameSource": "https://transfer-cloud.navitime.biz/keiseibus-group/courses?busstop=00020389",
       "nameChecked": "2026-12-08"
+    },
+    "E27": {
+      "name": "新宿",
+      "local": "新宿",
+      "line": "E",
+      "nameSource": "https://www.kotsu.metro.tokyo.jp/subway/stations/shinjuku.html",
+      "nameChecked": "2026-12-20"
+    },
+    "F15": {
+      "name": "明治神宮前〈原宿〉",
+      "local": "明治神宮前〈原宿〉",
+      "line": "F",
+      "nameSource": "https://www.tokyometro.jp/station/line_fukutoshin/index.html",
+      "nameChecked": "2026-12-20"
+    },
+    "F13": {
+      "name": "新宿三丁目",
+      "local": "新宿三丁目",
+      "line": "F",
+      "nameSource": "https://www.tokyometro.jp/station/line_fukutoshin/index.html",
+      "nameChecked": "2026-12-20"
     }
   },
   "routes": [
@@ -2540,34 +2566,6 @@
       }
     },
     {
-      "from": "ginza_konoha",
-      "to": "sanko_shinjuku",
-      "total": 38,
-      "walkMinutes": 19,
-      "mode": "transit",
-      "legs": [
-        {
-          "line": "M",
-          "fromStation": "M16",
-          "toStation": "M10",
-          "direction": "丸之內線往荻窪方向",
-          "minutes": 13,
-          "wait": 6
-        }
-      ],
-      "approach": [
-        "從餐廳步行至銀座站丸之內線月台，約 8 分"
-      ],
-      "arrivalWalk": [
-        "新宿御苑前站 1 號出口至店家步行約 3 分；含站內與出站步行預留約 11 分"
-      ],
-      "sources": {
-        "丸之內線車站": "https://www.tokyometro.jp/station/shinjuku-gyoemmae/index.html",
-        "乘車時間參考": "https://transit.yahoo.co.jp/search/result/銀座-新宿御苑前",
-        "店家交通": "https://www.sanko-hakui.co.jp/store"
-      }
-    },
-    {
       "from": "sanko_shibuya",
       "to": "hikarie_shinqs",
       "total": 10,
@@ -3186,17 +3184,6 @@
         "赤羽站出站後步行至飯店，預留約 5 分。"
       ],
       "source": "https://www.jreast.co.jp/estation/stations/866.html"
-    },
-    {
-      "from": "sanko_shinjuku",
-      "to": "lumine_est",
-      "total": 20,
-      "mode": "walking",
-      "walk": "由三光白衣新宿本店往新宿站東口，再進入 LUMINE EST；店家官網列至新宿站東口約 15 分，含路口及進館共預留約 20 分。",
-      "sources": {
-        "三光白衣交通": "https://www.sanko-hakui.co.jp/store",
-        "LUMINE EST 交通": "https://www.lumine.ne.jp/est/access/"
-      }
     },
     {
       "from": "ichiran_ikebukuro_ekimae",
@@ -3949,10 +3936,26 @@
       "mode": "transit",
       "total": 35,
       "walkMinutes": 10,
-      "approach": ["門市到 JR 御徒町站約 2 分，含北口進站到月台共預留 5 分。"],
-      "legs": [{"line": "JK", "fromStation": "JK29", "toStation": "JK38", "direction": "北行往赤羽、浦和或大宮，確認停赤羽", "minutes": 17, "wait": 8}],
-      "arrivalWalk": ["赤羽站西口步行回飯店，含出站約 5 分。"],
-      "arrivalAccess": {"exit": "赤羽西口", "source": "https://www.jreast.co.jp/estation/stations/34.html"},
+      "approach": [
+        "門市到 JR 御徒町站約 2 分，含北口進站到月台共預留 5 分。"
+      ],
+      "legs": [
+        {
+          "line": "JK",
+          "fromStation": "JK29",
+          "toStation": "JK38",
+          "direction": "北行往赤羽、浦和或大宮，確認停赤羽",
+          "minutes": 17,
+          "wait": 8
+        }
+      ],
+      "arrivalWalk": [
+        "赤羽站西口步行回飯店，含出站約 5 分。"
+      ],
+      "arrivalAccess": {
+        "exit": "赤羽西口",
+        "source": "https://www.jreast.co.jp/estation/stations/34.html"
+      },
       "sources": {
         "唐吉訶德・門市到御徒町站": "https://www.donki-global.com/cn/store/shop_detail.php?shop_id=639",
         "JR 御徒町站・12 月土休日北行班表": "https://timetables.jreast.co.jp/2612/timetable/tt0355/0355041.html"
@@ -3991,10 +3994,26 @@
       "mode": "transit",
       "total": 35,
       "walkMinutes": 12,
-      "approach": ["沿阿美橫町往 JR 上野站，含進站及走到月台約 7 分。"],
-      "legs": [{"line": "JU", "fromStation": "JU02", "toStation": "JU04", "direction": "搭宇都宮線或高崎線往大宮方向，確認停赤羽", "minutes": 11, "wait": 12}],
-      "arrivalWalk": ["赤羽站西口步行回飯店，含出站約 5 分。"],
-      "arrivalAccess": {"exit": "赤羽西口", "source": "https://www.jreast.co.jp/estation/stations/34.html"},
+      "approach": [
+        "沿阿美橫町往 JR 上野站，含進站及走到月台約 7 分。"
+      ],
+      "legs": [
+        {
+          "line": "JU",
+          "fromStation": "JU02",
+          "toStation": "JU04",
+          "direction": "搭宇都宮線或高崎線往大宮方向，確認停赤羽",
+          "minutes": 11,
+          "wait": 12
+        }
+      ],
+      "arrivalWalk": [
+        "赤羽站西口步行回飯店，含出站約 5 分。"
+      ],
+      "arrivalAccess": {
+        "exit": "赤羽西口",
+        "source": "https://www.jreast.co.jp/estation/stations/34.html"
+      },
       "sources": {
         "JR 上野站・宇都宮線 12 月土休日班表": "https://timetables.jreast.co.jp/2612/timetable/tt0204/0204081.html",
         "JR 上野站・高崎線 12 月土休日班表": "https://timetables.jreast.co.jp/2612/timetable/tt0204/0204091.html"
@@ -4006,11 +4025,29 @@
       "mode": "transit",
       "total": 39,
       "walkMinutes": 28,
-      "approach": ["鮨りかく由東麻布步行至神谷町站，含路口與進站預留約 13 分。"],
-      "legs": [{"line": "H", "fromStation": "H05", "toStation": "H08", "direction": "往銀座、北千住方向", "minutes": 6, "wait": 5}],
-      "arrivalWalk": ["下車後循 B7 丸之內側指標出站，經丸之內二丁目步行至 KITTE；含站內步行約 15 分。"],
-      "arrivalAccess": {"exit": "B7（至 23:00），往丸之內二、三丁目", "source": "https://www.tokyometro.jp/station/hibiya/yardmap/index_print.html"},
-      "notes": ["出發時間依晚餐實際結束順延，表列所需時間為估計。"],
+      "approach": [
+        "鮨りかく由東麻布步行至神谷町站，含路口與進站預留約 13 分。"
+      ],
+      "legs": [
+        {
+          "line": "H",
+          "fromStation": "H05",
+          "toStation": "H08",
+          "direction": "往銀座、北千住方向",
+          "minutes": 6,
+          "wait": 5
+        }
+      ],
+      "arrivalWalk": [
+        "下車後循 B7 丸之內側指標出站，經丸之內二丁目步行至 KITTE；含站內步行約 15 分。"
+      ],
+      "arrivalAccess": {
+        "exit": "B7（至 23:00），往丸之內二、三丁目",
+        "source": "https://www.tokyometro.jp/station/hibiya/yardmap/index_print.html"
+      },
+      "notes": [
+        "出發時間依晚餐實際結束順延，表列所需時間為估計。"
+      ],
       "sources": {
         "鮨りかく・地址": "https://sushi-rikaku-azabu.com/",
         "日比谷站 B7 開放時間": "https://transit.yahoo.co.jp/station/22951/exit",
@@ -4024,10 +4061,26 @@
       "mode": "transit",
       "total": 33,
       "walkMinutes": 22,
-      "approach": ["麻布台中央廣場沿館內指標到直結神谷町站 5 號出入口，走到日比谷線月台共約 7 分。"],
-      "legs": [{"line": "H", "fromStation": "H05", "toStation": "H08", "direction": "往銀座、北千住方向", "minutes": 6, "wait": 5}],
-      "arrivalWalk": ["下車後循 B7 丸之內側指標出站，經丸之內二丁目步行至 KITTE；含站內步行約 15 分。"],
-      "arrivalAccess": {"exit": "B7（至 23:00），往丸之內二、三丁目", "source": "https://www.tokyometro.jp/station/hibiya/yardmap/index_print.html"},
+      "approach": [
+        "麻布台中央廣場沿館內指標到直結神谷町站 5 號出入口，走到日比谷線月台共約 7 分。"
+      ],
+      "legs": [
+        {
+          "line": "H",
+          "fromStation": "H05",
+          "toStation": "H08",
+          "direction": "往銀座、北千住方向",
+          "minutes": 6,
+          "wait": 5
+        }
+      ],
+      "arrivalWalk": [
+        "下車後循 B7 丸之內側指標出站，經丸之內二丁目步行至 KITTE；含站內步行約 15 分。"
+      ],
+      "arrivalAccess": {
+        "exit": "B7（至 23:00），往丸之內二、三丁目",
+        "source": "https://www.tokyometro.jp/station/hibiya/yardmap/index_print.html"
+      },
       "sources": {
         "麻布台之丘・神谷町站直結": "https://www.azabudai-hills.com/access/",
         "日比谷站 B7 開放時間": "https://transit.yahoo.co.jp/station/22951/exit",
@@ -4049,10 +4102,26 @@
       "mode": "transit",
       "total": 40,
       "walkMinutes": 14,
-      "approach": ["沿行幸通往東京站紅磚站舍，從丸之內中央口進站走到上野東京線月台，約 9 分。"],
-      "legs": [{"line": "JU", "fromStation": "JU01", "toStation": "JU04", "direction": "上野東京線往宇都宮、高崎方向，確認停赤羽，略過上野終止班次", "minutes": 17, "wait": 9}],
-      "arrivalWalk": ["赤羽站西口出站後步行到飯店，約 5 分。"],
-      "arrivalAccess": {"exit": "赤羽西口", "source": "https://www.jreast.co.jp/estation/stations/34.html"},
+      "approach": [
+        "沿行幸通往東京站紅磚站舍，從丸之內中央口進站走到上野東京線月台，約 9 分。"
+      ],
+      "legs": [
+        {
+          "line": "JU",
+          "fromStation": "JU01",
+          "toStation": "JU04",
+          "direction": "上野東京線往宇都宮、高崎方向，確認停赤羽，略過上野終止班次",
+          "minutes": 17,
+          "wait": 9
+        }
+      ],
+      "arrivalWalk": [
+        "赤羽站西口出站後步行到飯店，約 5 分。"
+      ],
+      "arrivalAccess": {
+        "exit": "赤羽西口",
+        "source": "https://www.jreast.co.jp/estation/stations/34.html"
+      },
       "sources": {
         "行幸通與東京站丸之內側位置": "https://visit-chiyoda.tokyo/app/spot/detail/304",
         "JR 東京站構內圖": "https://www.jreast.co.jp/estation/stations/1039.html",
@@ -4073,14 +4142,310 @@
       "total": 29,
       "mode": "transit",
       "walkMinutes": 12,
-      "approach": ["領完車票後從北改札進站，循埼京線指標走到月台，預留約 4 分。"],
-      "legs": [{"line": "JA", "fromStation": "JA15", "toStation": "JA12", "direction": "往池袋、新宿方向，確認停池袋", "minutes": 9, "wait": 8}],
-      "arrivalAccess": {"exit": "JR 池袋站東口", "source": "https://ichiran.com/shop/tokyo/ikebukuro-station/index.html"},
-      "arrivalWalk": ["循東口出站後步行至一蘭約 2 分；含站內步行與出站共預留約 8 分。"],
+      "approach": [
+        "領完車票後從北改札進站，循埼京線指標走到月台，預留約 4 分。"
+      ],
+      "legs": [
+        {
+          "line": "JA",
+          "fromStation": "JA15",
+          "toStation": "JA12",
+          "direction": "往池袋、新宿方向，確認停池袋",
+          "minutes": 9,
+          "wait": 8
+        }
+      ],
+      "arrivalAccess": {
+        "exit": "JR 池袋站東口",
+        "source": "https://ichiran.com/shop/tokyo/ikebukuro-station/index.html"
+      },
+      "arrivalWalk": [
+        "循東口出站後步行至一蘭約 2 分；含站內步行與出站共預留約 8 分。"
+      ],
       "sources": {
         "JR 赤羽構內圖": "https://www.jreast.co.jp/estation/stations/34.html",
         "JR 赤羽站・12 月平日埼京線往池袋": "https://timetables.jreast.co.jp/2612/timetable/tt0034/0034050.html",
         "JR 池袋站構內圖": "https://www.jreast.co.jp/estation/stations/108.html"
+      }
+    },
+    {
+      "from": "le_talon_ikebukuro",
+      "to": "lumine_est",
+      "total": 25,
+      "mode": "transit",
+      "walkMinutes": 14,
+      "legs": [
+        {
+          "line": "JA",
+          "fromStation": "JA12",
+          "toStation": "JA11",
+          "direction": "往新宿・大崎方向",
+          "minutes": 5,
+          "wait": 6
+        }
+      ],
+      "approach": [
+        "從池袋 LUMINE 2F 下樓到 JR 埼京線月台，約 8 分"
+      ],
+      "arrivalWalk": [
+        "新宿站東口往 LUMINE EST，含出站與進館約 6 分"
+      ],
+      "sources": {
+        "JR 近郊路線圖": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf",
+        "LUMINE EST 東口": "https://www.lumine.ne.jp/est/access/"
+      }
+    },
+    {
+      "from": "ike_kairaku",
+      "to": "lumine_est",
+      "total": 27,
+      "mode": "transit",
+      "walkMinutes": 16,
+      "legs": [
+        {
+          "line": "JA",
+          "fromStation": "JA12",
+          "toStation": "JA11",
+          "direction": "往新宿・大崎方向",
+          "minutes": 5,
+          "wait": 6
+        }
+      ],
+      "approach": [
+        "由池袋東口餐廳走至 JR 埼京線月台，約 10 分"
+      ],
+      "arrivalWalk": [
+        "新宿站東口往 LUMINE EST，含出站與進館約 6 分"
+      ],
+      "sources": {
+        "JR 近郊路線圖": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf",
+        "LUMINE EST 東口": "https://www.lumine.ne.jp/est/access/"
+      }
+    },
+    {
+      "from": "lumine_est",
+      "to": "alpen_shinjuku",
+      "total": 7,
+      "mode": "walking",
+      "walk": "由新宿站東口沿新宿通、靖國通方向走到 Alpen TOKYO 本店，含出館及過街估約 7 分。",
+      "source": "https://store.alpen-group.jp/Form/RealShop/ShopDetail.aspx?rsid=5200"
+    },
+    {
+      "from": "alpen_shinjuku",
+      "to": "lumine_1",
+      "total": 13,
+      "mode": "walking",
+      "walk": "從 Alpen TOKYO 往新宿站，循南口、西口 LUMINE 1 指標，含步行、進館預留約 13 分。",
+      "source": "https://www.lumine.ne.jp/shinjuku/access/"
+    },
+    {
+      "from": "lumine_2",
+      "to": "nb_newoman",
+      "total": 4,
+      "mode": "walking",
+      "walk": "從 LUMINE 2 往新南改札旁 NEWoMan，含入館預留約 4 分。",
+      "source": "https://www.newoman.jp/shinjuku/access/"
+    },
+    {
+      "from": "nb_newoman",
+      "to": "hands_shinjuku",
+      "total": 7,
+      "mode": "walking",
+      "walk": "從 NEWoMan 往高島屋 Times Square 採買區，含入館約 7 分。",
+      "source": "https://store.hands.net/shinjuku/"
+    },
+    {
+      "from": "hands_shinjuku",
+      "to": "tokyo_midtown",
+      "total": 33,
+      "mode": "transit",
+      "walkMinutes": 19,
+      "legs": [
+        {
+          "line": "E",
+          "fromStation": "E27",
+          "toStation": "E23",
+          "direction": "往代代木・六本木・大門",
+          "minutes": 9,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "從高島屋經 JR 南口方向循都營大江戶線新宿站指標進站，約 12 分"
+      ],
+      "arrivalWalk": [
+        "六本木站 8 號出口直通 Midtown，前往 Midtown Garden 約 7 分"
+      ],
+      "sources": {
+        "大江戶線新宿站": "https://www.kotsu.metro.tokyo.jp/subway/map/shinjyuku.html",
+        "Midtown 8 號出口": "https://www.tokyo-midtown.com/jp/access/public-transport/"
+      }
+    },
+    {
+      "from": "tokyo_midtown",
+      "to": "butagumi_roppongi",
+      "total": 18,
+      "mode": "walking",
+      "walk": "由 Midtown 沿六本木通往 Roppongi Hills Metro Hat B2F，含過街與下樓，估約 18 分；雨雪時留意地面濕滑。",
+      "source": "https://www.butagumi.com/shokudo/access/index.html"
+    },
+    {
+      "from": "ginza_konoha",
+      "to": "cosme_tokyo",
+      "total": 41,
+      "mode": "transit",
+      "walkMinutes": 23,
+      "legs": [
+        {
+          "line": "G",
+          "fromStation": "G09",
+          "toStation": "G02",
+          "direction": "往澀谷",
+          "minutes": 13,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "餐廳下樓步行至銀座線月台，約 8 分"
+      ],
+      "arrivalWalk": [
+        "表參道站出站沿表參道往原宿 @cosme TOKYO，含步行約 15 分"
+      ],
+      "sources": {
+        "銀座線": "https://www.tokyometro.jp/station/line_ginza/index.html",
+        "@cosme TOKYO": "https://www.cosme.net/store/flagship/tokyo/"
+      }
+    },
+    {
+      "from": "omotesando",
+      "to": "hands_shinjuku",
+      "total": 30,
+      "mode": "transit",
+      "walkMinutes": 20,
+      "legs": [
+        {
+          "line": "F",
+          "fromStation": "F15",
+          "toStation": "F13",
+          "direction": "往池袋・和光市",
+          "minutes": 5,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "表參道沿街往明治神宮前副都心線月台，含步行入站約 12 分"
+      ],
+      "arrivalWalk": [
+        "新宿三丁目站沿 E8 出口往高島屋 Times Square，含館內步行預留約 8 分"
+      ],
+      "sources": {
+        "明治神宮前站": "https://www.tokyometro.jp/station/meiji-jingumae/index.html",
+        "新宿三丁目站 E8": "https://www.tokyometro.jp/station/shinjuku-sanchome/index.html"
+      }
+    },
+    {
+      "from": "omotesando",
+      "to": "shin_komatsuan",
+      "total": 30,
+      "mode": "transit",
+      "walkMinutes": 20,
+      "legs": [
+        {
+          "line": "F",
+          "fromStation": "F15",
+          "toStation": "F13",
+          "direction": "往池袋・和光市",
+          "minutes": 5,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "表參道沿街往明治神宮前副都心線月台，含步行入站約 12 分"
+      ],
+      "arrivalWalk": [
+        "新宿三丁目站沿 E8 出口往高島屋 Times Square，含館內步行預留約 8 分"
+      ],
+      "sources": {
+        "明治神宮前站": "https://www.tokyometro.jp/station/meiji-jingumae/index.html",
+        "新宿三丁目站 E8": "https://www.tokyometro.jp/station/shinjuku-sanchome/index.html"
+      }
+    },
+    {
+      "from": "takeshita_street",
+      "to": "abc_harajuku",
+      "total": 5,
+      "mode": "walking",
+      "walk": "同一商圈，依竹下通與門店指標步行約 5 分。",
+      "source": "https://www.abc-mart.net/"
+    },
+    {
+      "from": "abc_harajuku",
+      "to": "nb_harajuku",
+      "total": 8,
+      "mode": "walking",
+      "walk": "原宿商圈內步行，含過街約 8 分。",
+      "source": "https://company.newbalance.jp/store"
+    },
+    {
+      "from": "nb_harajuku",
+      "to": "omotesando",
+      "total": 9,
+      "mode": "walking",
+      "walk": "沿原宿商圈往表參道，約 9 分。",
+      "source": "https://www.omotesandohills.com/press_release/pdf/press_release261125.pdf"
+    },
+    {
+      "from": "lumine_2",
+      "to": "tokyo_midtown",
+      "total": 30,
+      "mode": "transit",
+      "walkMinutes": 16,
+      "legs": [
+        {
+          "line": "E",
+          "fromStation": "E27",
+          "toStation": "E23",
+          "direction": "往代代木・六本木・大門",
+          "minutes": 9,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "從 LUMINE 2 往 JR 新宿南口，循都營大江戶線指標走至月台約 9 分"
+      ],
+      "arrivalWalk": [
+        "六本木站 8 號出口直通 Midtown，前往 Midtown Garden 約 7 分"
+      ],
+      "sources": {
+        "大江戶線新宿站": "https://www.kotsu.metro.tokyo.jp/subway/map/shinjyuku.html",
+        "Midtown 8 號出口": "https://www.tokyo-midtown.com/jp/access/public-transport/"
+      }
+    },
+    {
+      "from": "nb_newoman",
+      "to": "tokyo_midtown",
+      "total": 32,
+      "mode": "transit",
+      "walkMinutes": 18,
+      "legs": [
+        {
+          "line": "E",
+          "fromStation": "E27",
+          "toStation": "E23",
+          "direction": "往代代木・六本木・大門",
+          "minutes": 9,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "從 NEWoMan 往 JR 南口並循大江戶線指標進站約 11 分"
+      ],
+      "arrivalWalk": [
+        "六本木站 8 號出口直通 Midtown，前往 Midtown Garden 約 7 分"
+      ],
+      "sources": {
+        "大江戶線新宿站": "https://www.kotsu.metro.tokyo.jp/subway/map/shinjyuku.html",
+        "Midtown 8 號出口": "https://www.tokyo-midtown.com/jp/access/public-transport/"
       }
     }
   ],

@@ -326,7 +326,7 @@
     "gyoko_illumination": {
       "name": "行幸通・燈飾參考點",
       "lat": 35.681954,
-      "lon": 139.763440,
+      "lon": 139.76344,
       "source_url": "https://tokyo-marunouchi.jp/ja/facilities/222",
       "checked": "2026-12-09"
     },
@@ -520,13 +520,6 @@
       "lon": 139.7129179946409,
       "source_url": "https://ichiran.com/shop/tokyo/ikebukuro-station/index.html",
       "checked": "2026-12-01"
-    },
-    "sanko_shinjuku": {
-      "name": "三光白衣 新宿本店",
-      "lat": 35.6898547,
-      "lon": 139.710185,
-      "source_url": "https://goo.gl/maps/pP7vzmQxspLoKoLY7",
-      "checked": "2026-12-08"
     },
     "sanko_shibuya": {
       "name": "三光白衣 渋谷店",

@@ -324,7 +324,7 @@
       "kind": "spot",
       "address": "東京都港区赤坂9-7-1",
       "hours": "2026 MIDWINTER LIGHTS 17:00–23:00，12/20 是泡泡演出最後一天。",
-      "recommend": "17:00 到 Midtown Garden 看光影與泡泡秀，再走同園區到晚餐店",
+      "recommend": "到 Midtown Garden 看光影與泡泡秀；12/20 最後一日，天候影響依實際公告。",
       "source": "https://www.tokyo-midtown.com/jp/event/8187/",
       "note": ""
     },
@@ -551,8 +551,8 @@
       "name": "表參道購物・燈飾",
       "kind": "shop",
       "address": "東京都渋谷区神宮前4丁目",
-      "hours": "12/20 表參道 Hills 商店與咖啡 11:00–21:00，餐廳 11:00–23:00。戶外並木燈飾預定日落至 22:00。",
-      "recommend": "逛表參道 Hills，逛完往乃木坂。這天優先看 17:00 的六本木燈飾。",
+      "hours": "表參道 Hills 商店及咖啡 11:00–21:00，餐廳依各店；戶外並木燈飾日落至 22:00。",
+      "recommend": "逛表參道 Hills 與沿街燈飾，再前往新宿。",
       "source": "https://www.omotesandohills.com/press_release/pdf/press_release261125.pdf",
       "note": "",
       "mapName": "表参道駅",
@@ -763,7 +763,7 @@
       "name": "LUMINE EST 新宿",
       "local": "ルミネエスト新宿",
       "address": "東京都新宿区新宿3-38-1",
-      "hours": "週三購物 11:00–21:00，個別店家時段依公告。",
+      "hours": "商場購物 12/20 及 12/23 至 21:00；個別店家時段依公告。",
       "recommend": [
         "4F 必逛：PROPORTION BODY DRESSING（魚尾裙、針織）、LILLIAN CARAT（洋裝、裙裝）、RANDA（芭蕾鞋、低跟鞋）。推薦：MISCH MASCH（日常上衣、外套）、WILLSELECTION（約會洋裝）。",
         "1F 必逛：LILY BROWN（設計款洋裝、針織、裙裝）。",
@@ -789,7 +789,7 @@
       "name": "新宿 LUMINE 2",
       "local": "ルミネ新宿 ルミネ2",
       "address": "東京都新宿区新宿3-38-2",
-      "hours": "週三購物 11:00–21:00，個別店家時段依公告。",
+      "hours": "購物 11:00–21:00；個別店家時段依公告。",
       "recommend": [
         "2F 必逛：Her lip to（洋裝、裙裝、針織）、EIMY ISTOIRE（洋裝、套裝）、ánuans（剪裁上衣、裙裝）。",
         "2F 推薦：NOBLE（質感上衣、裙裝）、BABYLONE（針織、日常裙裝）。"
@@ -806,7 +806,7 @@
       "name": "新宿 LUMINE 1",
       "local": "ルミネ新宿 ルミネ1",
       "address": "東京都新宿区西新宿1-1-5",
-      "hours": "週三購物 11:00–21:00。7F 餐廳區 11:00–22:30，最後點餐依各店。",
+      "hours": "購物 11:00–21:00，7F 餐廳 11:00–22:30；個別店家依公告。",
       "recommend": [
         "2F 必逛：Demi-Luxe BEAMS（針織、洋裝、基本款）。推薦：MIESROHE（剪裁上衣）、STUNNING LURE（外套、褲裝）、Shinzone（襯衫、牛仔褲）。",
         "3F 必逛：IÉNA（洋裝、針織）、allureville（洋裝、套裝）。可逛：FRAMeWORK（日常外套、裙褲）、emmi（休閒服、運動鞋）。"
@@ -944,7 +944,7 @@
       "local": "ハンズ新宿店",
       "kind": "shop",
       "address": "東京都渋谷区千駄ヶ谷5-24-2 タイムズスクエアビル2～8F",
-      "hours": "12/23（三）10:00–21:00。官網現行年末營業異動從 12/31 起。",
+      "hours": "10:00–21:00；12/31 起另有年末異動。",
       "recommend": [
         "先上 7F 看廚具、餐具與居家清潔用品。",
         "有餘裕再逛 4F 文具，找筆記本、紙膠帶與印章。"
@@ -970,20 +970,6 @@
       "source": "https://ichiran.com/shop/tokyo/ikebukuro-station/index.html",
       "sources": {
         "一蘭・臨時休業公告": "https://ichiran.com/shop/maintenance.html"
-      }
-    },
-    "sanko_shinjuku": {
-      "name": "三光白衣 新宿本店",
-      "local": "三光白衣 新宿本店",
-      "kind": "shop",
-      "address": "〒160-0022 東京都新宿区新宿1-15-6 オリエント新宿1階",
-      "hours": "週三 09:00–18:00；年末年始休業。",
-      "recommend": "詢問 BURTLE AIRCRAFT 風扇服、相容電池與風扇；現貨、尺寸、價格及退稅待店家確認。",
-      "note": "新宿御苑前站 1 號出口步行約 3 分；JR 新宿站東口步行約 15 分。店內庫存建議事先確認。",
-      "source": "https://www.sanko-hakui.co.jp/store",
-      "sources": {
-        "搬遷後地址": "https://sanko-hakui.jugem.jp/?eid=44",
-        "年末營業": "https://www.sanko-hakui.co.jp/"
       }
     },
     "sanko_shibuya": {
@@ -1782,7 +1768,7 @@
       "name": "LE TALON GRISE｜新宿 LUMINE 2・2F",
       "local": "LE TALON GRISE ルミネ新宿店",
       "address": "東京都新宿区新宿3-38-2 ルミネ2 2F",
-      "hours": "週三 11:00–21:00。",
+      "hours": "LUMINE 2 2F 11:00–21:00；個別門市時段依公告。",
       "recommend": "池袋沒逛才看這間；不是 LUMINE EST B2 那家 LE TALON。",
       "source": "https://www.lumine.ne.jp/shinjuku/floorguide/detail/index_scd-000209.html",
       "sources": {
@@ -1813,18 +1799,20 @@
       "name": "Alpen TOKYO 新宿旗艦店",
       "local": "Alpen TOKYO",
       "address": "東京都新宿区新宿3-23-7",
-      "hours": "營業時間待確認",
+      "hours": "週日 10:00–22:00；平日 11:00–22:00。",
       "recommend": "選逛：試穿 GORE-TEX 男鞋，優先 2002RX、1906R GTX、880 GTX；已買到就跳過。庫存與尺寸待確認。",
-      "navigationUrl": "https://www.google.com/maps/search/?api=1&query=Alpen%20TOKYO%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%96%B0%E5%AE%BF3-23-7"
+      "navigationUrl": "https://www.google.com/maps/search/?api=1&query=Alpen%20TOKYO%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%96%B0%E5%AE%BF3-23-7",
+      "source": "https://store.alpen-group.jp/Form/RealShop/ShopDetail.aspx?rsid=5200"
     },
     "nb_newoman": {
       "kind": "shop",
       "name": "New Balance NEWoMan 新宿店",
       "local": "ニューバランス NEWoMan 新宿",
       "address": "東京都新宿区新宿4-1-6 NEWoMan M2F",
-      "hours": "營業時間待確認",
+      "hours": "週日 11:00–20:00；週一至週六 11:00–20:30。",
       "recommend": "選逛：試穿 GORE-TEX 男鞋，優先 2002RX、1906R GTX、880 GTX；已買到就跳過。庫存與尺寸待確認。",
-      "navigationUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%90%E3%83%A9%E3%83%B3%E3%82%B9%20NEWoMan%20%E6%96%B0%E5%AE%BF%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%96%B0%E5%AE%BF4-1-6%20NEWoMan%20M2F"
+      "navigationUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%90%E3%83%A9%E3%83%B3%E3%82%B9%20NEWoMan%20%E6%96%B0%E5%AE%BF%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%96%B0%E5%AE%BF4-1-6%20NEWoMan%20M2F",
+      "source": "https://www.newoman.jp/shinjuku/floorguide/detail/?scd=001821"
     },
     "nb_shibuya": {
       "kind": "shop",
@@ -2137,8 +2125,8 @@
     },
     {
       "date": "2026-12-20",
-      "title": "池袋電器・UNIQLO・原宿・六本木",
-      "why": "池袋東口集中逛兩家電器店、UNIQLO 與同街的 SUNDRUG；午後搭山手線到原宿，沿表參道往六本木。",
+      "title": "池袋電器・新宿購物・六本木泡泡秀",
+      "why": "池袋東口採買後搭 JR 埼京線直達新宿，以室內購物避雨；17:55 前收尾，搭大江戶線前往六本木 Midtown，優先看最後一天泡泡秀。",
       "items": [
         {
           "place": "yodobashi_ikebukuro",
@@ -2197,83 +2185,85 @@
           }
         },
         {
-          "place": "cosme_tokyo",
-          "start": "15:00",
+          "place": "lumine_est",
+          "start": "14:55",
           "end": "15:25",
-          "alternatives": [],
-          "note": "略過池袋試鞋可照原本約 14:50 抵達。",
+          "note": "先逛必逛品牌；防水鞋優先，其他未買齊的服飾可 12/23 晚間回新宿補逛。"
+        },
+        {
+          "place": "alpen_shinjuku",
+          "optional": true,
+          "arrivalBuffer": 0,
+          "note": "優先試 Gore-Tex 防水鞋；已買到可跳過。若試穿久等，縮短其他新宿購物。",
+          "start": "15:35",
+          "end": "15:55"
+        },
+        {
+          "place": "lumine_1",
+          "start": "16:15",
+          "end": "16:40",
+          "arrivalBuffer": 4
+        },
+        {
+          "place": "le_talon_grise_shinjuku",
+          "start": "16:50",
+          "end": "16:55",
+          "optional": true,
+          "arrivalBuffer": 0,
+          "note": "在 LUMINE 2 2F；已逛過池袋分店可跳過。",
           "transport": {
-            "from": "le_talon_ikebukuro",
-            "total": 31,
-            "walkMinutes": 11,
-            "mode": "transit",
-            "legs": [
-              {
-                "line": "JY",
-                "fromStation": "JY13",
-                "toStation": "JY19",
-                "direction": "經新宿往原宿、澀谷",
-                "minutes": 15,
-                "wait": 5
-              }
-            ],
-            "approach": [
-              "從 LUMINE 2F 下到 JR 池袋南改札並進站至山手線月台，估約 6 分。"
-            ],
-            "arrivalWalk": [
-              "原宿站步行到 @cosme TOKYO，估約 5 分。"
-            ],
-            "sources": {
-              "池袋 LUMINE 南改札入口": "https://www.lumine.ne.jp/ikebukuro/access/index.html",
-              "JR 東京近郊路線": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf"
-            }
+            "from": "lumine_1",
+            "total": 5,
+            "mode": "walking",
+            "walk": "從 LUMINE 1 沿 JR 新宿站南口前往 LUMINE 2，入館到 2F。",
+            "source": "https://www.lumine.ne.jp/shinjuku/access/"
           }
         },
         {
-          "place": "takeshita_street",
-          "start": "15:30",
-          "end": "16:00",
-          "alternatives": [],
-          "note": "",
-          "arrivalBuffer": 0
+          "place": "lumine_2",
+          "start": "16:57",
+          "end": "17:15",
+          "note": "優先逛重點品牌；選逛 GRISE 同館，不另跑一棟。",
+          "transport": {
+            "from": "le_talon_grise_shinjuku",
+            "total": 2,
+            "mode": "walking",
+            "walk": "同館 2F 續逛，不用出商場。",
+            "source": "https://www.lumine.ne.jp/shinjuku/floorguide/detail/index_scd-000209.html"
+          }
         },
         {
-          "place": "abc_harajuku",
+          "place": "nb_newoman",
           "optional": true,
           "arrivalBuffer": 0,
-          "note": "利用同區原有購物時間選逛，不延誤後續固定行程；已買到可跳過。時間及交通待現場確認。"
+          "note": "若尚未買到防水鞋再選逛；已買到可略過。",
+          "start": "17:20",
+          "end": "17:27"
         },
         {
-          "place": "nb_harajuku",
-          "optional": true,
-          "arrivalBuffer": 0,
-          "note": "利用同區原有購物時間選逛，不延誤後續固定行程；已買到可跳過。時間及交通待現場確認。"
-        },
-        {
-          "place": "omotesando",
-          "start": "16:15",
-          "end": "17:05",
-          "alternatives": [],
-          "note": "當日東京日落約 16:31；日落後看沿街燈飾，17:05 離開。",
-          "arrivalBuffer": 0
+          "place": "hands_shinjuku",
+          "start": "17:40",
+          "end": "17:55",
+          "note": "17:55 前收尾離開新宿；若需較長採買或退稅，12/23 再回來補逛。"
         },
         {
           "place": "tokyo_midtown",
-          "start": "17:35",
-          "end": "18:10",
+          "start": "18:35",
+          "end": "18:50",
           "alternatives": [],
-          "note": "12/20 是泡泡演出最後一天；17:00 起點燈，視人潮等待。"
+          "note": "12/20 泡泡秀最後一天，17:00–23:00，每約 4 分鐘有泡泡特效；免費。天候可能影響演出，出發前確認官網。優先 19:00 前看完。 若天候轉差，縮短購物，直接提前前往；不必等到預排時間。"
         },
         {
           "place": "keyakizaka",
-          "start": "18:40",
-          "end": "19:05",
+          "start": "19:15",
+          "end": "19:30",
           "alternatives": [],
-          "note": "先到大屋根廣場逛市集（21:00 結束），再看櫸坂燈飾，兩處逛完再吃晚餐。"
+          "note": "看完泡泡秀後，若路面未積雪且天候允許，順逛市集、櫸坂；否則略過，直接到室內吃飯。",
+          "optional": true
         },
         {
           "place": "butagumi_roppongi",
-          "start": "19:35",
+          "start": "19:50",
           "end": "20:45",
           "reservation": {
             "status": "unbooked"
@@ -2282,7 +2272,7 @@
             "tempura_yamanoue",
             "iruca_roppongi"
           ],
-          "note": "市集後留在六本木之丘吃豬排。山の上為未訂、有預算才折回 Midtown 的選擇；入鹿 TOKYO 最後點餐 19:40，不作 19:35 才決定的備案。",
+          "note": "若略過市集與櫸坂，直接從 Midtown 搭地面步行或地下通道前往六本木之丘；視雨雪情況提早用餐或回飯店。原本的餐廳主備選保留。",
           "arrivalBuffer": 5,
           "mealLabel": "晚餐｜六本木",
           "transport": {
@@ -2294,10 +2284,10 @@
         },
         {
           "place": "hotel",
-          "start": "22:30",
+          "start": "22:00",
           "end": "",
           "alternatives": [],
-          "note": "",
+          "note": "天候惡化時，提早離開六本木並確認 JR 即時運行。",
           "arrivalBuffer": 0,
           "transport": {
             "from": "butagumi_roppongi",
@@ -2340,12 +2330,12 @@
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "池袋電器與 UNIQLO、表參道與六本木泡泡燈飾",
+      "summary": "池袋電器與 UNIQLO、新宿 LUMINE・Hands、六本木泡泡秀",
       "notices": [
-        "池袋買到大箱或購物超過約 2 kg，午餐後先回赤羽放貨；縮短原宿停留，優先保留表參道與六本木。",
-        "12/20 是東京 Midtown 泡泡演出最後一天。六本木之丘市集 21:00 結束，晚餐排在市集和櫸坂後。",
-        "遇雨先縮短竹下通或戶外市集，優先室內購物與 Midtown；泡泡特效 12/20 最後一天，依場方當天公告。",
-        "試鞋二選一：12/20 池袋 LUMINE 2F 或 12/23 新宿 LUMINE 2・2F 的 GRISE。沒空就直接略過。"
+        "池袋買到大箱或購物超過約 2 kg，先回赤羽放貨；縮短新宿購物，優先保留六本木。",
+        "12/20 是 Midtown 泡泡演出最後一天，17:00–23:00；雨雪可能臨時影響演出，依官方現場公告。",
+        "17:55 前離開新宿，未完成的購物移到 12/23 備用時段；晚間視雪況縮短戶外活動並提早回飯店。",
+        "試鞋二選一：池袋 LUMINE 2F 或新宿 LUMINE 2・2F 的 GRISE。防水鞋優先 Alpen 與 NEWoMan；不必重複逛。"
       ]
     },
     {
@@ -2680,8 +2670,8 @@
     },
     {
       "date": "2026-12-23",
-      "title": "秋葉原・銀座預約・新宿購物與夜景",
-      "why": "秋葉原由車站往末廣町，搭銀座線到銀座赴約；午餐後進新宿，從御苑前走向車站南側。",
+      "title": "秋葉原・銀座預約・原宿表參道・新宿夜景",
+      "why": "秋葉原搭銀座線前往銀座固定午餐；餐後搭銀座線到表參道，先逛原宿再回表參道看燈飾，晚間由副都心線到新宿補買並用餐、回赤羽。",
       "items": [
         {
           "place": "radio_kaikan",
@@ -2724,117 +2714,95 @@
           "note": ""
         },
         {
-          "place": "sanko_shinjuku",
-          "start": "15:30",
+          "place": "cosme_tokyo",
+          "start": "15:35",
           "end": "16:00",
-          "note": "只補 Bic Uniform 尚未買到的 BURTLE 品項。"
+          "alternatives": [],
+          "note": "午餐後到表參道，再步行往原宿 @cosme；依銀座午餐結束時間調整。"
         },
         {
-          "place": "lumine_est",
-          "start": "16:25",
-          "end": "17:20",
-          "note": "服飾與鞋先買清單上已確認的品項。先逛 4F、1F、B1、B2 的必逛店，3F、2F 依剩餘時間補逛。"
+          "place": "takeshita_street",
+          "start": "16:05",
+          "end": "16:35",
+          "alternatives": [],
+          "note": "",
+          "arrivalBuffer": 0
         },
         {
-          "place": "alpen_shinjuku",
+          "place": "abc_harajuku",
           "optional": true,
           "arrivalBuffer": 0,
-          "note": "利用同區原有購物時間選逛，不延誤後續固定行程；已買到可跳過。時間及交通待現場確認。"
+          "note": "利用竹下通與表參道的購物時間選逛，若已買到防水鞋可略過。"
         },
         {
-          "place": "lumine_1",
-          "start": "17:35",
-          "end": "18:25",
-          "arrivalBuffer": 4
-        },
-        {
-          "place": "le_talon_grise_shinjuku",
-          "start": "18:35",
-          "end": "18:45",
+          "place": "nb_harajuku",
           "optional": true,
           "arrivalBuffer": 0,
-          "note": "就在原定 LUMINE 2 的 2F，不另跑一棟。已在池袋逛過就跳過。",
-          "transport": {
-            "from": "lumine_1",
-            "total": 5,
-            "mode": "walking",
-            "walk": "從 LUMINE 1 沿 JR 新宿站南口前往 LUMINE 2，入館到 2F。",
-            "source": "https://www.lumine.ne.jp/shinjuku/access/"
-          }
+          "note": "利用同區購物時間選逛，已買到可略過。"
         },
         {
-          "place": "lumine_2",
-          "start": "18:47",
-          "end": "19:25",
-          "note": "若略過 GRISE，照原時間 18:35 直接逛 LUMINE 2。",
-          "transport": {
-            "from": "le_talon_grise_shinjuku",
-            "total": 2,
-            "mode": "walking",
-            "walk": "同館 2F 續逛，不用出商場。",
-            "source": "https://www.lumine.ne.jp/shinjuku/floorguide/detail/index_scd-000209.html"
-          }
-        },
-        {
-          "place": "nb_newoman",
-          "optional": true,
-          "arrivalBuffer": 0,
-          "note": "利用同區原有購物時間選逛，不延誤後續固定行程；已買到可跳過。時間及交通待現場確認。"
+          "place": "omotesando",
+          "start": "16:50",
+          "end": "17:50",
+          "alternatives": [],
+          "note": "逛表參道 Hills，日落後看沿街燈飾；之後搭副都心線返回新宿南側。",
+          "arrivalBuffer": 0
         },
         {
           "place": "hands_shinjuku",
-          "start": "19:40",
+          "start": "18:30",
           "end": "20:30",
-          "note": "20:30 前選完、結帳，留時間到 Hands 自家 5F 免稅櫃台；先問最晚受理時間。晚上先吃飯，再看燈飾。"
+          "note": "12/20 若逛不完新宿，這段作為 LUMINE EST、LUMINE 1/2、NEWoMan、Hands 等補逛時段；已買齊可延長原宿表參道停留。Hands 若辦免稅須先問 5F 櫃台最後受理時間。",
+          "optional": true
         },
         {
           "place": "shin_komatsuan",
           "start": "20:45",
-          "end": "21:50",
+          "end": "21:40",
           "alternatives": [
             "shin_sawamura",
             "shin_uoshin",
             "shin_hayashida"
           ],
           "mealLabel": "晚餐｜新宿南口",
-          "note": "主選仍在高島屋 13F，最後點餐 22:00；若候位太久，依 3 間備選的營業時間切換。晚餐後有空再看高島屋與企鵝廣場燈飾。"
+          "note": "維持原定高島屋 13F 晚餐主備選；依當天營業及 L.O. 決定。主選資訊顯示 21:00 最後點餐，故務必準時到店；候位過長時改備選。"
         },
         {
           "place": "shinjuku_takashimaya_lights",
-          "start": "22:05",
-          "end": "22:15",
+          "start": "21:55",
+          "end": "22:05",
           "arrivalBuffer": 0,
           "note": "晚餐後從餐飲樓層下到 2F，在 JR 口看樹。"
         },
         {
           "place": "shinjuku_southern_lights",
-          "start": "22:25",
-          "end": "22:35",
+          "start": "22:15",
+          "end": "22:25",
           "note": "晚餐後步行到新宿站新南側；若時間晚或體力不足，跳過燈飾直接回飯店。",
           "optional": false
         },
         {
           "place": "daikoku_shinjuku_east",
-          "start": "22:55",
-          "end": "23:15",
+          "start": "22:45",
+          "end": "23:00",
           "note": "只補漏買品，約 0.5–1 kg。已買齊或提太重時，從新宿南口直接回赤羽。",
           "optional": true,
           "arrivalBuffer": 5
         },
         {
           "place": "hotel",
-          "start": "翌日約 00:00",
+          "start": "約 23:50",
           "end": ""
         }
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "秋葉原兩店、13:00 銀座幸之羽、新宿 LUMINE 與 Hands",
+      "summary": "秋葉原、13:00 銀座幸之羽、原宿表參道、新宿備用購物及燈飾",
       "notices": [
         "12:50 到銀座幸之羽，13:00 已預訂。秋葉原 11:50 離開，預留搭車和找店時間。",
-        "買模型盒可在回程會經過的新宿站寄物。服飾與鞋先照已確認品項買，Hands 以文具及輕小用品為主。",
-        "大國安排在晚餐後。只補漏買品，購物量以約 0.5–1 kg 為目標。",
-        "Hands 21:00 關門；如要退稅，20:30 前收尾並先問 5F 退稅櫃台最後受理時間。LUMINE 或藥妝視時間縮短。"
+        "12/20 新宿購物若未完成，18:30–20:30 為補逛時段；不需要就延長原宿表參道停留。",
+        "買模型盒可在銀座、原宿或新宿寄物，依當日實際置物櫃空位；Hands 免稅先問最後受理時間。",
+        "大國安排在晚餐後；只補漏買品，提重物時直接回赤羽。"
       ]
     },
     {

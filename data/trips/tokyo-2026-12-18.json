@@ -1789,6 +1789,51 @@
         "LUMINE 2 交通": "https://www.lumine.ne.jp/shinjuku/access/",
         "使用者提供的 Google 地圖": "https://maps.app.goo.gl/uSmn2sPt414aPLC17?g_st=il"
       }
+    },
+    "nb_harajuku": {
+      "kind": "shop",
+      "name": "New Balance 原宿旗艦店",
+      "local": "ニューバランス原宿",
+      "address": "東京都渋谷区神宮前4-32-16",
+      "hours": "11:00–19:00（到店前確認）",
+      "recommend": "選逛：試穿 GORE-TEX 男鞋，優先 2002RX、1906R GTX、880 GTX；已買到就跳過。庫存與尺寸待確認。",
+      "navigationUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%90%E3%83%A9%E3%83%B3%E3%82%B9%E5%8E%9F%E5%AE%BF%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%AE%AE%E5%89%8D4-32-16"
+    },
+    "abc_harajuku": {
+      "kind": "shop",
+      "name": "ABC-MART GRAND STAGE 原宿店",
+      "local": "ABC-MART GRAND STAGE 原宿店",
+      "address": "東京都渋谷区神宮前",
+      "hours": "營業時間待確認",
+      "recommend": "選逛：試穿 GORE-TEX 男鞋，優先 2002RX、1906R GTX、880 GTX；已買到就跳過。庫存與尺寸待確認。",
+      "navigationUrl": "https://www.google.com/maps/search/?api=1&query=ABC-MART%20GRAND%20STAGE%20%E5%8E%9F%E5%AE%BF%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%AE%AE%E5%89%8D"
+    },
+    "alpen_shinjuku": {
+      "kind": "shop",
+      "name": "Alpen TOKYO 新宿旗艦店",
+      "local": "Alpen TOKYO",
+      "address": "東京都新宿区新宿3-23-7",
+      "hours": "營業時間待確認",
+      "recommend": "選逛：試穿 GORE-TEX 男鞋，優先 2002RX、1906R GTX、880 GTX；已買到就跳過。庫存與尺寸待確認。",
+      "navigationUrl": "https://www.google.com/maps/search/?api=1&query=Alpen%20TOKYO%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%96%B0%E5%AE%BF3-23-7"
+    },
+    "nb_newoman": {
+      "kind": "shop",
+      "name": "New Balance NEWoMan 新宿店",
+      "local": "ニューバランス NEWoMan 新宿",
+      "address": "東京都新宿区新宿4-1-6 NEWoMan M2F",
+      "hours": "營業時間待確認",
+      "recommend": "選逛：試穿 GORE-TEX 男鞋，優先 2002RX、1906R GTX、880 GTX；已買到就跳過。庫存與尺寸待確認。",
+      "navigationUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%90%E3%83%A9%E3%83%B3%E3%82%B9%20NEWoMan%20%E6%96%B0%E5%AE%BF%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%96%B0%E5%AE%BF4-1-6%20NEWoMan%20M2F"
+    },
+    "nb_shibuya": {
+      "kind": "shop",
+      "name": "New Balance 澀谷 Scramble Square 店",
+      "local": "ニューバランス 渋谷スクランブルスクエア",
+      "address": "東京都渋谷区渋谷2-24-12",
+      "hours": "10:00–21:00（到店前確認）",
+      "recommend": "選逛：試穿 GORE-TEX 男鞋，優先 2002RX、1906R GTX、880 GTX；已買到就跳過。庫存與尺寸待確認。",
+      "navigationUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%90%E3%83%A9%E3%83%B3%E3%82%B9%20%E6%B8%8B%E8%B0%B7%E3%82%B9%E3%82%AF%E3%83%A9%E3%83%B3%E3%83%96%E3%83%AB%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B72-24-12"
     }
   },
   "days": [
@@ -2191,6 +2236,18 @@
           "alternatives": [],
           "note": "",
           "arrivalBuffer": 0
+        },
+        {
+          "place": "abc_harajuku",
+          "optional": true,
+          "arrivalBuffer": 0,
+          "note": "利用同區原有購物時間選逛，不延誤後續固定行程；已買到可跳過。時間及交通待現場確認。"
+        },
+        {
+          "place": "nb_harajuku",
+          "optional": true,
+          "arrivalBuffer": 0,
+          "note": "利用同區原有購物時間選逛，不延誤後續固定行程；已買到可跳過。時間及交通待現場確認。"
         },
         {
           "place": "omotesando",
@@ -2679,6 +2736,12 @@
           "note": "服飾與鞋先買清單上已確認的品項。先逛 4F、1F、B1、B2 的必逛店，3F、2F 依剩餘時間補逛。"
         },
         {
+          "place": "alpen_shinjuku",
+          "optional": true,
+          "arrivalBuffer": 0,
+          "note": "利用同區原有購物時間選逛，不延誤後續固定行程；已買到可跳過。時間及交通待現場確認。"
+        },
+        {
           "place": "lumine_1",
           "start": "17:35",
           "end": "18:25",
@@ -2711,6 +2774,12 @@
             "walk": "同館 2F 續逛，不用出商場。",
             "source": "https://www.lumine.ne.jp/shinjuku/floorguide/detail/index_scd-000209.html"
           }
+        },
+        {
+          "place": "nb_newoman",
+          "optional": true,
+          "arrivalBuffer": 0,
+          "note": "利用同區原有購物時間選逛，不延誤後續固定行程；已買到可跳過。時間及交通待現場確認。"
         },
         {
           "place": "hands_shinjuku",
@@ -2946,6 +3015,12 @@
           "start": "12:25",
           "end": "13:10",
           "note": "優先看 7F IÉNA 和 4F 包款。已在新宿買鞋時，今天以服飾與包款為主。"
+        },
+        {
+          "place": "nb_shibuya",
+          "optional": true,
+          "arrivalBuffer": 0,
+          "note": "利用同區原有購物時間選逛，不延誤後續固定行程；已買到可跳過。時間及交通待現場確認。"
         },
         {
           "place": "shibu_hatsukoi",

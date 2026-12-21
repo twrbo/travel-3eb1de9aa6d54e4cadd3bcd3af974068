@@ -2451,7 +2451,9 @@
           "gmailSearch": "after:2026/11/21 before:2026/11/24 from:eki-net.com subject:12月22日 \"Fuji-Excursion 3\"",
           "alternatives": [],
           "note": [
-            "去程車票已購買：富士回遊3號",
+            "去程車票已購買：富士回遊3號（JR 東日本特急）",
+            "新宿 07:30 發車：第 10 號月台（12/21 查證，當天以電子看板為準）。",
+            "新宿下車後沿站內連通走道，跟著「中央本線特急／Limited Express／9・10番線」指標走，找到第 10 號月台的 3 號車乘車位置。預留約 10 分鐘步行。",
             "預先在 JR 赤羽站領取來回紙票；若紙本乘車券未涵蓋赤羽→新宿，才另付該段車資並向站務確認走法。",
             "乘車日：2026/12/22",
             "路線：新宿07:30 → 河口湖09:28",
@@ -2477,7 +2479,10 @@
                 "direction": "富士回遊 3 號 · 新宿 07:30 → 河口湖 09:28",
                 "minutes": 118,
                 "interchange": [
-                  "07:03 到新宿，循中央本線特急指標站內轉乘，步行約 10 分；07:30 發車。"
+                  "07:03 到新宿；埼京線／湘南新宿線位於 1–4 號月台。由月台下樓至站內連通走道。",
+                  "跟著「中央本線特急／Limited Express／9・10番線」指標，走到 9、10 號月台並上樓，轉乘約 10 分。",
+                  "確認電子看板顯示 07:30 特急 富士回遊 3 號（河口湖行）、第 10 號月台，再找 3 號車的乘車位置。",
+                  "兩段皆在 JR 新宿站；若乘車券涵蓋赤羽→新宿，可直接在改札內轉乘。若先刷 Suica 而紙票從新宿起算，請站務協助結清該段，或刷出站後用紙票重新進站。"
                 ]
               }
             ],
@@ -2487,18 +2492,20 @@
               "已先取票時，在赤羽搭 06:49 埼京線；想多留緩衝可改 06:41。"
             ],
             "notes": [
-              "全車指定席，去程已購票。新宿上車後直達河口湖，在大月留在車上。"
+              "全車指定席，去程已購票。新宿至大月為 JR 中央本線，大月之後直通富士急行線；與あずさ 3 號分離，務必搭對 3 號車，不需下車轉乘。"
             ],
             "source": "https://www.jreast.co.jp/multi/traininformation/azusa_kaiji/index.html",
             "sources": {
               "JR 赤羽取票": "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=34",
               "JR 赤羽 06:49 往新宿": "https://timetables.jreast.co.jp/2612/train/150/153551.html",
-              "JR 赤羽 06:41 備用": "https://timetables.jreast.co.jp/2612/train/045/045541.html"
+              "JR 赤羽 06:41 備用": "https://timetables.jreast.co.jp/2612/train/045/045541.html",
+              "JR 新宿站官方構內圖（12/21 查證）": "https://www.jreast.co.jp/zh-CHT/estation/stations/866.html",
+              "JR 富士回遊 3 號平日時刻與第 10 號月台（12/21 查證）": "https://timetables.jreast.co.jp/2612/train/050/054841.html"
             }
           },
           "appointment": {
             "time": "07:30",
-            "label": "富士回遊 3 號・新宿出發"
+            "label": "富士回遊 3 號・新宿第 10 號月台出發"
           }
         },
         {

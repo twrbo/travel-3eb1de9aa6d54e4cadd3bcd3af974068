@@ -1870,6 +1870,16 @@
       "sources": {
         "官方營業時間": "https://global.yodobashi/stores/yodobashi_camera/ueno/"
       }
+    },
+    "shinjuku_station": {
+      "name": "JR 新宿站",
+      "local": "新宿駅",
+      "kind": "other",
+      "address": "東京都新宿区新宿3丁目",
+      "source": "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=866",
+      "sources": {
+        "JR 新宿站官方構內圖": "https://www.jreast.co.jp/zh-CHT/estation/stations/866.html"
+      }
     }
   },
   "days": [
@@ -2628,19 +2638,22 @@
           "arrivalBuffer": 5
         },
         {
-          "place": "menya_sho",
-          "start": "20:15",
-          "end": "21:00",
-          "alternatives": [
-            "tatsunoya_shinjuku",
-            "musashi_shinjuku"
+          "place": "shinjuku_station",
+          "start": "19:48",
+          "end": "",
+          "alternatives": [],
+          "operation": "富士回遊 48 號｜河口湖 17:41 → 新宿 19:48",
+          "note": [
+            "17:20 前到河口湖月台等車，17:41 發車。",
+            "乘車約 2 小時 7 分，19:48 抵達 JR 新宿站第 9 號月台（當天以站內公告為準）。",
+            "已購回程指定席：3 號車 4C、4D；大月不必下車。",
+            "下車後依西口方向出站再前往西新宿晚餐。"
           ],
-          "note": "富士回遊到新宿後，再依候位與售完狀況選店。兩間備選都在西新宿小瀧橋通。若回程延誤或體力不足，可直接回赤羽。",
           "transport": {
             "from": "kawaguchiko_station",
             "depart": "17:20",
-            "total": 168,
-            "walkMinutes": 20,
+            "total": 148,
+            "walkMinutes": 0,
             "legs": [
               {
                 "line": "fuji_excursion",
@@ -2651,13 +2664,31 @@
                 "wait": 21
               }
             ],
-            "arrivalWalk": [
-              "新宿出站後步行至麺屋翔西新宿本店 · 約 15–25 分，行程抓 20 分"
-            ],
             "notes": [
-              "全車指定席，回程已購票。途中在大月留在車上。"
+              "全車指定席；回程已購票。在大月與かいじ 48 號併結，留在原車廂，不用換車。"
             ],
-            "source": "https://www.jreast.co.jp/multi/traininformation/azusa_kaiji/index.html"
+            "source": "https://www.jreast.co.jp/multi/traininformation/azusa_kaiji/index.html",
+            "sources": {
+              "JR 富士回遊 48 號平日班次與新宿第 9 號月台（12/21 查證）": "https://timetables.jreast.co.jp/2612/train/060/063581.html"
+            }
+          },
+          "arrivalBuffer": 0
+        },
+        {
+          "place": "menya_sho",
+          "start": "20:15",
+          "end": "21:00",
+          "alternatives": [
+            "tatsunoya_shinjuku",
+            "musashi_shinjuku"
+          ],
+          "note": "富士回遊到新宿後，再依候位與售完狀況選店。兩間備選都在西新宿小瀧橋通。若回程延誤或體力不足，可直接回赤羽。",
+          "transport": {
+            "from": "shinjuku_station",
+            "depart": "19:48",
+            "total": 20,
+            "walk": "新宿站下車後向西口出站，步行至麺屋翔西新宿本店；含站內步行約 15–25 分，預排 20 分。",
+            "source": "https://www.jreast.co.jp/zh-CHT/estation/stations/866.html"
           },
           "mealLabel": "晚餐｜西新宿"
         },

@@ -1,6 +1,6 @@
 {
   "timezone": "Asia/Tokyo",
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "hideScheduledRequiredPlaces": true,
   "overviewMap": {
     "title": "東京市區位置圖",
@@ -1880,6 +1880,36 @@
       "sources": {
         "JR 新宿站官方構內圖": "https://www.jreast.co.jp/zh-CHT/estation/stations/866.html"
       }
+    },
+    "oishi_hana_terrace": {
+      "kind": "shop",
+      "name": "富士大石 Hana Terrace",
+      "local": "富士大石ハナテラス",
+      "address": "山梨県南都留郡富士河口湖町大石1477-1",
+      "hours": "各店時間不同；葡萄屋kofu 平日11:00–16:30（L.O.16:00），年中無休。",
+      "recommend": "日式雜貨、果乾、葡萄甜點、咖啡；如果還沒用午餐，先在大石一帶找餐點。",
+      "source": "https://www.fujioishihanaterasu.com/access/",
+      "sources": {
+        "葡萄屋kofu 營業": "https://www.fujioishihanaterasu.com/shop/p68/"
+      }
+    },
+    "kawaguchi_asama": {
+      "kind": "spot",
+      "name": "河口淺間神社",
+      "local": "河口浅間神社",
+      "address": "山梨県南都留郡富士河口湖町河口1",
+      "hours": "境內自由參拜；社務所 09:00–16:00。",
+      "recommend": "世界文化遺產、千年七本杉、鳥居與本殿。不另爬天空鳥居，避免冬季路面與回程時間風險。",
+      "source": "https://asamajinja.or.jp/about/"
+    },
+    "ubuyagasaki": {
+      "kind": "spot",
+      "name": "產屋崎",
+      "local": "産屋ヶ崎",
+      "address": "山梨県南都留郡富士河口湖町河口・浅川",
+      "hours": "戶外景點；以天候、路況及日照為準。",
+      "recommend": "河口湖大橋、富士山及湖面倒影；若時間不足或雲霧遮山，可直接回河口湖站。",
+      "source": "https://www.yamanashi-kankou.jp/kankou/spot/p1_3446.html"
     }
   },
   "days": [
@@ -2452,7 +2482,7 @@
     {
       "date": "2026-12-22",
       "title": "河口湖・富士山",
-      "why": "固定12/22；去程搭富士回遊首班3號07:30新宿→09:28河口湖，回程搭末班48號17:41河口湖→19:48新宿。下午保留回站緩衝。 回程在西新宿用餐，再回赤羽。",
+      "why": "現場進度：纜車、遊船已完成。紅線往大石公園；接著沿北岸回程方向逛 Hana Terrace、河口淺間神社、產屋崎，回河口湖站用餐或買紀念品。固定富士回遊48號17:41河口湖→19:48新宿，17:20前到月台；晚餐與回赤羽維持原安排。",
       "items": [
         {
           "place": "kawaguchiko_station",
@@ -2523,80 +2553,193 @@
           "start": "10:00",
           "end": "11:15",
           "alternatives": [],
-          "note": "",
+          "note": [
+            "已完成纜車及遊船（依現場回報；實際完成時間未提供）。",
+            "接下來到「遊覧船・ロープウェイ入口」站牌搭紅線往河口湖自然生活館；不是往河口湖駅方向。"
+          ],
           "transport": {
             "from": "kawaguchiko_station",
             "depart": "09:40",
             "total": 20,
             "walk": "河口湖站步行至纜車山麓約15–20分；另留現場排隊時間。"
-          }
+          },
+          "operation": "已完成｜纜車、遊船"
         },
         {
-          "place": "hoto_fudo_north",
-          "start": "11:45",
-          "end": "12:45",
-          "alternatives": [
-            "hoto_fudo"
+          "place": "oishi_park",
+          "start": "12:50",
+          "end": "13:25",
+          "alternatives": [],
+          "note": [
+            "冬天以湖景、富士山攝影為主；自然生活館可買藍莓果醬、紀念品與霜淇淋。",
+            "時間依實際抵達順延；若已超過14:15離開大石，縮短後續。"
           ],
-          "note": "這間是動線優先，Tabelog 3.49 未達 3.5；保留原車站前店為交通備案。若改吃車站前店，要回河口湖站 1 號站牌搭紅線，不能沿用美術館站的班次。",
           "transport": {
             "from": "fuji_ropeway",
-            "depart": "11:20",
-            "total": 20,
-            "walkMinutes": 7,
+            "depart": "12:15",
+            "mode": "transit",
+            "total": 30,
+            "walkMinutes": 4,
             "legs": [
               {
                 "line": "fuji_red_bus",
                 "fromStation": "fuji_red_ropeway",
-                "toStation": "fuji_red_museum",
-                "direction": "11:26 往大石公園，11:33 河口湖美術館下車",
-                "minutes": 7,
-                "wait": 3
-              }
-            ],
-            "approach": [
-              "山麓往「遊覧船・ロープウェイ入口」站牌約 3 分。"
-            ],
-            "arrivalWalk": [
-              "美術館站下車後至北本店約數分鐘，本段已預留步行。"
-            ],
-            "source": "https://bus.fujikyu.co.jp/fujitour/kawaguchiko/"
-          },
-          "mealLabel": "午餐｜河口湖北岸"
-        },
-        {
-          "place": "oishi_park",
-          "start": "13:25",
-          "end": "15:10",
-          "alternatives": [],
-          "note": "",
-          "transport": {
-            "from": "hoto_fudo_north",
-            "depart": "12:50",
-            "total": 25,
-            "walkMinutes": 7,
-            "legs": [
-              {
-                "line": "fuji_red_bus",
-                "fromStation": "fuji_red_museum",
                 "toStation": "fuji_red_oishi",
-                "direction": "13:03 往河口湖自然生活館，13:12 到大石公園",
-                "minutes": 9,
-                "wait": 9
+                "direction": "紅線往河口湖自然生活館（大石公園）",
+                "minutes": 16,
+                "wait": 10
               }
             ],
             "approach": [
-              "用餐後走回「河口湖美術館」站牌，搭往河口湖自然生活館方向。"
+              "遊船／纜車入口站牌，確認前方目的地為河口湖自然生活館。"
             ],
             "arrivalWalk": [
-              "下車步行到大石公園。"
+              "終點下車，步行進公園。"
             ],
-            "source": "https://bus.fujikyu.co.jp/fujitour/kawaguchiko/"
+            "source": "https://bus.fujikyu.co.jp/fujitour/kawaguchiko/",
+            "sources": {
+              "紅線站序與預估乘車時間（12/22查閱）": "https://kawaguchiko.net/redline_bus/"
+            },
+            "notes": [
+              "依現場站牌與行車方向確認班次；候車為預估。"
+            ]
           }
         },
         {
+          "place": "oishi_hana_terrace",
+          "start": "13:30",
+          "end": "14:00",
+          "alternatives": [],
+          "note": "若未吃午餐先吃東西；保留後續回站緩衝。",
+          "transport": {
+            "from": "oishi_park",
+            "depart": "13:25",
+            "total": 5,
+            "walk": "沿公園旁步行至 Hana Terrace 約5分。",
+            "source": "https://www.fujioishihanaterasu.com/access/"
+          },
+          "arrivalBuffer": 0
+        },
+        {
+          "place": "kawaguchi_asama",
+          "start": "14:40",
+          "end": "15:05",
+          "alternatives": [],
+          "note": "只逛本殿、杉木；社務所16:00關閉。若巴士排隊太久，可縮短或跳過此站。",
+          "transport": {
+            "from": "oishi_hana_terrace",
+            "depart": "14:00",
+            "mode": "transit",
+            "total": 38,
+            "walkMinutes": 20,
+            "legs": [
+              {
+                "line": "fuji_red_bus",
+                "fromStation": "fuji_red_oishi",
+                "toStation": "fuji_red_monkey",
+                "direction": "紅線往河口湖駅",
+                "minutes": 6,
+                "wait": 12
+              }
+            ],
+            "approach": [
+              "由 Hana Terrace 走回河口湖自然生活館站牌約5分。"
+            ],
+            "arrivalWalk": [
+              "猿猴劇場站下車後，沿路步行約1.1公里、15分至神社。"
+            ],
+            "source": "https://bus.fujikyu.co.jp/fujitour/kawaguchiko/",
+            "sources": {
+              "紅線站序與預估乘車時間（12/22查閱）": "https://kawaguchiko.net/redline_bus/"
+            },
+            "notes": [
+              "依現場站牌與行車方向確認班次；候車為預估。"
+            ]
+          },
+          "arrivalBuffer": 2
+        },
+        {
+          "place": "ubuyagasaki",
+          "start": "15:45",
+          "end": "16:00",
+          "alternatives": [],
+          "note": "可選：若已超過15:45、富士山被雲遮住或巴士擁擠，直接搭紅線回河口湖站。",
+          "transport": {
+            "from": "kawaguchi_asama",
+            "depart": "15:05",
+            "mode": "transit",
+            "total": 35,
+            "walkMinutes": 19,
+            "legs": [
+              {
+                "line": "fuji_red_bus",
+                "fromStation": "fuji_red_monkey",
+                "toStation": "fuji_red_ubuya",
+                "direction": "紅線往河口湖駅",
+                "minutes": 4,
+                "wait": 12
+              }
+            ],
+            "approach": [
+              "從神社步行約15分回河口湖猿まわし・木の花美術館站。"
+            ],
+            "arrivalWalk": [
+              "うぶや前下車後步行約4分到湖畔。"
+            ],
+            "source": "https://bus.fujikyu.co.jp/fujitour/kawaguchiko/",
+            "sources": {
+              "紅線站序與預估乘車時間（12/22查閱）": "https://kawaguchiko.net/redline_bus/"
+            },
+            "notes": [
+              "依現場站牌與行車方向確認班次；候車為預估。"
+            ]
+          }
+        },
+        {
+          "place": "hoto_fudo",
+          "start": "16:35",
+          "end": "17:00",
+          "alternatives": [],
+          "note": [
+            "彈性午晚餐：尚未吃飯且不用久候才用餐，否則直接到站買點心、紀念品。",
+            "站前店動線最佳；如已吃午餐直接跳過，不必另找餐廳。"
+          ],
+          "transport": {
+            "from": "ubuyagasaki",
+            "depart": "16:00",
+            "mode": "transit",
+            "total": 32,
+            "walkMinutes": 5,
+            "legs": [
+              {
+                "line": "fuji_red_bus",
+                "fromStation": "fuji_red_ubuya",
+                "toStation": "fuji_red_kawaguchiko",
+                "direction": "紅線往河口湖駅",
+                "minutes": 17,
+                "wait": 10
+              }
+            ],
+            "approach": [
+              "回到うぶや前站牌。"
+            ],
+            "arrivalWalk": [
+              "河口湖駅下車，往站前餺飥不動約1–2分。"
+            ],
+            "source": "https://bus.fujikyu.co.jp/fujitour/kawaguchiko/",
+            "sources": {
+              "紅線站序與預估乘車時間（12/22查閱）": "https://kawaguchiko.net/redline_bus/"
+            },
+            "notes": [
+              "依現場站牌與行車方向確認班次；候車為預估。"
+            ]
+          },
+          "mealLabel": "午餐｜河口湖站前（彈性）",
+          "arrivalBuffer": 3
+        },
+        {
           "place": "kawaguchiko_station",
-          "start": "16:00",
+          "start": "17:05",
           "end": "17:15",
           "gmailSearch": "after:2026/11/21 before:2026/11/24 from:eki-net.com subject:12月22日 \"Fuji-Excursion 48\"",
           "alternatives": [],
@@ -2605,30 +2748,13 @@
             "乘車日：2026/12/22",
             "路線：河口湖17:41 → 新宿19:48",
             "座位：3號車 4番 C、D 席",
-            "優先搭 15:27 紅線，預計 15:54 回到河口湖站；15:42 → 16:09 為備用。最晚 17:10 回站，17:20 到月台。"
+            "下午16:35前後回河口湖站；若用餐排隊或延誤就跳過，最晚16:45回站，17:20到月台。"
           ],
           "transport": {
-            "from": "oishi_park",
-            "depart": "15:20",
-            "total": 34,
-            "walkMinutes": 3,
-            "approach": [
-              "從大石公園步行至河口湖自然生活館站牌 · 約 3 分。"
-            ],
-            "legs": [
-              {
-                "line": "fuji_red_bus",
-                "fromStation": "fuji_red_oishi",
-                "toStation": "fuji_red_kawaguchiko",
-                "direction": "15:27 往河口湖站（備用 15:42）",
-                "minutes": 27,
-                "wait": 4
-              }
-            ],
-            "notes": [
-              "首選 15:27 → 15:54；備用 15:42 → 16:09。若排隊多，提早到站牌。"
-            ],
-            "source": "https://bus.fujikyu.co.jp/fujitour/kawaguchiko/"
+            "from": "hoto_fudo",
+            "depart": "17:00",
+            "total": 3,
+            "walk": "站前店步行至河口湖站約3分。"
           },
           "operation": "回河口湖站・準備搭車",
           "appointment": {
@@ -2706,7 +2832,8 @@
       "ready": null,
       "notices": [
         "富士回遊來回已購票；12/21 07:50 在 JR 赤羽站領紙票，請站務確認「乘車券」涵蓋區間和閘門走法；不要未核對就重買赤羽→新宿。",
-        "纜車能否搭以當天公告與排隊為準。若停駛改山梨寶石博物館（週二可去）；河口湖美術館週二休館，公車站仍可上下車。"
+        "12/22 現場已完成纜車及遊船；遊船種類與完成時間未提供，不再安排搭船。音樂與森美術館、河口湖美術館今日休館。",
+        "下午時間為依目前進度預排，非即時巴士到站。全程搭紅線，去程看「河口湖自然生活館」、回程看「河口湖駅」。若14:15後才離開大石，縮短神社或略過產屋崎；最晚16:45回站，17:20到月台。"
       ]
     },
     {
@@ -3558,6 +3685,27 @@
       "lon": 139.700843,
       "source_url": "https://www.navitime.co.jp/poi?spot=02022-10147976",
       "checked": "2026-12-20"
+    },
+    "oishi_hana_terrace": {
+      "name": "富士大石ハナテラス",
+      "lat": 35.522801,
+      "lon": 138.74473,
+      "source_url": "https://www.navitime.co.jp/poi?spot=02301-pn0001660",
+      "checked": "2026-12-22"
+    },
+    "kawaguchi_asama": {
+      "name": "河口浅間神社",
+      "lat": 35.531055555555554,
+      "lon": 138.77494444444446,
+      "source_url": "https://asamajinja.or.jp/about/",
+      "checked": "2026-12-22"
+    },
+    "ubuyagasaki": {
+      "name": "産屋ヶ崎",
+      "lat": 35.512673,
+      "lon": 138.7658279,
+      "source_url": "https://mapfan.com/spots/SC54H%2CJ%2C04",
+      "checked": "2026-12-22"
     }
   },
   "stations": {
@@ -3582,6 +3730,20 @@
       "english": "Asakusa",
       "nameSource": "https://www.kotsu.metro.tokyo.jp/subway/stations/asakusa.html",
       "nameChecked": "2026-12-21"
+    },
+    "fuji_red_monkey": {
+      "name": "猿猴劇場・木之花美術館",
+      "local": "河口湖猿まわし・木の花美術館",
+      "line": "fuji_red_bus",
+      "displayCode": "紅線",
+      "nameSource": "https://kawaguchiko.net/redline_bus/"
+    },
+    "fuji_red_ubuya": {
+      "name": "產屋崎・うぶや前",
+      "local": "うぶや前",
+      "line": "fuji_red_bus",
+      "displayCode": "紅線",
+      "nameSource": "https://kawaguchiko.net/redline_bus/"
     }
   },
   "routes": [

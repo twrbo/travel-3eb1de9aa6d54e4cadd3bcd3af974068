@@ -333,14 +333,15 @@
       "kind": "food",
       "cuisine": "天婦羅套餐",
       "address": "東京都港区赤坂9-7-4 ガーデンテラス3F",
-      "hours": "週日午餐 11:00–15:30（L.O. 14:30），晚餐 16:00–23:00（L.O. 21:00）。",
+      "hours": "平日晚餐 17:00 起；官網列 L.O.22:00，但 Tabelog 最新店家資料列料理 L.O.20:30、22:00 關店；以現場確認並採較早時間規劃。",
       "recommend": "未訂位；官網列晚餐套餐每人 ¥25,000／¥30,000，另有單點。",
       "source": "https://www.tokyo-midtown.com/jp/shops/info/morning-night/",
       "note": "與 Midtown 同棟區域，避免另跨區吃飯。",
       "sources": {
         "山之上天婦羅六本木店家頁": "https://www.yamanoue-hotel.co.jp/tempurayamanoue/roppongi/map.html",
         "てんぷら山の上 Roppongi・Tabelog 3.53（12/08）": "https://tabelog.com/tokyo/A1307/A130701/13037326/",
-        "官方菜單": "https://www.yamanoue-hotel.co.jp/tempurayamanoue/roppongi/menu/"
+        "官方菜單": "https://www.yamanoue-hotel.co.jp/tempurayamanoue/roppongi/menu/",
+        "Tabelog 最新營業資訊（12/23 查閱）": "https://tabelog.com/tokyo/A1301/A130101/13037326/"
       },
       "highlights": [
         "Tabelog 3.53（2026/12/08 查閱）"
@@ -1520,7 +1521,7 @@
       "name": "豚組食堂 六本木之丘",
       "local": "豚組食堂",
       "address": "東京都港区六本木6-4-1 六本木ヒルズ メトロハット B2F",
-      "hours": "週日晚餐 17:30–22:00，最後點餐 21:30。",
+      "hours": "每日午餐 11:00–16:00（L.O.15:15），晚餐 17:30–22:00（L.O.21:30）；無公休。",
       "recommend": "ロースかつ膳（里肌豬排御膳）",
       "note": "看完市集後可在六本木之丘內用餐。回程由六本木站出發。",
       "highlights": [
@@ -2957,13 +2958,13 @@
             "tempura_yamanoue",
             "iruca_roppongi"
           ],
-          "note": "市集和燈飾後在六本木用餐；若候位太久，視現場營業情況改附近餐廳。",
+          "note": "市集和燈飾後在六本木用餐。豚組最後點餐 21:30；山之上天婦羅若選擇，宜提前且確認座位；入鹿 TOKYO 需提早（原資料 L.O. 19:40），不適合 20:00 才前往。",
           "arrivalBuffer": 5,
           "mealLabel": "晚餐｜六本木",
           "transport": {
             "from": "keyakizaka",
             "total": 10,
-            "walk": "從櫸坂／市集所在的六本木之丘步行到 North Tower B1，含進館約 10 分。",
+            "walk": "從櫸坂／市集所在的六本木之丘步行至 Metro Hat B2，約10分。",
             "source": "https://www.butagumi.com/shokudo/access/index.html"
           }
         },
@@ -3001,7 +3002,7 @@
               }
             ],
             "approach": [
-              "六本木之丘 North Tower B1 往六本木站日比谷線月台，預留約 9 分。"
+              "豚組食堂（Metro Hat B2）往六本木站日比谷線月台，預留約9分。"
             ],
             "arrivalWalk": [
               "赤羽西口出站到飯店，約 5 分。"

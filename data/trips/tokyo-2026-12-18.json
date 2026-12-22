@@ -1858,7 +1858,12 @@
       "address": "神奈川県横浜市西区北幸1-2-7",
       "hours": "09:30–22:00；個別賣場異動依店家公告。",
       "recommend": "若秋葉原已買齊就跳過；家電、3C、相機、玩具模型。",
-      "source": "https://www.yodobashi.com/ec/store/map/0033/"
+      "source": "https://www.yodobashi.com/ec/store/map/0033/",
+      "sources": {
+        "備案：今治謹製取扱店": "https://www.imabari-kinsei.com/shops/",
+        "SOGO 橫濱6F 毛巾賣場": "https://www.sogo-seibu.jp/yokohama/brand/towel-%26-bath",
+        "SOGO 橫濱退稅與費用": "https://www.sogo-seibu.jp/global/yokohama"
+      }
     },
     "yodobashi_ueno": {
       "kind": "shop",
@@ -1911,6 +1916,24 @@
       "hours": "戶外景點；以天候、路況及日照為準。",
       "recommend": "河口湖大橋、富士山及湖面倒影；若時間不足或雲霧遮山，可直接回河口湖站。",
       "source": "https://www.yamanashi-kankou.jp/kankou/spot/p1_3446.html"
+    },
+    "imabari_towel_aoyama": {
+      "name": "今治毛巾 官方南青山店",
+      "local": "今治タオル 南青山店",
+      "kind": "shop",
+      "required": true,
+      "address": "東京都港区南青山5-3-10 FROM-1st 2F 203号",
+      "hours": "10:30–19:00；12/23 正常營業日，12/25 臨時休業。",
+      "recommend": "選購今治認證浴巾、洗臉毛巾；可摸實品比較吸水性、厚薄與快乾性。",
+      "note": [
+        "官方標示 TAXFREE，結帳帶護照、確認退稅資料；依2026年11月起新制於出境海關確認後退稅。",
+        "表參道站 A5 出口步行約5分；款式與庫存未確認。"
+      ],
+      "source": "https://www.imabaritowel.jp/store",
+      "sources": {
+        "今治毛巾官方店鋪、休業及免稅": "https://www.imabaritowel.jp/store",
+        "日本海關退稅新制": "https://www.customs.go.jp/kaigairyoko/taxrefund.htm"
+      }
     }
   },
   "days": [
@@ -2840,7 +2863,7 @@
     {
       "date": "2026-12-23",
       "title": "秋葉原・銀座預約・原宿表參道・六本木聖誕",
-      "why": "早上保留秋葉原，11:50 離開前往銀座固定午餐。餐後逛原宿竹下通及表參道，傍晚直接前往六本木 Midtown、聖誕市集及櫸坂，不再折返新宿。",
+      "why": "早上保留秋葉原，11:50 離開前往銀座固定午餐。餐後逛原宿竹下通及表參道，順路到今治毛巾官方南青山店辦理免稅，再前往六本木 Midtown、聖誕市集及櫸坂，不折返新宿。",
       "items": [
         {
           "place": "yodobashi_akiba",
@@ -2913,14 +2936,28 @@
         {
           "place": "omotesando",
           "start": "16:50",
-          "end": "17:35",
+          "end": "17:10",
           "alternatives": [],
-          "note": "逛表參道 Hills、沿街燈飾；17:35 離開前往六本木 Midtown。",
+          "note": "逛表參道 Hills、沿街燈飾；17:10 往表參道站 A5 方向，到今治毛巾官方店。",
           "arrivalBuffer": 0
         },
         {
+          "place": "imabari_towel_aoyama",
+          "start": "17:25",
+          "end": "17:50",
+          "note": "今日主選；選購與免稅登記預留25分鐘。若需較久，可縮短 Midtown 逛燈時間。",
+          "transport": {
+            "from": "omotesando",
+            "depart": "17:10",
+            "total": 15,
+            "walkMinutes": 15,
+            "walk": "由表參道 Hills 順表參道往南青山 FROM-1st；表參道站 A5 出口後約5分，含沿街及進店預留15分。",
+            "source": "https://www.imabaritowel.jp/store"
+          }
+        },
+        {
           "place": "tokyo_midtown",
-          "start": "18:05",
+          "start": "18:15",
           "end": "18:40",
           "alternatives": [],
           "note": [
@@ -2928,10 +2965,11 @@
             "泡泡特效已於 12/20 結束；12/23 不會有泡泡。"
           ],
           "transport": {
-            "from": "omotesando",
-            "depart": "17:35",
-            "total": 30,
-            "walk": "預留約30分步行往東京 Midtown Garden；如提重物可改搭車，依導航調整。"
+            "from": "imabari_towel_aoyama",
+            "depart": "17:50",
+            "total": 25,
+            "walkMinutes": 25,
+            "walk": "步行約1.8公里至東京 Midtown（路線估計約21分鐘，含出店預留25分鐘）；提重物時可改搭計程車。"
           }
         },
         {
@@ -3016,13 +3054,14 @@
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "13:00 銀座幸之羽（已預訂）、原宿表參道、六本木聖誕燈飾",
+      "summary": "13:00 銀座幸之羽（已預訂）、表參道今治毛巾（可免稅）、六本木聖誕燈飾",
       "notices": [
         "12:50 到銀座幸之羽，13:00 已預訂。秋葉原 11:50 離開，預留搭車和找店時間。",
         "大國藥妝及 LUMINE 已逛完，取消新宿補逛；GRISE 同館選逛也移除。Hands 尚未回報完成，若仍有需求可另擇順路時段。",
         "買模型盒可在銀座或原宿寄物，離開前取回；依實際置物櫃空位調整。",
         "Midtown 一般燈光秀 17:00–23:00；泡泡特效已於 12/20 結束。櫸坂 17:00–22:00、市集 11:00–21:00，皆至 12/25，現場公告優先。",
-        "上野尚未買齊才在 09:35–10:25 逛 Yodobashi 秋葉原；若購物拖延，縮短 Radio 會館或 animate，不影響 13:00 已訂午餐。"
+        "上野尚未買齊才在 09:35–10:25 逛 Yodobashi 秋葉原；若購物拖延，縮短 Radio 會館或 animate，不影響 13:00 已訂午餐。",
+        "今治毛巾南青山店12/25臨時休業，優先今天買；買齊後不再安排其他毛巾店。"
       ],
       "unplaced": [
         {
@@ -3140,7 +3179,8 @@
       "ready": null,
       "notices": [
         "橫濱站購物全部為備選，11:35 須離開往港未來；過時或排隊立即跳過，確保 13:00 已訂午餐、14:30 入場及 15:00 午場演出。",
-        "晚餐維持原安排，兩場之間勿再跨區購物。"
+        "晚餐維持原安排，兩場之間勿再跨區購物。",
+        "今治毛巾備案（12/23未買到才去）：10:00–10:40 可用橫濱站東口 SOGO 6F タオル＆バス（今治謹製取扱店），B1F免稅櫃台，代替西口 Yodobashi；預留過站走至西口 VIVRE 的時間，13:00 午餐及演唱會不變。SOGO 免稅手續費1.55%，庫存與當日辦理條件請現場確認。"
       ]
     },
     {
@@ -3556,7 +3596,8 @@
     "12/21 魚政 18:30 已預訂兩位。",
     "12/24 bills 紅磚倉庫 13:00 已預訂兩位，11:30 舊訂位已改期。",
     "12/19 若留巨蛋城看聯名燈樹，原藥妝安排延後；12/23 已確認大國逛完。12/20 池袋買到大箱，午餐後先回赤羽放貨。",
-    "Tabelog 分數以各卡片查閱日期為準；未達 3.5 的動線備案不等同達標推薦。"
+    "Tabelog 分數以各卡片查閱日期為準；未達 3.5 的動線備案不等同達標推薦。",
+    "今治毛巾：12/23 表參道南青山官方店為主選（可免稅）；12/24 橫濱 SOGO 6F 僅為未買到時備案，12/25 南青山店休業。"
   ],
   "stays": [
     {
@@ -3734,6 +3775,13 @@
       "lon": 138.7658279,
       "source_url": "https://mapfan.com/spots/SC54H%2CJ%2C04",
       "checked": "2026-12-22"
+    },
+    "imabari_towel_aoyama": {
+      "name": "今治タオル 南青山店",
+      "lat": 35.6628028,
+      "lon": 139.7158972,
+      "source_url": "https://www.imabaritowel.jp/store",
+      "checked": "2026-12-23"
     }
   },
   "stations": {

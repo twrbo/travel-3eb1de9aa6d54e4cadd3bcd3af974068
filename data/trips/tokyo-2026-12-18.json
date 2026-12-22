@@ -1859,11 +1859,7 @@
       "hours": "09:30–22:00；個別賣場異動依店家公告。",
       "recommend": "若秋葉原已買齊就跳過；家電、3C、相機、玩具模型。",
       "source": "https://www.yodobashi.com/ec/store/map/0033/",
-      "sources": {
-        "備案：今治謹製取扱店": "https://www.imabari-kinsei.com/shops/",
-        "SOGO 橫濱6F 毛巾賣場": "https://www.sogo-seibu.jp/yokohama/brand/towel-%26-bath",
-        "SOGO 橫濱退稅與費用": "https://www.sogo-seibu.jp/global/yokohama"
-      }
+      "sources": {}
     },
     "yodobashi_ueno": {
       "kind": "shop",
@@ -1917,22 +1913,57 @@
       "recommend": "河口湖大橋、富士山及湖面倒影；若時間不足或雲霧遮山，可直接回河口湖站。",
       "source": "https://www.yamanashi-kankou.jp/kankou/spot/p1_3446.html"
     },
-    "imabari_towel_aoyama": {
-      "name": "今治毛巾 官方南青山店",
-      "local": "今治タオル 南青山店",
+    "roppongi_locker_spacer": {
+      "name": "六本木站置物櫃（SPACER）",
+      "local": "東京メトロ 六本木駅 改札外 コインロッカー",
+      "kind": "other",
+      "address": "東京都港区六本木6-1-25 六本木交差點方面改札外、3番出口付近",
+      "hours": "05:00–24:00；以現場與預約系統為準。",
+      "recommend": "寄放購物袋、模型及行李。小／中／大型每3小時 ¥300／¥400／¥600；24小時上限 ¥900／¥1,200／¥1,800。",
+      "note": [
+        "出六本木交差點方面改札往左（六本木ヒルズ側），3號出口前左側；在改札外，不需進站。",
+        "App可預約，空櫃未確認；滿櫃備案：六本木之丘 Metro Hat B1F，7:00–23:30，小／中／大¥400／500／700，僅交通系IC卡。"
+      ],
+      "source": "https://spacer.co.jp/base/op-261/",
+      "sources": {
+        "SPACER 位置、費用、預約": "https://spacer.co.jp/base/op-261/",
+        "六本木之丘備用置物櫃位置與費用": "https://www.roppongihills.com/information/index.html",
+        "東京地鐵六本木站置物櫃": "https://www.tokyometro.jp/station/roppongi/shop/coinlocker.html"
+      }
+    },
+    "ikeuchi_organic_tokyo": {
+      "name": "今治毛巾 IKEUCHI ORGANIC 東京店",
+      "local": "IKEUCHI ORGANIC TOKYO STORE",
       "kind": "shop",
       "required": true,
-      "address": "東京都港区南青山5-3-10 FROM-1st 2F 203号",
-      "hours": "10:30–19:00；12/23 正常營業日，12/25 臨時休業。",
-      "recommend": "選購今治認證浴巾、洗臉毛巾；可摸實品比較吸水性、厚薄與快乾性。",
-      "note": [
-        "官方標示 TAXFREE，結帳帶護照、確認退稅資料；依2026年11月起新制於出境海關確認後退稅。",
-        "表參道站 A5 出口步行約5分；款式與庫存未確認。"
-      ],
-      "source": "https://www.imabaritowel.jp/store",
+      "address": "東京都港区南青山6-2-13 2F",
+      "hours": "12/25（五）11:30–19:30（12/7–12/30延長）；12/31起休業。",
+      "recommend": "今治產有機棉浴巾、洗臉毛巾，實際摸材質比較厚薄與吸水性。官方確認 TAXFREE，備護照。",
+      "note": "表參道站 B3 出口步行約7分鐘。定位與款式庫存未確認；產品偏高級，現場依預算選購。",
+      "source": "https://www.ikeuchi.org/store/tokyostore/",
       "sources": {
-        "今治毛巾官方店鋪、休業及免稅": "https://www.imabaritowel.jp/store",
-        "日本海關退稅新制": "https://www.customs.go.jp/kaigairyoko/taxrefund.htm"
+        "東京店地址、商品與免稅": "https://www.ikeuchi.org/store/tokyostore/",
+        "官方店鋪免稅": "https://www.ikeuchi.org/store/",
+        "2026年末營業公告": "https://www.ikeuchi.org/information/news/2026/12/16/winter-close2026/"
+      }
+    },
+    "rabee_ueno": {
+      "name": "RABEE 上野機車用品店",
+      "local": "オートバイ用品店ラビー",
+      "kind": "shop",
+      "required": true,
+      "address": "東京都台東区上野7-9-18",
+      "hours": "11:00–19:00；每週四休；12/26（六）按正常營業日安排，未見臨休公告。",
+      "recommend": "1F 試戴皮革手套、夏季透氣手套；官方列 RS TAICHI、Alpinestars、KOMINE、ROUGH & ROAD 等，FIVE、JRP 與特定款式庫存待確認。",
+      "note": [
+        "官方標示 Tax-free Shop，可免稅，帶護照。",
+        "JR 上野站入谷口步行約2分鐘。"
+      ],
+      "source": "https://www.rabee.co.jp/",
+      "sources": {
+        "RABEE 官方店鋪、營業與免稅": "https://www.rabee.co.jp/",
+        "1樓手套品牌": "https://www.rabee.co.jp/1fl.html",
+        "交通": "https://www.rabee.co.jp/access.html"
       }
     }
   },
@@ -2863,7 +2894,7 @@
     {
       "date": "2026-12-23",
       "title": "秋葉原・銀座預約・原宿表參道・六本木聖誕",
-      "why": "早上保留秋葉原，11:50 離開前往銀座固定午餐。餐後逛原宿竹下通及表參道，順路到今治毛巾官方南青山店辦理免稅，再前往六本木 Midtown、聖誕市集及櫸坂，不折返新宿。",
+      "why": "早上保留秋葉原，11:50 離開前往銀座固定午餐。餐後原宿竹下通及表參道，傍晚先至六本木站寄物，再看 Midtown、六本木聖誕市集及櫸坂，晚餐後取物搭車回赤羽。",
       "items": [
         {
           "place": "yodobashi_akiba",
@@ -2936,51 +2967,51 @@
         {
           "place": "omotesando",
           "start": "16:50",
-          "end": "17:10",
+          "end": "17:25",
           "alternatives": [],
-          "note": "逛表參道 Hills、沿街燈飾；17:10 往表參道站 A5 方向，到今治毛巾官方店。",
+          "note": "逛表參道 Hills、沿街燈飾；17:25 離開，前往六本木站改札外置物櫃，先寄放購物袋再看燈。",
           "arrivalBuffer": 0
         },
         {
-          "place": "imabari_towel_aoyama",
-          "start": "17:25",
-          "end": "17:50",
-          "note": "今日主選；選購與免稅登記預留25分鐘。若需較久，可縮短 Midtown 逛燈時間。",
+          "place": "roppongi_locker_spacer",
+          "start": "18:00",
+          "end": "18:15",
+          "note": "先寄物；若滿櫃查 SPACER 或改 Metro Hat B1F，時間視找櫃情況順延，優先寄好再看燈。",
           "transport": {
             "from": "omotesando",
-            "depart": "17:10",
-            "total": 15,
-            "walkMinutes": 15,
-            "walk": "由表參道 Hills 順表參道往南青山 FROM-1st；表參道站 A5 出口後約5分，含沿街及進店預留15分。",
-            "source": "https://www.imabaritowel.jp/store"
+            "depart": "17:25",
+            "total": 35,
+            "walkMinutes": 35,
+            "walk": "沿表參道往六本木站，路線估計步行約29分鐘（含找置物櫃預留35分鐘）。提重物可搭計程車。",
+            "source": "https://spacer.co.jp/base/op-261/"
           }
         },
         {
           "place": "tokyo_midtown",
-          "start": "18:15",
-          "end": "18:40",
+          "start": "18:25",
+          "end": "18:50",
           "alternatives": [],
           "note": [
             "17:00–23:00 一般 MIDWINTER LIGHTS 燈光秀持續至 12/25，免費。",
             "泡泡特效已於 12/20 結束；12/23 不會有泡泡。"
           ],
           "transport": {
-            "from": "imabari_towel_aoyama",
-            "depart": "17:50",
-            "total": 25,
-            "walkMinutes": 25,
-            "walk": "步行約1.8公里至東京 Midtown（路線估計約21分鐘，含出店預留25分鐘）；提重物時可改搭計程車。"
+            "from": "roppongi_locker_spacer",
+            "depart": "18:15",
+            "total": 10,
+            "walkMinutes": 10,
+            "walk": "由六本木站3號出口附近改札外前往東京 Midtown Garden，預留10分鐘。"
           }
         },
         {
           "place": "keyakizaka",
-          "start": "19:00",
+          "start": "19:10",
           "end": "19:45",
           "alternatives": [],
           "note": "先到大屋根廣場逛聖誕市集（21:00 結束），再到櫸坂看燈飾及東京鐵塔（22:00 熄燈）。",
           "transport": {
             "from": "tokyo_midtown",
-            "depart": "18:40",
+            "depart": "18:50",
             "total": 20,
             "walk": "步行前往六本木之丘・大屋根廣場及櫸坂，約15–20分。"
           }
@@ -2996,7 +3027,7 @@
             "tempura_yamanoue",
             "iruca_roppongi"
           ],
-          "note": "市集和燈飾後在六本木用餐。豚組最後點餐 21:30；山之上天婦羅若選擇，宜提前且確認座位；入鹿 TOKYO 需提早（原資料 L.O. 19:40），不適合 20:00 才前往。",
+          "note": "市集和燈飾後在六本木用餐。豚組最後點餐 21:30；山之上天婦羅若選擇，宜提前且確認座位；入鹿 TOKYO 需提早（原資料 L.O. 19:40），不適合 20:00 才前往。 晚餐後回置物櫃取件。",
           "arrivalBuffer": 5,
           "mealLabel": "晚餐｜六本木",
           "transport": {
@@ -3007,14 +3038,27 @@
           }
         },
         {
+          "place": "roppongi_locker_spacer",
+          "start": "21:10",
+          "end": "21:20",
+          "note": "取回全部寄放物品；若寄在 Metro Hat B1F，直接在餐廳同棟取件後搭地鐵。",
+          "transport": {
+            "from": "butagumi_roppongi",
+            "depart": "21:00",
+            "total": 10,
+            "walkMinutes": 10,
+            "walk": "由 Metro Hat B2F 餐廳往六本木站3號出口附近寄物處。"
+          }
+        },
+        {
           "place": "hotel",
-          "start": "22:10",
+          "start": "22:25",
           "end": "",
           "alternatives": [],
           "note": "從六本木經惠比壽轉 JR 埼京線回赤羽；以當晚列車運行為準。",
           "arrivalBuffer": 0,
           "transport": {
-            "from": "butagumi_roppongi",
+            "from": "roppongi_locker_spacer",
             "total": 61,
             "walkMinutes": 22,
             "mode": "transit",
@@ -3040,7 +3084,7 @@
               }
             ],
             "approach": [
-              "豚組食堂（Metro Hat B2）往六本木站日比谷線月台，預留約9分。"
+              "取件後由六本木站改札外前往日比谷線月台，預留約9分鐘（含進站與提物）。"
             ],
             "arrivalWalk": [
               "赤羽西口出站到飯店，約 5 分。"
@@ -3048,20 +3092,20 @@
             "sources": {
               "東京地鐵惠比壽站": "https://www.tokyometro.jp/station/ebisu/index.html",
               "JR 東京近郊路線": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf"
-            }
+            },
+            "depart": "21:20"
           }
         }
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "13:00 銀座幸之羽（已預訂）、表參道今治毛巾（可免稅）、六本木聖誕燈飾",
+      "summary": "13:00 銀座幸之羽（已預訂）、表參道、六本木寄物及聖誕燈飾",
       "notices": [
         "12:50 到銀座幸之羽，13:00 已預訂。秋葉原 11:50 離開，預留搭車和找店時間。",
         "大國藥妝及 LUMINE 已逛完，取消新宿補逛；GRISE 同館選逛也移除。Hands 尚未回報完成，若仍有需求可另擇順路時段。",
-        "買模型盒可在銀座或原宿寄物，離開前取回；依實際置物櫃空位調整。",
         "Midtown 一般燈光秀 17:00–23:00；泡泡特效已於 12/20 結束。櫸坂 17:00–22:00、市集 11:00–21:00，皆至 12/25，現場公告優先。",
         "上野尚未買齊才在 09:35–10:25 逛 Yodobashi 秋葉原；若購物拖延，縮短 Radio 會館或 animate，不影響 13:00 已訂午餐。",
-        "今治毛巾南青山店12/25臨時休業，優先今天買；買齊後不再安排其他毛巾店。"
+        "寄物：六本木站改札外3號出口附近 SPACER 優先；可預約，若滿櫃改六本木之丘 Metro Hat B1F（7:00–23:30）。務必晚餐後取件，再搭日比谷線回赤羽。"
       ],
       "unplaced": [
         {
@@ -3179,14 +3223,13 @@
       "ready": null,
       "notices": [
         "橫濱站購物全部為備選，11:35 須離開往港未來；過時或排隊立即跳過，確保 13:00 已訂午餐、14:30 入場及 15:00 午場演出。",
-        "晚餐維持原安排，兩場之間勿再跨區購物。",
-        "今治毛巾備案（12/23未買到才去）：10:00–10:40 可用橫濱站東口 SOGO 6F タオル＆バス（今治謹製取扱店），B1F免稅櫃台，代替西口 Yodobashi；預留過站走至西口 VIVRE 的時間，13:00 午餐及演唱會不變。SOGO 免稅手續費1.55%，庫存與當日辦理條件請現場確認。"
+        "晚餐維持原安排，兩場之間勿再跨區購物。"
       ]
     },
     {
       "date": "2026-12-25",
-      "title": "板橋本店・澀谷購物・麻布台・丸之內燈飾",
-      "why": "龜之子本店 12/26 起休業，早上從赤羽經板橋採買後往澀谷。下午逛麻布台之丘，17:00 赴鮨りかく。晚餐後搭日比谷線往丸之內，從仲通走到行幸通與東京站，再搭 JR 回赤羽。",
+      "title": "板橋本店・澀谷・今治毛巾・麻布台・丸之內燈飾",
+      "why": "板橋本店後直往澀谷，購物後南青山今治毛巾免稅，接麻布台及17:00鮨りかく，晚間東京站丸之內。",
       "items": [
         {
           "place": "kamenoko_honten",
@@ -3286,8 +3329,8 @@
         {
           "place": "shibuya_109",
           "start": "13:50",
-          "end": "14:15",
-          "note": "優先看 3F、4F 的指定品牌，之後到 B1 aimerfeel。若上衣或洋裝要試穿，可在同館兩段購物時間彈性調配；14:45 需離開。",
+          "end": "14:10",
+          "note": "優先看3F、4F指定品牌，14:15至B1 aimerfeel，14:30離開。",
           "arrivalBuffer": 0,
           "transport": {
             "from": "shibu_hatsukoi",
@@ -3297,19 +3340,43 @@
         },
         {
           "place": "aimerfeel_shibuya",
-          "start": "14:20",
-          "end": "14:45",
-          "note": "同一棟 SHIBUYA109 B1F，免搭車；前一天若已買齊，改延長原商場購物；14:45 固定離開。",
+          "start": "14:15",
+          "end": "14:30",
+          "note": "同一棟 SHIBUYA109 B1F，免搭車；先逛必買品項，若橫濱已買齊可略過；14:30離開往南青山。",
           "optional": true,
           "arrivalBuffer": 0
         },
         {
+          "place": "ikeuchi_organic_tokyo",
+          "start": "14:55",
+          "end": "15:20",
+          "note": "選毛巾與免稅登記預留25分鐘，完成後直往麻布台。避免購物延誤17:00已訂鮨りかく。",
+          "transport": {
+            "from": "aimerfeel_shibuya",
+            "depart": "14:30",
+            "total": 25,
+            "walkMinutes": 25,
+            "walk": "由SHIBUYA109步行往南青山骨董通り（路線估計約21分鐘，含進店預留25分鐘）。也可搭銀座線一站到表參道，由B3出口步行。"
+          }
+        },
+        {
           "place": "azabudai_christmas",
-          "start": "15:25",
+          "start": "16:05",
           "end": "16:25",
           "highlights": [
             "市集最後一天。排隊太長就先看中央廣場，16:25 準時離開前往鮨りかく附近。"
-          ]
+          ],
+          "transport": {
+            "from": "ikeuchi_organic_tokyo",
+            "depart": "15:20",
+            "total": 45,
+            "walkMinutes": 45,
+            "walk": "步行約3.3公里、估計約40分鐘，含出入店預留45分鐘；如提重物或想多逛麻布台，建議計程車，車程依路況。 另一選項：步行往南青山七丁目站搭都營巴士都01往六本木一丁目站前，六本木一丁目站4號出口連通麻布台；現場查班次。",
+            "sources": {
+              "都營巴士南青山七丁目": "https://tobus.jp/sp/blsys/stop?ln=jp&poleno=4&routecode=6&stopid=1469&ud=1",
+              "麻布台交通": "https://www.azabudai-hills.com/access/index.html"
+            }
+          }
         },
         {
           "place": "sushi_rikaku",
@@ -3384,42 +3451,49 @@
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "板橋龜之子、澀谷109 aimerfeel、17:00 鮨りかく",
+      "summary": "澀谷購物、南青山今治毛巾、17:00 鮨りかく（已預訂）、丸之內燈飾",
       "notices": [
         "麻布台市集最後一天，排隊太長就先看中央廣場。16:25 離開市集，預留時間到鮨りかく附近，再於預約時間前一刻到店。",
         "晚餐結束時間未知；惠比壽不是回赤羽的直線動線，保留為候選，不承諾可看到晚間燈飾。",
         "晚餐後回麻布台看夜間聖誕樹需回走約 15 分；晚餐結束時間未確認，為彈性選逛。",
         "前往麻布台與用餐前，避免加買大紙箱或大量瓶裝品。",
         "三光白衣已取消，板橋直接搭車至澀谷 Hikarie；若錯過 10:38，搭 10:56 備用班次，維持 17:00 鮨りかく。",
-        "SHIBUYA109 B1F 有 aimerfeel；12/24 若已在橫濱買到，可用同館時段逛其他品牌。14:45 必須離館前往麻布台。"
+        "SHIBUYA109 B1F 有 aimerfeel；12/24 若已在橫濱買到，可用同館時段逛其他品牌。14:30 必須離館前往南青山。",
+        "上次的今治毛巾官方南青山店12/25休店，改 IKEUCHI ORGANIC 東京店（官方確認12/25營業至19:30且可免稅）。若要保留麻布台市集較長時間，可從毛巾店搭計程車。"
       ]
     },
     {
       "date": "2026-12-26",
       "showDepartureAtEnd": true,
-      "title": "上野補買・阿美橫町・返台",
-      "why": "退房寄放行李後從赤羽直達上野，站附近兩家商店只補缺品；午餐後散步逛阿美橫町。14:00 離開上野、回赤羽取行李、搭 Skyliner 往成田 T2。",
+      "title": "上野機車手套・阿美橫町・返台",
+      "why": "上午上野優先 RABEE 手套，往南吃午餐並補買伴手禮，14:00準時回赤羽領行李；原機場班次不變。",
       "items": [
         {
           "place": "yodobashi_ueno",
           "start": "10:00",
-          "end": "10:40",
-          "note": "回國前只補漏買小件；若前兩間已買齊，略過。",
+          "end": "10:35",
+          "note": "回國前只補漏買小件；已買齊就略過。11:00 RABEE 開門，先前往入谷口方向。",
           "optional": true,
           "arrivalBuffer": 5
         },
         {
-          "place": "aimerfeel_ueno",
+          "place": "rabee_ueno",
           "start": "11:00",
-          "end": "11:30",
-          "note": "上野 Marui 4F，最後補買；若橫濱或澀谷已買齊，略過並保留散步時間。",
-          "optional": true,
-          "arrivalBuffer": 5
+          "end": "11:45",
+          "note": "今天優先買機車手套，預留45分鐘試戴與免稅登記；11:45離店。",
+          "transport": {
+            "from": "yodobashi_ueno",
+            "depart": "10:35",
+            "total": 15,
+            "walkMinutes": 15,
+            "walk": "經JR上野站往入谷口方向，步行估計約9分鐘；含找店預留15分鐘。",
+            "source": "https://www.rabee.co.jp/access.html"
+          }
         },
         {
           "place": "sakura_yoshoku",
-          "start": "11:45",
-          "end": "12:40",
+          "start": "12:05",
+          "end": "12:50",
           "reservation": {
             "status": "unbooked"
           },
@@ -3427,58 +3501,38 @@
             "ueno_yabu_soba",
             "yoshiike_dining"
           ],
-          "note": "尚未確認訂位。若未逛上野兩家商店，11:30 開門即可先吃；等候過久就換店，14:00 仍固定離開上野。",
+          "note": "尚未訂位，店家排隊過久則改快速午餐；14:00必須離開上野。",
           "mealLabel": "午餐｜上野・御徒町",
           "arrivalBuffer": 3,
           "transport": {
-            "from": "hotel",
-            "depart": "10:55",
-            "total": 32,
-            "walkMinutes": 12,
-            "legs": [
-              {
-                "line": "JK",
-                "fromStation": "JK38",
-                "toStation": "JK29",
-                "direction": "京濱東北線各站停車往上野、御徒町；勿搭不停御徒町的快速",
-                "minutes": 14,
-                "wait": 6
-              }
-            ],
-            "approach": [
-              "由飯店步行到赤羽站並進站。"
-            ],
-            "arrivalWalk": [
-              "御徒町下車後步行至店家，搭電梯上 7F。"
-            ],
-            "sources": {
-              "赤羽京濱東北線週六各停班表": "https://timetables.jreast.co.jp/2612/timetable/tt0034/0034081.html"
-            }
+            "from": "rabee_ueno",
+            "depart": "11:45",
+            "total": 20,
+            "walkMinutes": 20,
+            "walk": "由上野站入谷口附近往御徒町、湯島方向，步行約14–15分鐘，預留20分鐘。"
           }
         },
         {
-          "place": "ueno_park",
-          "start": "12:55",
-          "end": "13:05",
-          "arrivalBuffer": 0,
+          "place": "aimerfeel_ueno",
+          "start": "13:00",
+          "end": "13:20",
+          "note": "僅前兩天未買齊才去；已完成就給阿美橫町更多時間。",
+          "optional": true,
+          "arrivalBuffer": 5,
           "transport": {
             "from": "sakura_yoshoku",
+            "depart": "12:50",
             "total": 10,
-            "walk": "由上野廣小路向北走到不忍池，約 10 分。"
-          },
-          "note": "時間緊可縮短散步或直接走向阿美橫町。"
+            "walkMinutes": 10,
+            "walk": "從湯島步行往上野 Marui，約8–10分鐘。"
+          }
         },
         {
           "place": "ueno_ameyoko",
-          "start": "13:15",
-          "end": "13:40",
-          "note": "二木の菓子等店集中買伴手禮，藥妝僅補漏買小件。14:00 離開上野，回飯店後整理進行李。",
-          "arrivalBuffer": 0,
-          "transport": {
-            "from": "ueno_park",
-            "total": 8,
-            "walk": "從不忍池往上野廣小路，沿市區步行前往阿美橫町，約 8 分。"
-          }
+          "start": "13:30",
+          "end": "13:45",
+          "note": "集中買伴手禮；上野公園不再固定安排，若先買齊可短暫散步，14:00固定離開。",
+          "arrivalBuffer": 0
         },
         {
           "place": "osdrug_ueno",
@@ -3486,7 +3540,7 @@
           "end": "13:55",
           "arrivalBuffer": 0,
           "optional": true,
-          "note": "有缺品才進店。排隊就略過，最晚 14:00 走向 JR 上野站，回赤羽取行李後搭車去成田。"
+          "note": "只補必需品，排隊就直接略過；14:00固定離開上野。"
         },
         {
           "place": "hotel",
@@ -3579,9 +3633,10 @@
         "09:00 退房、寄放行李。",
         "14:00 固定離開上野，15:10 前拿好行李。優先搭日暮里 16:05 Skyliner 63；16:25 的 65 號為備用。",
         "要辦日本退稅：護照與免稅品放在可查驗的位置，先到成田 T2 本館 3F 做海關確認，再托運。機場晚餐可跳過。",
-        "上野兩站可任選／全略過；若試穿、排隊或購物拖延，縮短公園散步，不得延遲 14:00 離開上野。"
+        "Yodobashi 與 aimerfeel 為可選；RABEE 優先，購物拖延就縮短阿美橫町，不得延遲 14:00 離開上野。",
+        "RABEE 11:00 開門，手套試戴優先；上野公園改可選，勿影響14:00離開及15:15飯店出發。"
       ],
-      "summary": "Yodobashi／aimerfeel 上野備選、14:00 離開上野、16:41 到成田 T2 站"
+      "summary": "11:00 RABEE 手套（可免稅）、14:00離開上野、成田返台"
     }
   ],
   "routingData": "tokyo-transit.json",
@@ -3591,13 +3646,13 @@
   "notices": [
     "購物更新 12/21：ABC-MART、New Balance 已逛，後續移除。Yodobashi 先逛 12/21 上野，12/23 秋葉原仍保留為備選；aimerfeel 12/24 橫濱、12/25 澀谷109、12/26 上野皆為順路選項，買齊即可跳過。 12/23 更新：大國藥妝、LUMINE 已逛完，晚間改六本木。 12/25 三光白衣取消。",
     "12/24 FTISLAND 兩場開演 15:00、19:00，入場時間與兩場之間晚餐參考當日。",
-    "12/26 保留上野散步與阿美橫町採買，14:00 離開上野，回赤羽領行李。",
+    "12/26 優先 RABEE 手套與阿美橫町採買，14:00 離開上野，回赤羽領行李。",
     "12/22 富士回遊來回已買，建議 12/21 07:50 到 JR 赤羽站領票，向站務確認乘車券起訖與進站方式。",
     "12/21 魚政 18:30 已預訂兩位。",
     "12/24 bills 紅磚倉庫 13:00 已預訂兩位，11:30 舊訂位已改期。",
     "12/19 若留巨蛋城看聯名燈樹，原藥妝安排延後；12/23 已確認大國逛完。12/20 池袋買到大箱，午餐後先回赤羽放貨。",
     "Tabelog 分數以各卡片查閱日期為準；未達 3.5 的動線備案不等同達標推薦。",
-    "今治毛巾：12/23 表參道南青山官方店為主選（可免稅）；12/24 橫濱 SOGO 6F 僅為未買到時備案，12/25 南青山店休業。"
+    "今治毛巾改12/25 IKEUCHI ORGANIC 東京店；12/24橫濱不安排毛巾；12/26 RABEE 上野手套優先。"
   ],
   "stays": [
     {
@@ -3776,11 +3831,25 @@
       "source_url": "https://mapfan.com/spots/SC54H%2CJ%2C04",
       "checked": "2026-12-22"
     },
-    "imabari_towel_aoyama": {
-      "name": "今治タオル 南青山店",
-      "lat": 35.6628028,
-      "lon": 139.7158972,
-      "source_url": "https://www.imabaritowel.jp/store",
+    "roppongi_locker_spacer": {
+      "name": "六本木站3號出口・寄物位置參考點",
+      "lat": 35.66322,
+      "lon": 139.73245,
+      "source_url": "https://spacer.co.jp/base/op-261/",
+      "checked": "2026-12-23"
+    },
+    "ikeuchi_organic_tokyo": {
+      "name": "IKEUCHI ORGANIC TOKYO STORE・地址參考點",
+      "lat": 35.6611361,
+      "lon": 139.7150111,
+      "source_url": "https://www.ikeuchi.org/store/tokyostore/",
+      "checked": "2026-12-23"
+    },
+    "rabee_ueno": {
+      "name": "RABEE・地址參考點",
+      "lat": 35.7148028,
+      "lon": 139.7796778,
+      "source_url": "https://www.rabee.co.jp/",
       "checked": "2026-12-23"
     }
   },

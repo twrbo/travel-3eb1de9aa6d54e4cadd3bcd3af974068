@@ -1,5 +1,6 @@
 ﻿"""Build all structured itineraries from the catalog and shared trip template."""
 from datetime import date, datetime, timedelta
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
@@ -24,6 +25,15 @@ def template(filename):
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]*\.html', filename):
         raise ValueError(f'Invalid template filename: {filename}')
     return (TEMPLATES / filename).read_text(encoding='utf-8-sig')
+
+
+def asset_version():
+    # A shared content version prevents browsers from mixing old CSS/JS with new pages.
+    digest = sha256()
+    for path in ('assets/css/navigation.css', 'assets/css/itinerary.css', 'assets/js/itinerary.js'):
+        digest.update(path.encode('utf-8'))
+        digest.update((ROOT / path).read_text(encoding='utf-8').encode('utf-8'))
+    return digest.hexdigest()[:12]
 
 
 def load(trip):
@@ -569,6 +579,7 @@ def render_trip(trip):
     footer = f'<p>{checked}時間依各地當地時間 · 交通時間為預估</p>'
     values = {
         'TITLE': title, 'DATES': date_range, 'NAV': NAV_PLACEHOLDER, 'TABS': tab_html, 'OPTIONS': '\n'.join(options),
+        'ASSETVERSION': asset_version(),
         'OVERVIEW': overview(data, cards, flights, stays), 'DAYS': '\n'.join(rendered_days),
         'RESTAURANTS': restaurant_overview(data, cards) if has_restaurants else '',
         'PLACES': required_places(data, cards) if show_required_places else '', 'FOOTER': footer, 'PAYLOAD': map_payload(data, cards, map_entries),

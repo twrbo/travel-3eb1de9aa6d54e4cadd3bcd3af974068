@@ -7,12 +7,21 @@ from pathlib import Path
 from unittest.mock import patch
 
 from render_trip import render_trip
+from trip_components import activity_start, departure_badge
 from trip_routes import RoutePlanner
 
 FRIDAY = date(2026, 12, 25)
 
 
 class TripRoutesTest(unittest.TestCase):
+    def test_departure_time_has_separate_highlight_and_respects_unknown_end(self):
+        item = {'start': '12:58', 'end': '13:25'}
+        self.assertEqual(activity_start(item), '<time datetime="12:58">12:58</time>')
+        self.assertIn('預計離開 <time datetime="13:25">13:25</time>', departure_badge(item))
+        self.assertIn('離開：午場散場', departure_badge({'end': '午場散場'}))
+        self.assertIn('離開時間未定', departure_badge({}))
+        self.assertEqual(departure_badge({}, has_next=False), '')
+
     def test_inserted_stop_invalidates_old_origin_and_uses_faster_bus(self):
         item = {
             'place': 'dinner', 'start': '17:00', 'arrivalBuffer': 15,

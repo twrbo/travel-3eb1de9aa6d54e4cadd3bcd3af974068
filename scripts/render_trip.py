@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 
-from trip_components import Cards, RESERVATION_LABELS, TYPES, disclosure, external, flight, notes, short_date, timing
+from trip_components import Cards, RESERVATION_LABELS, TYPES, activity_start, departure_badge, disclosure, external, flight, notes, short_date
 from trip_routes import RoutePlanner, clock
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -241,7 +241,7 @@ def render_day(day, data, cards, planner, flights, stays):
                     <span aria-live="polite" data-meal-count>1 / {count}</span>
                     <button type="button" data-meal-shift="1" aria-label="下一間餐廳">下一間 →</button>
                   </div>'''
-            heading = escape(f'{timing(item)} {item["mealLabel"]}')
+            heading = f'{activity_start(item)} <span>{escape(item["mealLabel"])}</span>{departure_badge(item, has_next=index < len(day["items"]))}'
             grid = ''.join(cards.activity(candidate, item, label if not offset else f'{label}-{offset}',
                                           day_date, anchor, candidate=offset)
                            for offset, candidate in enumerate(candidates))
@@ -254,7 +254,7 @@ def render_day(day, data, cards, planner, flights, stays):
             map_points.append((key, label, optional))
             map_points.extend((candidate, f'{label}-{offset}', True) for offset, candidate in enumerate(candidates[1:], start=1))
         else:
-            items.append(cards.activity(key, item, label, day_date, anchor, route=route_html))
+            items.append(cards.activity(key, item, label, day_date, anchor, route=route_html, has_next=index < len(day['items'])))
             map_points.append((key, label, optional))
         before_optional = (before_optional or (previous, previous_end)) if optional else None
         previous, previous_end = key, item.get('end')

@@ -231,6 +231,13 @@
   color: var(--category, var(--soft)); font-size: 12px;
 }
 .itinerary-trip .time { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; color: var(--soft); }
+.itinerary-trip .departure-badge {
+  display: inline-flex; align-items: baseline; gap: 5px; min-height: 26px;
+  padding: 3px 8px; border: 1px solid #85682c; border-radius: 7px;
+  background: #3b2c15; color: #ffe2a0; font-size: 12px; font-weight: 650;
+}
+.itinerary-trip .departure-badge time { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.itinerary-trip .departure-badge.flexible { background: var(--panel2); border-color: var(--line); color: var(--muted); }
 .itinerary-trip .badge { color: var(--category, var(--muted)); font-size: 13px; }
 .itinerary-trip .designated { color: var(--gold); padding: 0 6px; border: 1px solid #725a31; border-radius: 6px; font-size: 12px; }
 .itinerary-trip .local-name { color: var(--muted); overflow-wrap: anywhere; }
@@ -353,7 +360,7 @@
 .itinerary-trip .through-service { border-left-style: solid; color: var(--accent); }
 .itinerary-trip .walking-step { padding: 3px 0 7px 16px; color: var(--soft); font-size: 13px; }
 
-.itinerary-trip .meal-heading { margin: 12px 16px 4px; color: var(--food); font-size: 14px; }
+.itinerary-trip .meal-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin: 12px 16px 4px; color: var(--food); font-size: 14px; }
 .itinerary-trip :is(.meal-section, .meal-section > .completion-body) > .reservation-highlights { margin: 8px 16px; }
 .itinerary-trip .meal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr)); }
 .itinerary-trip .meal-grid .meal + .meal { border-inline-start: 1px solid var(--line); }

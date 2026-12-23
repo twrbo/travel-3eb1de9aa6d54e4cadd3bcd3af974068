@@ -53,9 +53,20 @@ def notes(values, css=''):
     return f'<ul class="{css}">' + ''.join(f'<li>{e(value)}</li>' for value in values) + '</ul>'
 
 
-def timing(item):
+def activity_start(item):
     start = item.get('start') or '時間待安排'
-    return f'{start}–{item["end"]}' if item.get('end') else start
+    return f'<time datetime="{e(start)}">{e(start)}</time>' if clock(start) is not None else e(start)
+
+
+def departure_badge(item, *, has_next=True):
+    end = item.get('end')
+    if clock(end) is not None:
+        return f'<span class="departure-badge">預計離開 <time datetime="{e(end)}">{e(end)}</time></span>'
+    if end:
+        return f'<span class="departure-badge flexible">離開：{e(end)}</span>'
+    if has_next:
+        return '<span class="departure-badge flexible">離開時間未定</span>'
+    return ''
 
 
 def disclosure(label, content):
@@ -325,7 +336,7 @@ class Cards:
               </div>
             </details>'''
 
-    def activity(self, key, item, label, day, anchor, *, candidate=None, route=''):
+    def activity(self, key, item, label, day, anchor, *, candidate=None, route='', has_next=True):
         place = self.places[key]
         kind = place['kind']
         alternative = bool(candidate)
@@ -333,7 +344,7 @@ class Cards:
         category = ('備選' if alternative else '主選') if kind == 'food' else TYPES[kind]
         number = icon('home') if kind == 'stay' else e(str(label))
         designation = '<span class="designated">指定</span>' if place.get('required') else ''
-        time = e(timing(item)) + ' ' if kind != 'food' else ''
+        time = activity_start(item) + departure_badge(item, has_next=has_next) if kind != 'food' else ''
         reservation = item.get('reservation', {}) if not alternative else {}
         reservation_html = reservation_disclosure(reservation, day, item.get('start'))
         reminders = notes(reservation.get('reminders'), 'reservation-highlights')

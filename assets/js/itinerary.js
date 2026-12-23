@@ -9,6 +9,7 @@
   }).observe(controls);
   const maps = new Map();
   const mapLoaders = new Map();
+  const completedCards = new Map();
   let active = null;
 
   function defaultPanel() {
@@ -50,6 +51,8 @@
       if (active !== panelId) return;
       const target = stop && document.getElementById(stop);
       if (target) {
+        // Search results and daily shortcuts must remain usable for completed stops.
+        completedCards.get(target.closest('.itinerary-stop'))?.reveal();
         const grid = target.closest('.meal-grid');
         if (grid) grid.scrollLeft += target.getBoundingClientRect().left - grid.getBoundingClientRect().left;
         target.tabIndex = -1;
@@ -73,6 +76,124 @@
       event.preventDefault();
       open(active, link.hash.slice(1));
     });
+  });
+
+  // Keep private completion state on this browser, scoped to this itinerary.
+  // Date + place + title survive time changes and insertion/reordering of other stops.
+  const completionStorageKey = 'travel.completed.v1:' + location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
+  function readCompleted() {
+    try {
+      const values = JSON.parse(localStorage.getItem(completionStorageKey) || '[]');
+      return new Set(Array.isArray(values) ? values.filter(value => typeof value === 'string') : []);
+    } catch {
+      return new Set();
+    }
+  }
+  let completed = readCompleted();
+  document.querySelectorAll('.panel[data-date]').forEach(panel => {
+    const occurrences = new Map();
+    const controls = [];
+    const stops = panel.querySelectorAll('.itinerary-list > .itinerary-stop');
+    if (!stops.length) return;
+    const progress = document.createElement('p');
+    progress.className = 'completion-progress';
+    progress.setAttribute('role', 'status');
+    panel.querySelector('.dayhead').append(progress);
+    function updateProgress() {
+      progress.textContent = `已完成 ${controls.filter(control => control.checked).length} / ${controls.length} 項`;
+    }
+    stops.forEach(stop => {
+      const meal = stop.matches('.meal-section');
+      const card = meal ? stop.querySelector('.meal[data-place]') : stop;
+      const heading = card.querySelector('.activity-content h3');
+      const title = heading.cloneNode(true);
+      title.querySelector('.activity-number')?.remove();
+      const name = title.textContent.trim();
+      const time = meal ? stop.querySelector('.meal-heading').textContent.trim()
+        : [...card.querySelector('.time').childNodes].filter(node => node.nodeType === Node.TEXT_NODE)
+          .map(node => node.textContent).join('').trim();
+      const identity = JSON.stringify([panel.dataset.date, card.dataset.place, name]);
+      const occurrence = (occurrences.get(identity) || 0) + 1;
+      occurrences.set(identity, occurrence);
+      const key = JSON.stringify([identity, occurrence]);
+
+      const body = document.createElement('div');
+      body.className = 'completion-body';
+      body.id = stop.id + '-completion-body';
+      body.append(...stop.childNodes);
+
+      const bar = document.createElement('div');
+      bar.className = 'completion-bar';
+      const label = document.createElement('label');
+      label.className = 'completion-check';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.setAttribute('aria-label', '標記完成：' + (meal ? time : name));
+      const caption = document.createElement('span');
+      label.append(checkbox, caption);
+      const summary = document.createElement('div');
+      summary.className = 'completion-summary';
+      const summaryTitle = document.createElement('strong');
+      summaryTitle.textContent = name;
+      const summaryMeta = document.createElement('span');
+      summaryMeta.textContent = time;
+      summary.append(summaryTitle, summaryMeta);
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'completion-toggle';
+      toggle.setAttribute('aria-controls', body.id);
+      bar.append(label, summary, toggle);
+      stop.append(bar, body);
+      controls.push(checkbox);
+
+      function setCollapsed(collapsed) {
+        body.hidden = collapsed;
+        stop.classList.toggle('is-completed-collapsed', collapsed);
+        summary.hidden = !collapsed;
+        toggle.textContent = collapsed ? '展開' : '收合';
+        toggle.setAttribute('aria-expanded', String(!collapsed));
+        toggle.setAttribute('aria-label', toggle.textContent + '：' + name);
+      }
+      function apply(checked) {
+        checkbox.checked = checked;
+        caption.textContent = checked ? '已完成' : '完成';
+        toggle.hidden = !checked;
+        stop.classList.toggle('is-completed', checked);
+        setCollapsed(checked);
+      }
+      apply(completed.has(key));
+      checkbox.addEventListener('change', () => {
+        // Read the latest stored values so changes in another tab aren't overwritten.
+        try {
+          const saved = localStorage.getItem(completionStorageKey);
+          if (saved !== null) completed = readCompleted();
+        } catch {}
+        if (checkbox.checked) completed.add(key);
+        else completed.delete(key);
+        apply(checkbox.checked);
+        updateProgress();
+        try {
+          localStorage.setItem(completionStorageKey, JSON.stringify([...completed]));
+        } catch {
+          progress.textContent += '（此瀏覽器無法儲存）';
+        }
+      });
+      toggle.addEventListener('click', () => setCollapsed(!body.hidden));
+      completedCards.set(stop, {
+        reveal: () => { if (body.hidden) setCollapsed(false); },
+        sync: () => {
+          const checked = completed.has(key);
+          if (checked !== checkbox.checked) apply(checked);
+          updateProgress();
+        }
+      });
+    });
+    updateProgress();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key !== completionStorageKey && event.key !== null) return;
+    completed = readCompleted();
+    completedCards.forEach(control => control.sync());
   });
 
   const search = document.getElementById('trip-search');

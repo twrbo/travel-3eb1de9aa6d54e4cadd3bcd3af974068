@@ -197,11 +197,13 @@
 .itinerary-trip .completion-check input:checked + span::before { content: "✓"; }
 .itinerary-trip .completion-check input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 4px; }
 .itinerary-trip .completion-summary {
-  display: grid; gap: 2px; width: 100%; min-height: 44px; padding: 10px 16px;
+  display: flex; align-items: center; width: 100%; min-width: 0; height: 44px; padding: 0 16px;
   border: 0; border-radius: 14px 14px 0 0; background: #18271f; text-align: start;
 }
-.itinerary-trip .completion-summary strong { color: var(--text); font-size: 14px; overflow-wrap: anywhere; }
-.itinerary-trip .completion-summary span { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.itinerary-trip .completion-summary strong {
+  flex: 1; min-width: 0; color: var(--text); font-size: 14px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .itinerary-trip .completion-summary:hover { background: #203429; }
 .itinerary-trip .is-completed-collapsed .completion-summary { border-radius: 14px; }
 .itinerary-trip .is-completed-collapsed { border-top-color: var(--accent); }

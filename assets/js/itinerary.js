@@ -114,9 +114,6 @@
       const title = heading.cloneNode(true);
       title.querySelector('.activity-number')?.remove();
       const name = title.textContent.trim();
-      const time = meal ? stop.querySelector('.meal-heading').textContent.trim()
-        : [...card.querySelector('.time').childNodes].filter(node => node.nodeType === Node.TEXT_NODE)
-          .map(node => node.textContent).join('').trim();
       const identity = JSON.stringify([panel.dataset.date, card.dataset.place, name]);
       const occurrence = (occurrences.get(identity) || 0) + 1;
       occurrences.set(identity, occurrence);
@@ -131,7 +128,7 @@
       label.className = 'completion-check';
       const checkbox = document.createElement('input');
       checkbox.type = 'checkbox';
-      checkbox.setAttribute('aria-label', '標記完成：' + (meal ? time : name));
+      checkbox.setAttribute('aria-label', '標記完成：' + name);
       checkbox.setAttribute('aria-controls', body.id);
       const dot = document.createElement('span');
       dot.setAttribute('aria-hidden', 'true');
@@ -139,12 +136,11 @@
       const summary = document.createElement('button');
       summary.type = 'button';
       summary.className = 'completion-summary';
+      summary.title = name;
       summary.setAttribute('aria-controls', body.id);
       const summaryTitle = document.createElement('strong');
       summaryTitle.textContent = name;
-      const summaryMeta = document.createElement('span');
-      summaryMeta.textContent = time;
-      summary.append(summaryTitle, summaryMeta);
+      summary.append(summaryTitle);
       stop.append(label, summary, body);
       controls.push(checkbox);
 

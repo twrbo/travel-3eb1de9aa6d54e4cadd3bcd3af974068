@@ -1016,6 +1016,20 @@
       "line": "F",
       "nameSource": "https://www.tokyometro.jp/station/line_fukutoshin/index.html",
       "nameChecked": "2026-12-20"
+    },
+    "G12": {
+      "name": "三越前",
+      "local": "三越前",
+      "line": "G",
+      "nameSource": "https://www.tokyometro.jp/station/line_ginza/index.html",
+      "nameChecked": "2026-12-23"
+    },
+    "JY05": {
+      "name": "上野",
+      "local": "上野",
+      "line": "JY",
+      "nameSource": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf",
+      "nameChecked": "2026-12-23"
     }
   },
   "routes": [

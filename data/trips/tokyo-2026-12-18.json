@@ -534,7 +534,10 @@
       "hours": "11:00–21:00；臨休依門市公告",
       "recommend": "保養、彩妝、防曬與美妝採買",
       "source": "https://www.cosme.net/store/flagship/tokyo/",
-      "note": ""
+      "note": "",
+      "sources": {
+        "原宿旗艦店營業時間與免稅": "https://www.cosme.net/store/shop/tokyo/"
+      }
     },
     "takeshita_street": {
       "name": "原宿竹下通・可麗餅",
@@ -599,13 +602,16 @@
       "name": "Pacifico Yokohama 國立大廳",
       "kind": "spot",
       "address": "神奈川県横浜市西区みなとみらい1-1-1",
-      "hours": "12/24 午場 14:00 入場、15:00 開演，晚場 18:00 入場、19:00 開演。",
+      "hours": "12/24 週邊先行 10:30–13:30；午場 14:00 入場、15:00 開演，晚場 18:00 入場、19:00 開演。",
       "recommend": "FTISLAND 下午與晚上兩場",
       "source": "https://www.ftisland-official.jp/post/261006",
       "note": "兩場之間留在會場附近，票券資料未提供。",
       "required": true,
       "sources": {
-        "PACIFICO 橫濱國立大廳": "https://www.pacifico.co.jp/access"
+        "PACIFICO 橫濱國立大廳": "https://www.pacifico.co.jp/access",
+        "FTISLAND 週邊販售公告": "https://www.ftisland-official.jp/post/261214",
+        "CD 販售及抽選公告": "https://www.ftisland-official.jp/post/261221_2",
+        "FTISLAND 場次時間": "https://www.ftisland-official.jp/post/261212_2"
       }
     },
     "tsukiji_market": {
@@ -1085,7 +1091,7 @@
       "address": "〒101-0028 東京都千代田区神田花岡町1-1",
       "hours": "每日 09:30–22:00；個別櫃位依公告。",
       "recommend": "優先家電、3C、相機；6F 玩具、模型、扭蛋。",
-      "note": "秋葉原站旁，12/21 上野尚未買齊再補逛。",
+      "note": "秋葉原站旁；今日午餐後補逛，已完成品項可直接跳過。",
       "source": "https://www.yodobashi.com/ec/store/0018/",
       "sources": {
         "秋葉原店交通": "https://www.yodobashi-akiba.com/information/access_map.html",
@@ -1821,11 +1827,13 @@
       "local": "エメフィール 上野マルイ店",
       "address": "東京都台東区上野6-15-1 上野マルイ 4F",
       "hours": "11:00–20:00；年末異動依商場公告。",
-      "recommend": "逛內衣、內褲與居家服，試穿／採寸依現場服務與排隊狀況；若前一站已買齊即可略過。",
+      "recommend": "優先超盛ブラ、脇高ブラ；試穿與採寸依現場排隊，並確認適合尺寸。",
       "source": "https://www.0101.co.jp/058/shop-guide/shop-detail.html?shop_id=1665",
       "sources": {
-        "aimerfeel 東京都店舖一覧": "https://shop.aimerfeel.jp/shop-list/store/sPREF13"
-      }
+        "aimerfeel 東京都店舖一覧": "https://shop.aimerfeel.jp/shop-list/store/sPREF13",
+        "上野 Marui 免稅規則": "https://www.0101.co.jp/058/news/detail.html?article_seq=126205&article_type=sto"
+      },
+      "note": "上野 Marui 2F 免稅櫃台 20:00 截止，商場手續費為免稅商品金額的 1.55%；此櫃是否適用請先向店員確認。"
     },
     "aimerfeel_shibuya": {
       "kind": "shop",
@@ -1965,6 +1973,21 @@
         "1樓手套品牌": "https://www.rabee.co.jp/1fl.html",
         "交通": "https://www.rabee.co.jp/access.html"
       }
+    },
+    "urban_doors_coredo": {
+      "name": "URBAN RESEARCH DOORS 日本橋 COREDO室町3・3F",
+      "local": "アーバンリサーチ ドアーズ コレド室町店",
+      "kind": "shop",
+      "address": "東京都中央区日本橋室町1-5-5 COREDO室町3 3F",
+      "hours": "平日 11:00–20:00；週末及國定假日 10:00–20:00。",
+      "recommend": "男女日系質感服飾、外套、針織及配件；DOORS、かぐれ、RODE SKO、SMELLY。",
+      "note": "三越前站 A4 出口直結 COREDO 室町3；商場官網列可免稅，備妥護照。此店為 DOORS 支線，不是所有 URBAN RESEARCH 品牌的集合店。",
+      "source": "https://www.urban-research.co.jp/shop/store4/3_43/",
+      "sources": {
+        "商場官方營業與免稅": "https://mitsui-shopping-park.com/urban/muromachi/store/600341.html",
+        "三越前站 A4 直結": "https://mfshogyo.mitsuifudosan.co.jp/popup/muromachi3/index.html"
+      },
+      "required": true
     }
   },
   "days": [
@@ -2893,34 +2916,9 @@
     },
     {
       "date": "2026-12-23",
-      "title": "秋葉原・銀座預約・原宿表參道・六本木聖誕",
-      "why": "早上保留秋葉原，11:50 離開前往銀座固定午餐。餐後原宿竹下通及表參道，傍晚先至六本木站寄物，再看 Midtown、六本木聖誕市集及櫸坂，晚餐後取物搭車回赤羽。",
+      "title": "銀座預約・日本橋 DOORS・秋葉原・上野 aimerfeel・原宿 @cosme・六本木",
+      "why": "晚起先直接赴銀座固定午餐，餐後沿銀座線往三越前、日本橋 DOORS、秋葉原及上野 aimerfeel；再搭山手線至原宿 @cosme，最後六本木先寄物、看燈飾、晚餐與取物。這樣不用為內衣繞到澀谷。",
       "items": [
-        {
-          "place": "yodobashi_akiba",
-          "start": "09:35",
-          "end": "10:25",
-          "note": "12/21 上野若已買齊可略過，直接逛 Radio 會館；否則 09:35 優先補逛大型秋葉原店，10:25 離開往電氣街。",
-          "optional": true,
-          "arrivalBuffer": 0
-        },
-        {
-          "place": "radio_kaikan",
-          "start": "10:35",
-          "end": "11:05",
-          "note": [
-            "集中看模型、公仔及收藏店，預留 30 分。",
-            "買模型盒可在銀座、原宿、新宿寄物。"
-          ],
-          "arrivalBuffer": 0
-        },
-        {
-          "place": "animate_akihabara",
-          "start": "11:15",
-          "end": "11:50",
-          "note": "優先看 1 號館周邊。11:50 離開秋葉原，從北側步行到末廣町搭銀座線，預留時間到銀座幸之羽報到。",
-          "arrivalBuffer": 0
-        },
         {
           "place": "ginza_konoha",
           "start": "13:00",
@@ -2943,83 +2941,236 @@
             ]
           },
           "alternatives": [],
-          "note": "",
-          "departure": {
+          "note": "晚起，早上不再排秋葉原；直接前往已預訂的午餐，13:00 不變，原定 12:50 到店。若已出發，以手上實際路線為準。",
+          "transport": {
+            "from": "hotel",
+            "total": 46,
+            "mode": "transit",
+            "walkMinutes": 21,
+            "legs": [
+              {
+                "line": "JU",
+                "fromStation": "JU04",
+                "toStation": "JU01",
+                "direction": "上野東京線往東京方向，確認直通東京站",
+                "minutes": 20,
+                "wait": 5
+              }
+            ],
+            "approach": [
+              "赤羽飯店步行至 JR 赤羽站，含進站約 5 分。"
+            ],
+            "arrivalWalk": [
+              "東京站出站後步行往銀座五丁目並木通大樓，含上 8F 約 16 分。"
+            ],
+            "sources": {
+              "JR 路線圖": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf",
+              "銀座幸之羽交通": "https://ginza-konoha.com/access/"
+            }
+          }
+        },
+        {
+          "place": "urban_doors_coredo",
+          "start": "15:05",
+          "end": "15:30",
+          "note": "固定午餐結束後先逛日本橋 DOORS，正好是銀座往秋葉原的方向；購物時間依午餐實際結束調整。",
+          "arrivalBuffer": 0,
+          "transport": {
+            "from": "ginza_konoha",
+            "total": 20,
+            "mode": "transit",
+            "walkMinutes": 10,
+            "legs": [
+              {
+                "line": "G",
+                "fromStation": "G09",
+                "toStation": "G12",
+                "direction": "往淺草，三越前下車",
+                "minutes": 5,
+                "wait": 5
+              }
+            ],
+            "approach": [
+              "餐廳下樓到銀座線月台，預留約 6 分。"
+            ],
+            "arrivalWalk": [
+              "三越前站 A4 出口直達 COREDO 室町3，搭電梯至 3F 估 4 分。"
+            ],
+            "sources": {
+              "銀座線站序": "https://www.tokyometro.jp/station/line_ginza/index.html",
+              "COREDO 交通": "https://mfshogyo.mitsuifudosan.co.jp/popup/muromachi3/index.html"
+            }
+          }
+        },
+        {
+          "place": "yodobashi_akiba",
+          "start": "15:55",
+          "end": "16:30",
+          "note": "先補家電、3C；若已買齊就縮短時間。",
+          "arrivalBuffer": 0,
+          "transport": {
+            "from": "urban_doors_coredo",
+            "total": 25,
+            "mode": "transit",
+            "walkMinutes": 16,
+            "legs": [
+              {
+                "line": "G",
+                "fromStation": "G12",
+                "toStation": "G14",
+                "direction": "往淺草，末廣町下車",
+                "minutes": 4,
+                "wait": 5
+              }
+            ],
+            "approach": [
+              "COREDO 3F 下樓到銀座線月台，預留約 6 分。"
+            ],
+            "arrivalWalk": [
+              "末廣町下車，往秋葉原站昭和通口側的 Yodobashi，預留約 10 分。"
+            ],
+            "sources": {
+              "銀座線站序": "https://www.tokyometro.jp/station/line_ginza/index.html",
+              "末廣町乘車時間參考": "https://www.navitime.co.jp/transfer/searchlist?dnvStationCode=00008527&orvStationCode=00002964",
+              "Yodobashi 交通": "https://www.yodobashi.com/ec/store/map/0018/"
+            }
+          }
+        },
+        {
+          "place": "radio_kaikan",
+          "start": "16:40",
+          "end": "16:55",
+          "note": "模型、公仔等收藏品，優先目的商品；如要多逛，縮短 animate。",
+          "arrivalBuffer": 0
+        },
+        {
+          "place": "animate_akihabara",
+          "start": "17:05",
+          "end": "17:20",
+          "note": "視購物進度短逛；若前面耗時，直接去上野。",
+          "arrivalBuffer": 0,
+          "optional": true
+        },
+        {
+          "place": "aimerfeel_ueno",
+          "start": "17:45",
+          "end": "18:20",
+          "note": "超盛ブラ／脇高ブラ；預留採寸、試穿及結帳，先確認免稅方式。",
+          "arrivalBuffer": 0,
+          "transport": {
             "from": "animate_akihabara",
-            "at": "11:50"
+            "total": 25,
+            "mode": "transit",
+            "walkMinutes": 16,
+            "legs": [
+              {
+                "line": "G",
+                "fromStation": "G14",
+                "toStation": "G16",
+                "direction": "往淺草，上野下車",
+                "minutes": 4,
+                "wait": 5
+              }
+            ],
+            "approach": [
+              "從 animate 走至末廣町站，含進站約 9 分。"
+            ],
+            "arrivalWalk": [
+              "上野站出站至 Marui 4F，預留約 7 分。"
+            ],
+            "sources": {
+              "銀座線": "https://www.tokyometro.jp/station/line_ginza/index.html",
+              "aimerfeel 官方店舖": "https://shop.aimerfeel.jp/shop-list/store/sPREF13"
+            }
           }
         },
         {
           "place": "cosme_tokyo",
-          "start": "15:35",
-          "end": "16:00",
-          "alternatives": [],
-          "note": "午餐後到表參道，再步行往原宿 @cosme；依銀座午餐結束時間調整。"
-        },
-        {
-          "place": "takeshita_street",
-          "start": "16:05",
-          "end": "16:35",
-          "alternatives": [],
-          "note": "",
-          "arrivalBuffer": 0
-        },
-        {
-          "place": "omotesando",
-          "start": "16:50",
-          "end": "17:25",
-          "alternatives": [],
-          "note": "逛表參道 Hills、沿街燈飾；17:25 離開，前往六本木站改札外置物櫃，先寄放購物袋再看燈。",
-          "arrivalBuffer": 0
-        },
-        {
-          "place": "roppongi_locker_spacer",
-          "start": "18:00",
-          "end": "18:15",
-          "note": "先寄物；若滿櫃查 SPACER 或改 Metro Hat B1F，時間視找櫃情況順延，優先寄好再看燈。",
+          "start": "19:10",
+          "end": "19:40",
+          "note": "原宿站前旗艦店 21:00 關門。竹下通、表參道改成購物提前結束才選逛；晚了直接去六本木。",
+          "arrivalBuffer": 0,
           "transport": {
-            "from": "omotesando",
-            "depart": "17:25",
-            "total": 35,
-            "walkMinutes": 35,
-            "walk": "沿表參道往六本木站，路線估計步行約29分鐘（含找置物櫃預留35分鐘）。提重物可搭計程車。",
-            "source": "https://spacer.co.jp/base/op-261/"
+            "from": "aimerfeel_ueno",
+            "total": 50,
+            "mode": "transit",
+            "walkMinutes": 10,
+            "legs": [
+              {
+                "line": "JY",
+                "fromStation": "JY05",
+                "toStation": "JY19",
+                "direction": "山手線內回り，經池袋、新宿往原宿",
+                "minutes": 35,
+                "wait": 5
+              }
+            ],
+            "approach": [
+              "上野 Marui 下樓至 JR 上野站，含進站預留 7 分。"
+            ],
+            "arrivalWalk": [
+              "原宿站出站前往 @cosme TOKYO，預留 3 分。"
+            ],
+            "sources": {
+              "JR 路線圖": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf",
+              "上野至原宿乘車時間參考": "https://www.jorudan.co.jp/norikae/route/%E4%B8%8A%E9%87%8E_%E5%8E%9F%E5%AE%BF.html",
+              "@cosme TOKYO": "https://www.cosme.net/store/shop/tokyo/"
+            }
           }
         },
         {
-          "place": "tokyo_midtown",
-          "start": "18:25",
-          "end": "18:50",
-          "alternatives": [],
-          "note": [
-            "17:00–23:00 一般 MIDWINTER LIGHTS 燈光秀持續至 12/25，免費。",
-            "泡泡特效已於 12/20 結束；12/23 不會有泡泡。"
-          ],
+          "place": "roppongi_locker_spacer",
+          "start": "20:10",
+          "end": "20:20",
+          "note": "優先寄放購物袋；滿櫃改 Metro Hat B1F；晚餐與燈飾後務必取回。",
+          "arrivalBuffer": 0,
           "transport": {
-            "from": "roppongi_locker_spacer",
-            "depart": "18:15",
-            "total": 10,
-            "walkMinutes": 10,
-            "walk": "由六本木站3號出口附近改札外前往東京 Midtown Garden，預留10分鐘。"
+            "from": "cosme_tokyo",
+            "total": 30,
+            "mode": "transit",
+            "walkMinutes": 21,
+            "legs": [
+              {
+                "line": "C",
+                "fromStation": "C03",
+                "toStation": "C05",
+                "direction": "千代田線往綾瀨，乃木坂下車",
+                "minutes": 4,
+                "wait": 5
+              }
+            ],
+            "approach": [
+              "從 @cosme 步行至明治神宮前千代田線月台，約 6 分。"
+            ],
+            "arrivalWalk": [
+              "乃木坂出站後步行往六本木站 3 號出口附近改札外置物櫃，含找櫃約 15 分。"
+            ],
+            "sources": {
+              "明治神宮前站": "https://www.tokyometro.jp/station/meiji-jingumae/index.html",
+              "乃木坂站": "https://www.tokyometro.jp/station/nogizaka/index.html",
+              "SPACER 寄物": "https://spacer.co.jp/base/op-261/"
+            }
           }
         },
         {
           "place": "keyakizaka",
-          "start": "19:10",
-          "end": "19:45",
-          "alternatives": [],
-          "note": "先到大屋根廣場逛聖誕市集（21:00 結束），再到櫸坂看燈飾及東京鐵塔（22:00 熄燈）。",
+          "start": "20:30",
+          "end": "20:50",
+          "note": "先看聖誕市集（21:00 結束）與櫸坂（22:00 熄燈）；若逛街拖延，直接看櫸坂，市集取消。",
+          "arrivalBuffer": 0,
           "transport": {
-            "from": "tokyo_midtown",
-            "depart": "18:50",
-            "total": 20,
-            "walk": "步行前往六本木之丘・大屋根廣場及櫸坂，約15–20分。"
+            "from": "roppongi_locker_spacer",
+            "total": 10,
+            "walkMinutes": 10,
+            "mode": "walking",
+            "walk": "由六本木站往六本木之丘大屋根廣場，預留10分。",
+            "source": "https://www.roppongihills.com/sp/christmashills/"
           }
         },
         {
           "place": "butagumi_roppongi",
-          "start": "20:00",
-          "end": "21:00",
+          "start": "21:00",
+          "end": "21:40",
           "reservation": {
             "status": "unbooked"
           },
@@ -3027,35 +3178,54 @@
             "tempura_yamanoue",
             "iruca_roppongi"
           ],
-          "note": "市集和燈飾後在六本木用餐。豚組最後點餐 21:30；山之上天婦羅若選擇，宜提前且確認座位；入鹿 TOKYO 需提早（原資料 L.O. 19:40），不適合 20:00 才前往。 晚餐後回置物櫃取件。",
-          "arrivalBuffer": 5,
+          "note": "豚組 21:30 最後點餐，若排隊過久或午餐很飽，可改外帶／回赤羽用餐，不影響後面的 Midtown。原備選山之上與入鹿 TOKYO 都不適合此晚餐時段，只有提前抵達且確認營業才考慮。",
+          "arrivalBuffer": 0,
           "mealLabel": "晚餐｜六本木",
           "transport": {
             "from": "keyakizaka",
             "total": 10,
-            "walk": "從櫸坂／市集所在的六本木之丘步行至 Metro Hat B2，約10分。",
+            "walkMinutes": 10,
+            "mode": "walking",
+            "walk": "從櫸坂／市集步行至 Metro Hat B2，約10分。",
             "source": "https://www.butagumi.com/shokudo/access/index.html"
           }
         },
         {
-          "place": "roppongi_locker_spacer",
-          "start": "21:10",
-          "end": "21:20",
-          "note": "取回全部寄放物品；若寄在 Metro Hat B1F，直接在餐廳同棟取件後搭地鐵。",
+          "place": "tokyo_midtown",
+          "start": "21:55",
+          "end": "22:10",
+          "note": "優先保留一般 MIDWINTER LIGHTS 燈光演出，23:00 結束；12/20 泡泡特效已結束。",
+          "arrivalBuffer": 0,
           "transport": {
             "from": "butagumi_roppongi",
-            "depart": "21:00",
+            "total": 15,
+            "walkMinutes": 15,
+            "mode": "walking",
+            "walk": "由六本木之丘 Metro Hat 步行經六本木交差點至 Midtown Garden，約15分。",
+            "source": "https://www.tokyo-midtown.com/jp/access/public-transport/"
+          }
+        },
+        {
+          "place": "roppongi_locker_spacer",
+          "start": "22:20",
+          "end": "22:30",
+          "note": "務必取回全部寄放物品；若寄在 Metro Hat B1F，回同棟領取（23:30前）。",
+          "arrivalBuffer": 0,
+          "transport": {
+            "from": "tokyo_midtown",
             "total": 10,
             "walkMinutes": 10,
-            "walk": "由 Metro Hat B2F 餐廳往六本木站3號出口附近寄物處。"
+            "mode": "walking",
+            "walk": "由 Midtown Garden 步行回六本木站 3 號出口附近改札外寄物處。",
+            "source": "https://spacer.co.jp/base/op-261/"
           }
         },
         {
           "place": "hotel",
-          "start": "22:25",
+          "start": "23:35",
           "end": "",
           "alternatives": [],
-          "note": "從六本木經惠比壽轉 JR 埼京線回赤羽；以當晚列車運行為準。",
+          "note": "取物後盡早搭車；從六本木經惠比壽轉 JR 埼京線回赤羽，先確認當晚末班與實際運行。",
           "arrivalBuffer": 0,
           "transport": {
             "from": "roppongi_locker_spacer",
@@ -3093,56 +3263,96 @@
               "東京地鐵惠比壽站": "https://www.tokyometro.jp/station/ebisu/index.html",
               "JR 東京近郊路線": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf"
             },
-            "depart": "21:20"
+            "depart": "22:30"
           }
         }
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "13:00 銀座幸之羽（已預訂）、表參道、六本木寄物及聖誕燈飾",
+      "summary": "13:00 銀座幸之羽（已預訂）、DOORS・秋葉原・aimerfeel・@cosme、六本木燈飾",
       "notices": [
-        "12:50 到銀座幸之羽，13:00 已預訂。秋葉原 11:50 離開，預留搭車和找店時間。",
-        "大國藥妝及 LUMINE 已逛完，取消新宿補逛；GRISE 同館選逛也移除。Hands 尚未回報完成，若仍有需求可另擇順路時段。",
-        "Midtown 一般燈光秀 17:00–23:00；泡泡特效已於 12/20 結束。櫸坂 17:00–22:00、市集 11:00–21:00，皆至 12/25，現場公告優先。",
-        "上野尚未買齊才在 09:35–10:25 逛 Yodobashi 秋葉原；若購物拖延，縮短 Radio 會館或 animate，不影響 13:00 已訂午餐。",
-        "寄物：六本木站改札外3號出口附近 SPACER 優先；可預約，若滿櫃改六本木之丘 Metro Hat B1F（7:00–23:30）。務必晚餐後取件，再搭日比谷線回赤羽。"
+        "晚起，先直達銀座幸之羽 13:00 預訂午餐；後續實際時間以用餐結束為準。",
+        "日本橋 DOORS 可免稅；aimerfeel 上野 Marui 4F 11:00–20:00，商場 2F 免稅受付 20:00 截止；原宿 @cosme 21:00 關門。",
+        "若購物時間延誤，優先省略 animate、竹下通及表參道；六本木市集 21:00／櫸坂 22:00／Midtown 23:00 結束。",
+        "六本木先寄物，晚間務必取件；晚回時確認 JR 末班。隔日 07:15 建議離開飯店去橫濱排週邊。",
+        "大國藥妝及 LUMINE 已逛完；不再安排新宿。"
       ],
       "unplaced": [
         {
           "place": "hands_shinjuku",
-          "reason": "晚間改六本木，不再為 Hands 折返新宿；尚未確認是否逛完，保留為未安排指定地點。"
+          "reason": "不另折返新宿；仍未確認是否逛完。"
+        },
+        {
+          "place": "takeshita_street",
+          "reason": "原宿 @cosme 提前結束且仍有時間才逛；購物拖延就略過。"
+        },
+        {
+          "place": "omotesando",
+          "reason": "原宿購物提前完成才順路逛；以六本木燈飾及隔日早起為優先。"
         }
       ]
     },
     {
       "date": "2026-12-24",
-      "title": "橫濱站順路購物・港未來・FTISLAND兩場",
-      "why": "先在橫濱站西口選逛 Yodobashi（缺品才去）及 VIVRE aimerfeel，再搭港未來線到馬車道／港邊。13:00 紅磚倉庫午餐與兩場演唱會固定；商店已買齊就直達港邊。",
-      "summary": "13:00 bills 紅磚倉庫店（已預訂）、15:00／19:00 FTISLAND",
+      "title": "FTISLAND 週邊排隊・紅磚倉庫午餐・兩場演出",
+      "why": "早上取消所有橫濱站購物，從赤羽直接到港未來 PACIFICO 排官方週邊。10:30 開賣，12:20 離場赴 13:00 紅磚倉庫午餐；下午及晚間兩場演出固定。",
+      "summary": "10:30 週邊先行販售、13:00 bills（已預訂）、15:00／19:00 FTISLAND",
       "items": [
         {
-          "place": "yodobashi_yokohama",
-          "start": "10:00",
-          "end": "10:40",
-          "note": "横浜站西口備選，只有秋葉原尚未買齊才逛；已完成就直接前往 VIVRE 或港未來。",
-          "optional": true,
-          "arrivalBuffer": 5
-        },
-        {
-          "place": "aimerfeel_yokohama",
-          "start": "11:00",
-          "end": "11:35",
-          "note": "橫濱站西口順路第一間；已買齊可跳過。11:35 離開往馬車道，13:00 午餐固定。",
-          "optional": true,
-          "arrivalBuffer": 5
-        },
-        {
-          "place": "minatomirai",
-          "start": "12:10",
-          "end": "12:35",
-          "alternatives": [],
-          "note": "若兩家都略過，可提早抵達港邊散步；12:35 前收尾前往紅磚倉庫。",
-          "arrivalBuffer": 0
+          "place": "pacifico_yokohama",
+          "start": "09:00",
+          "end": "12:20",
+          "note": [
+            "09:00 為建議到場排隊時間；正式排隊開始時刻未公告，依現場人員指示，不通宵排隊。",
+            "官方先行物販 10:30–13:30，開場與演出後亦販售；數量有限，未必能買到。週邊只收日圓現金，不接受信用卡或電子支付。",
+            "想參加 CD 擊掌會抽選：10:30–15:00、18:00–19:00 販售；售完或名額滿即停止，CD 可刷卡／部分 QR 支付。",
+            "12:20 建議務必離開會場往 13:00 訂位；未買到可利用開場或散場物販（庫存不保證）。"
+          ],
+          "arrivalBuffer": 0,
+          "operation": "FTISLAND 官方週邊・排隊與先行販售",
+          "appointment": {
+            "label": "FTISLAND 週邊開始販售",
+            "time": "10:30"
+          },
+          "transport": {
+            "from": "hotel",
+            "total": 100,
+            "mode": "transit",
+            "walkMinutes": 25,
+            "legs": [
+              {
+                "line": "JS",
+                "fromStation": "JS22",
+                "toStation": "JS13",
+                "direction": "湘南新宿線往逗子／小田原／國府津，確認停橫濱",
+                "minutes": 55,
+                "wait": 11
+              },
+              {
+                "line": "MM",
+                "fromStation": "MM01",
+                "toStation": "MM03",
+                "direction": "港未來線往元町・中華街，港未來下車",
+                "minutes": 3,
+                "wait": 6,
+                "interchange": [
+                  "橫濱站換港未來線，轉乘步行預留約 9 分。"
+                ]
+              }
+            ],
+            "approach": [
+              "赤羽飯店至 JR 赤羽站，含進站約 5 分。"
+            ],
+            "arrivalWalk": [
+              "港未來站皇后廣場連絡口 → Queen’s Square 2F 通道 → PACIFICO 國立大廳，含出站與尋找排隊處約 11 分。"
+            ],
+            "sources": {
+              "JR 路線圖": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf",
+              "PACIFICO 官方交通": "https://www.pacifico.co.jp/access",
+              "湘南新宿線所需時間參考": "https://transit.yahoo.co.jp/search/result/%E8%B5%A4%E7%BE%BD-%E6%A8%AA%E6%B5%9C"
+            },
+            "depart": "07:15"
+          }
         },
         {
           "place": "bills_yokohama",
@@ -3154,7 +3364,16 @@
             "partySize": 2
           },
           "alternatives": [],
-          "note": "已改為 13:00，兩位桌席。入座後盡早點餐，14:00 左右離店，別在午餐後另外排聖誕市集。"
+          "note": "13:00 已訂位，12:20 前停止早上物販並前往餐廳。入座後盡早點餐，14:00 左右離店，直接回國立大廳。",
+          "transport": {
+            "from": "pacifico_yokohama",
+            "total": 30,
+            "walkMinutes": 30,
+            "mode": "walking",
+            "walk": "從國立大廳沿港邊經 MARINE & WALK／新港地區至紅磚倉庫 2 號館，預留30分。",
+            "source": "https://www.pacifico.co.jp/access"
+          },
+          "arrivalBuffer": 10
         },
         {
           "place": "pacifico_yokohama",
@@ -3222,8 +3441,11 @@
       "origin": "hotel",
       "ready": null,
       "notices": [
-        "橫濱站購物全部為備選，11:35 須離開往港未來；過時或排隊立即跳過，確保 13:00 已訂午餐、14:30 入場及 15:00 午場演出。",
-        "晚餐維持原安排，兩場之間勿再跨區購物。"
+        "07:15 建議離開飯店，09:00 左右抵達國立大廳；09:00 非官方排隊開放時間，以現場人員指示為準。",
+        "官方週邊 10:30–13:30 先行販售，現金限定，開場及散場也有販售但庫存不保證。",
+        "CD 擊掌會抽選販售 10:30–15:00／18:00–19:00；名額額滿即停止。",
+        "12:20 前離開會場，保留步行及報到時間，13:00 bills 已預訂；14:00 開放午場入場、15:00 開演；18:00 開放晚場入場、19:00 開演。",
+        "兩場之間晚餐維持原安排；避免另外逛街。"
       ]
     },
     {
@@ -3342,7 +3564,7 @@
           "place": "aimerfeel_shibuya",
           "start": "14:15",
           "end": "14:30",
-          "note": "同一棟 SHIBUYA109 B1F，免搭車；先逛必買品項，若橫濱已買齊可略過；14:30離開往南青山。",
+          "note": "12/23 上野若尚未買齊才補逛；已買齊直接跳過，預留後續行程時間。",
           "optional": true,
           "arrivalBuffer": 0
         },
@@ -3516,7 +3738,7 @@
           "place": "aimerfeel_ueno",
           "start": "13:00",
           "end": "13:20",
-          "note": "僅前兩天未買齊才去；已完成就給阿美橫町更多時間。",
+          "note": "12/23 上野若尚未買齊才補逛；已買齊直接跳過，預留後續行程時間。",
           "optional": true,
           "arrivalBuffer": 5,
           "transport": {
@@ -3644,8 +3866,8 @@
   "mapChecked": "座標最近補核日 2026-12-21。室內商店以所在商場定位，入口與樓層請看活動卡。",
   "extras": "tokyo-extras.html",
   "notices": [
-    "購物更新 12/21：ABC-MART、New Balance 已逛，後續移除。Yodobashi 先逛 12/21 上野，12/23 秋葉原仍保留為備選；aimerfeel 12/24 橫濱、12/25 澀谷109、12/26 上野皆為順路選項，買齊即可跳過。 12/23 更新：大國藥妝、LUMINE 已逛完，晚間改六本木。 12/25 三光白衣取消。",
-    "12/24 FTISLAND 兩場開演 15:00、19:00，入場時間與兩場之間晚餐參考當日。",
+    "購物更新 12/23：ABC-MART、New Balance、大國藥妝、LUMINE 已逛完；今日午餐後日本橋 URBAN RESEARCH DOORS、秋葉原、上野 aimerfeel、原宿 @cosme，晚間六本木。12/24 橫濱早上取消購物；12/25 三光白衣取消。aimerfeel 後續僅缺品才補逛。",
+    "12/24 FTISLAND 週邊先行 10:30–13:30（只收現金）；建議 09:00 到 PACIFICO 排隊，12:20 離開赴已訂午餐；兩場開演 15:00、19:00。",
     "12/26 優先 RABEE 手套與阿美橫町採買，14:00 離開上野，回赤羽領行李。",
     "12/22 富士回遊來回已買，建議 12/21 07:50 到 JR 赤羽站領票，向站務確認乘車券起訖與進站方式。",
     "12/21 魚政 18:30 已預訂兩位。",
@@ -3850,6 +4072,20 @@
       "lat": 35.7148028,
       "lon": 139.7796778,
       "source_url": "https://www.rabee.co.jp/",
+      "checked": "2026-12-23"
+    },
+    "urban_doors_coredo": {
+      "name": "COREDO室町3・地址參考點",
+      "lat": 35.686134,
+      "lon": 139.774185,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B%E5%AE%A4%E7%94%BA1-5-5",
+      "checked": "2026-12-23"
+    },
+    "pacifico_yokohama": {
+      "name": "PACIFICO 橫濱國立大廳",
+      "lat": 35.458658,
+      "lon": 139.637367,
+      "source_url": "https://www.navitime.co.jp/poi?spot=91001-ani00012",
       "checked": "2026-12-23"
     }
   },
@@ -4512,6 +4748,42 @@
         "JR 上野站班表入口": "https://timetables.jreast.co.jp/timetable/list0204.html",
         "Yodobashi 上野交通": "https://global.yodobashi/stores/yodobashi_camera/ueno/"
       }
+    },
+    {
+      "from": "radio_kaikan",
+      "total": 28,
+      "mode": "transit",
+      "walkMinutes": 19,
+      "legs": [
+        {
+          "line": "G",
+          "fromStation": "G14",
+          "toStation": "G16",
+          "direction": "往淺草，上野下車",
+          "minutes": 4,
+          "wait": 5
+        }
+      ],
+      "approach": [
+        "從 Radio 會館步行到末廣町站，含進站約 12 分。"
+      ],
+      "arrivalWalk": [
+        "上野站出站至 Marui 4F，預留約 7 分。"
+      ],
+      "sources": {
+        "銀座線": "https://www.tokyometro.jp/station/line_ginza/index.html",
+        "aimerfeel 官方店舖": "https://shop.aimerfeel.jp/shop-list/store/sPREF13"
+      },
+      "to": "aimerfeel_ueno"
+    },
+    {
+      "from": "keyakizaka",
+      "total": 20,
+      "walkMinutes": 20,
+      "mode": "walking",
+      "walk": "從六本木之丘走往東京 Midtown Garden，約20分鐘。",
+      "source": "https://www.tokyo-midtown.com/jp/access/public-transport/",
+      "to": "tokyo_midtown"
     }
   ]
 }

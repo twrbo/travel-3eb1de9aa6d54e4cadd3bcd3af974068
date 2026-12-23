@@ -28,6 +28,9 @@
   function open(panelId, stop) {
     if (!panels.has(panelId)) return;
     const changed = active !== panelId;
+    if (changed) completedCards.forEach((control, card) => {
+      if (card.closest('.panel')?.id === active) control.restore();
+    });
     active = panelId;
     panels.forEach((panel, id) => {
       panel.hidden = id !== panelId;
@@ -93,8 +96,10 @@
   document.querySelectorAll('.panel[data-date]').forEach(panel => {
     const occurrences = new Map();
     const controls = [];
-    const stops = panel.querySelectorAll('.itinerary-list > .itinerary-stop');
-    if (!stops.length) return;
+    const list = panel.querySelector('.itinerary-list');
+    const stops = list?.querySelectorAll(':scope > .itinerary-stop');
+    if (!stops?.length) return;
+    list.classList.add('has-completion');
     const progress = document.createElement('p');
     progress.className = 'completion-progress';
     progress.setAttribute('role', 'status');
@@ -122,42 +127,37 @@
       body.id = stop.id + '-completion-body';
       body.append(...stop.childNodes);
 
-      const bar = document.createElement('div');
-      bar.className = 'completion-bar';
       const label = document.createElement('label');
       label.className = 'completion-check';
       const checkbox = document.createElement('input');
       checkbox.type = 'checkbox';
       checkbox.setAttribute('aria-label', '標記完成：' + (meal ? time : name));
-      const caption = document.createElement('span');
-      label.append(checkbox, caption);
-      const summary = document.createElement('div');
+      checkbox.setAttribute('aria-controls', body.id);
+      const dot = document.createElement('span');
+      dot.setAttribute('aria-hidden', 'true');
+      label.append(checkbox, dot);
+      const summary = document.createElement('button');
+      summary.type = 'button';
       summary.className = 'completion-summary';
+      summary.setAttribute('aria-controls', body.id);
       const summaryTitle = document.createElement('strong');
       summaryTitle.textContent = name;
       const summaryMeta = document.createElement('span');
       summaryMeta.textContent = time;
       summary.append(summaryTitle, summaryMeta);
-      const toggle = document.createElement('button');
-      toggle.type = 'button';
-      toggle.className = 'completion-toggle';
-      toggle.setAttribute('aria-controls', body.id);
-      bar.append(label, summary, toggle);
-      stop.append(bar, body);
+      stop.append(label, summary, body);
       controls.push(checkbox);
 
       function setCollapsed(collapsed) {
         body.hidden = collapsed;
         stop.classList.toggle('is-completed-collapsed', collapsed);
-        summary.hidden = !collapsed;
-        toggle.textContent = collapsed ? '展開' : '收合';
-        toggle.setAttribute('aria-expanded', String(!collapsed));
-        toggle.setAttribute('aria-label', toggle.textContent + '：' + name);
+        summary.hidden = !checkbox.checked;
+        summary.setAttribute('aria-expanded', String(!collapsed));
+        summary.setAttribute('aria-label', (collapsed ? '展開' : '收合') + '：' + name);
       }
       function apply(checked) {
         checkbox.checked = checked;
-        caption.textContent = checked ? '已完成' : '完成';
-        toggle.hidden = !checked;
+        label.title = checked ? '取消完成' : '標記完成';
         stop.classList.toggle('is-completed', checked);
         setCollapsed(checked);
       }
@@ -178,9 +178,10 @@
           progress.textContent += '（此瀏覽器無法儲存）';
         }
       });
-      toggle.addEventListener('click', () => setCollapsed(!body.hidden));
+      summary.addEventListener('click', () => setCollapsed(!body.hidden));
       completedCards.set(stop, {
         reveal: () => { if (body.hidden) setCollapsed(false); },
+        restore: () => { if (checkbox.checked) setCollapsed(true); },
         sync: () => {
           const checked = completed.has(key);
           if (checked !== checkbox.checked) apply(checked);

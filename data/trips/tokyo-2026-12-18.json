@@ -1988,6 +1988,20 @@
         "三越前站 A4 直結": "https://mfshogyo.mitsuifudosan.co.jp/popup/muromachi3/index.html"
       },
       "required": true
+    },
+    "precce_premium_midtown": {
+      "name": "Precce Premium 六本木店（買草莓）",
+      "local": "プレッセ プレミアム 東京ミッドタウン店",
+      "kind": "shop",
+      "address": "東京都港区赤坂9-7-4 東京ミッドタウン ガレリア B1F",
+      "hours": "08:00–23:00（官方公告）；庫存依現場為準。",
+      "recommend": "比較不同產地與品種，優先找 とちあいか、古都華、きらぴ香，也可看看 あまおう、いちごさん、淡雪。",
+      "source": "https://www.tokyo-midtown.com/jp/restaurants/SOP0000136/",
+      "note": "看完 Midtown Garden 燈飾後再買，避免提著草莓逛街；聖誕節前晚間可能售完，品種及價格以現場為準。",
+      "sources": {
+        "東京 Midtown 超市樓層與營業時間": "https://www.tokyo-midtown.com/jp/restaurants/SOP0000136/",
+        "店家地圖位置": "https://mapcarta.com/N11559401262"
+      }
     }
   },
   "days": [
@@ -2917,7 +2931,7 @@
     {
       "date": "2026-12-23",
       "title": "銀座預約・日本橋 DOORS・秋葉原・上野 aimerfeel・原宿 @cosme・六本木",
-      "why": "晚起先直接赴銀座固定午餐，餐後沿銀座線往三越前、日本橋 DOORS、秋葉原及上野 aimerfeel；再搭山手線至原宿 @cosme，最後六本木先寄物、看燈飾、晚餐與取物。這樣不用為內衣繞到澀谷。",
+      "why": "晚起先直接赴銀座固定午餐，餐後沿銀座線往三越前、日本橋 DOORS、秋葉原及上野 aimerfeel；再搭山手線至原宿 @cosme，最後六本木先寄物、看燈飾、晚餐、Midtown 買草莓與取物。這樣不用為內衣繞到澀谷。",
       "items": [
         {
           "place": "ginza_konoha",
@@ -3206,23 +3220,38 @@
           }
         },
         {
-          "place": "roppongi_locker_spacer",
-          "start": "22:20",
+          "place": "precce_premium_midtown",
+          "start": "22:15",
           "end": "22:30",
+          "arrivalBuffer": 0,
+          "note": "燈飾結束後從 Midtown Garden 進 Galleria B1，買好草莓直接去取寄物，最晚 23:00 關門。若晚餐延誤，務必先確認時間與回程末班。",
+          "transport": {
+            "from": "tokyo_midtown",
+            "total": 5,
+            "walkMinutes": 5,
+            "mode": "walking",
+            "walk": "由 Midtown Garden 進入 Galleria，依館內指標前往 B1 超市，約5分。",
+            "source": "https://www.tokyo-midtown.com/jp/restaurants/SOP0000136/"
+          }
+        },
+        {
+          "place": "roppongi_locker_spacer",
+          "start": "22:40",
+          "end": "22:50",
           "note": "務必取回全部寄放物品；若寄在 Metro Hat B1F，回同棟領取（23:30前）。",
           "arrivalBuffer": 0,
           "transport": {
-            "from": "tokyo_midtown",
+            "from": "precce_premium_midtown",
             "total": 10,
             "walkMinutes": 10,
             "mode": "walking",
-            "walk": "由 Midtown Garden 步行回六本木站 3 號出口附近改札外寄物處。",
+            "walk": "由 Galleria B1 步行回六本木站 3 號出口附近改札外寄物處，約10分。",
             "source": "https://spacer.co.jp/base/op-261/"
           }
         },
         {
           "place": "hotel",
-          "start": "23:35",
+          "start": "23:51",
           "end": "",
           "alternatives": [],
           "note": "取物後盡早搭車；從六本木經惠比壽轉 JR 埼京線回赤羽，先確認當晚末班與實際運行。",
@@ -3263,19 +3292,20 @@
               "東京地鐵惠比壽站": "https://www.tokyometro.jp/station/ebisu/index.html",
               "JR 東京近郊路線": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf"
             },
-            "depart": "22:30"
+            "depart": "22:50"
           }
         }
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "13:00 銀座幸之羽（已預訂）、DOORS・秋葉原・aimerfeel・@cosme、六本木燈飾",
+      "summary": "13:00 銀座幸之羽（已預訂）、DOORS・秋葉原・aimerfeel・@cosme、六本木燈飾、Midtown 買草莓",
       "notices": [
         "晚起，先直達銀座幸之羽 13:00 預訂午餐；後續實際時間以用餐結束為準。",
         "日本橋 DOORS 可免稅；aimerfeel 上野 Marui 4F 11:00–20:00，商場 2F 免稅受付 20:00 截止；原宿 @cosme 21:00 關門。",
         "若購物時間延誤，優先省略 animate、竹下通及表參道；六本木市集 21:00／櫸坂 22:00／Midtown 23:00 結束。",
         "六本木先寄物，晚間務必取件；晚回時確認 JR 末班。隔日 08:00 建議離開飯店，09:45 抵達橫濱會場排週邊。",
-        "大國藥妝及 LUMINE 已逛完；不再安排新宿。"
+        "大國藥妝及 LUMINE 已逛完；不再安排新宿。",
+        "看完 Midtown 燈飾後到 Galleria B1 的 Precce Premium 買草莓（23:00 關門），再取寄物回赤羽；當晚末班須確認。"
       ],
       "unplaced": [
         {
@@ -4086,6 +4116,13 @@
       "lat": 35.458658,
       "lon": 139.637367,
       "source_url": "https://www.navitime.co.jp/poi?spot=91001-ani00012",
+      "checked": "2026-12-23"
+    },
+    "precce_premium_midtown": {
+      "name": "Precce Premium Tokyo Midtown",
+      "lat": 35.66571,
+      "lon": 139.72988,
+      "source_url": "https://mapcarta.com/N11559401262",
       "checked": "2026-12-23"
     }
   },

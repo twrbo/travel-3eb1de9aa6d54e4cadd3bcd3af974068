@@ -1931,13 +1931,14 @@
       "recommend": "寄放購物袋、模型及行李。小／中／大型每3小時 ¥300／¥400／¥600；24小時上限 ¥900／¥1,200／¥1,800。",
       "note": [
         "出六本木交差點方面改札往左（六本木ヒルズ側），3號出口前左側；在改札外，不需進站。",
-        "App可預約，空櫃未確認；滿櫃備案：六本木之丘 Metro Hat B1F，7:00–23:30，小／中／大¥400／500／700，僅交通系IC卡。"
+        "App可預約，空櫃未確認。滿櫃先找大江戶線 B1 改札外：日比谷線／六本木交差點側有大型4、中型6、標準16；Midtown連絡口電梯旁大型7、中型7、標準8，PASMO対応。"
       ],
       "source": "https://spacer.co.jp/base/op-261/",
       "sources": {
         "SPACER 位置、費用、預約": "https://spacer.co.jp/base/op-261/",
         "六本木之丘備用置物櫃位置與費用": "https://www.roppongihills.com/information/index.html",
-        "東京地鐵六本木站置物櫃": "https://www.tokyometro.jp/station/roppongi/shop/coinlocker.html"
+        "東京地鐵六本木站置物櫃": "https://www.tokyometro.jp/station/roppongi/shop/coinlocker.html",
+        "都營六本木站備用置物櫃": "https://www.kotsu.metro.tokyo.jp/other/kanren/stores/roppongi.html"
       }
     },
     "ikeuchi_organic_tokyo": {
@@ -2002,6 +2003,44 @@
       "sources": {
         "東京 Midtown 超市樓層與營業時間": "https://www.tokyo-midtown.com/jp/restaurants/SOP0000136/",
         "店家地圖位置": "https://mapcarta.com/N11559401262"
+      }
+    },
+    "roppongi_66_plaza": {
+      "name": "六本木 Hills 66 Plaza",
+      "local": "六本木ヒルズ 66プラザ",
+      "kind": "spot",
+      "address": "東京都港区六本木6-10-1",
+      "hours": "燈飾 17:00–24:00（11/13–12/27，最終日23:00）。",
+      "recommend": "香檳金燈飾、Tiffany Blue Box 聖誕樹。",
+      "source": "https://www.roppongihills.com/sp/christmashills/"
+    },
+    "roppongi_mohri_garden": {
+      "name": "毛利庭園",
+      "local": "毛利庭園",
+      "kind": "spot",
+      "address": "東京都港区六本木6-10-1",
+      "hours": "燈飾 17:00–23:00（11/13–12/25）。",
+      "recommend": "池畔金色燈飾；短停拍照。",
+      "source": "https://www.roppongihills.com/sp/christmashills/"
+    },
+    "tsurutontan_roppongi": {
+      "kind": "food",
+      "cuisine": "日式烏龍麵",
+      "name": "つるとんたん 六本木",
+      "local": "つるとんたん UDON NOODLE Brasserie 六本木",
+      "required": true,
+      "address": "東京都港区六本木7-8-6 アクソール六本木 7F",
+      "hours": "週一至六及假日前 11:00–翌日08:00（L.O.07:00）；週日及假日 11:00–23:00（L.O.22:00）。12/23（三）適用前者。",
+      "recommend": "咖哩烏龍麵（カレーのおうどん）、明太子奶油烏龍麵（明太子クリームのおうどん）；供應以現場菜單為準。",
+      "note": "從 Midtown 側離開後前往 AXALL 六本木 7F，勿導航至2024年已搬遷的舊店；22:00 後由1F搭電梯。",
+      "highlights": [
+        "Tabelog 3.42（2026/12/23 查閱）",
+        "每人約 ¥2,000–3,000"
+      ],
+      "sources": {
+        "官方地址、營業時間及電話": "https://www.tsurutontan.co.jp/shop/roppongi/",
+        "Tabelog 3.42・晚餐時段與地圖": "https://tabelog.com/tokyo/A1307/A130701/13299475/",
+        "NAVITIME 新址座標": "https://www.navitime.co.jp/poi?spot=02301-1300553n"
       }
     }
   },
@@ -3085,7 +3124,7 @@
           "place": "cosme_tokyo",
           "start": "19:10",
           "end": "19:40",
-          "note": "原宿站前旗艦店 21:00 關門。竹下通、表參道改成購物提前結束才選逛；晚了直接去六本木。",
+          "note": "原宿 @cosme 採買完成後直接前往六本木站寄物；行李多不建議從乃木坂步行。已在千代田線上時可視體力改乃木坂下車再往六本木站。",
           "arrivalBuffer": 0,
           "transport": {
             "from": "aimerfeel_ueno",
@@ -3117,127 +3156,167 @@
         },
         {
           "place": "roppongi_locker_spacer",
-          "start": "20:10",
-          "end": "20:20",
-          "note": "優先寄放購物袋；滿櫃改 Metro Hat B1F；晚餐與燈飾後務必取回。",
+          "start": "20:15",
+          "end": "20:25",
+          "note": "先寄放全部模型及購物袋，記住櫃台區域與開櫃方式；滿櫃依備案找櫃。",
           "arrivalBuffer": 0,
           "transport": {
             "from": "cosme_tokyo",
-            "total": 30,
+            "total": 35,
             "mode": "transit",
-            "walkMinutes": 21,
+            "walkMinutes": 14,
             "legs": [
               {
-                "line": "C",
-                "fromStation": "C03",
-                "toStation": "C05",
-                "direction": "千代田線往綾瀨，乃木坂下車",
-                "minutes": 4,
+                "line": "JY",
+                "fromStation": "JY19",
+                "toStation": "JY21",
+                "direction": "山手線內回り，往澀谷・品川，惠比壽下車",
+                "minutes": 6,
                 "wait": 5
+              },
+              {
+                "line": "H",
+                "fromStation": "H02",
+                "toStation": "H04",
+                "direction": "日比谷線往北千住方向，六本木下車",
+                "minutes": 6,
+                "wait": 4,
+                "interchange": [
+                  "惠比壽轉日比谷線，步行估7分。"
+                ]
               }
             ],
             "approach": [
-              "從 @cosme 步行至明治神宮前千代田線月台，約 6 分。"
+              "@cosme 步行至 JR 原宿站並進站，估3分。"
             ],
             "arrivalWalk": [
-              "乃木坂出站後步行往六本木站 3 號出口附近改札外置物櫃，含找櫃約 15 分。"
+              "六本木站六本木交差點方面改札出站，往3號出口左側找櫃，估4分；勿先上地面。"
             ],
             "sources": {
-              "明治神宮前站": "https://www.tokyometro.jp/station/meiji-jingumae/index.html",
-              "乃木坂站": "https://www.tokyometro.jp/station/nogizaka/index.html",
-              "SPACER 寄物": "https://spacer.co.jp/base/op-261/"
+              "JR路線": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf",
+              "東京地鐵日比谷線": "https://www.tokyometro.jp/station/line_hibiya/index.html",
+              "惠比壽站": "https://www.tokyometro.jp/station/ebisu/index.html",
+              "六本木站置物櫃": "https://spacer.co.jp/base/op-261/",
+              "交通時間參考": "https://transit.yahoo.co.jp/search/result/%E5%8E%9F%E5%AE%BF-%E5%85%AD%E6%9C%AC%E6%9C%A8"
             }
           }
         },
         {
-          "place": "keyakizaka",
-          "start": "20:30",
-          "end": "20:50",
-          "note": "先看聖誕市集（21:00 結束）與櫸坂（22:00 熄燈）；若逛街拖延，直接看櫸坂，市集取消。",
+          "place": "roppongi_66_plaza",
+          "start": "20:33",
+          "end": "20:40",
+          "note": "經1C出口進六本木 Hills，快速看聖誕樹；若行程已延遲，直接前往櫸坂。",
           "arrivalBuffer": 0,
           "transport": {
             "from": "roppongi_locker_spacer",
-            "total": 10,
-            "walkMinutes": 10,
+            "total": 8,
+            "walkMinutes": 8,
             "mode": "walking",
-            "walk": "由六本木站往六本木之丘大屋根廣場，預留10分。",
+            "walk": "從3號出口附近改札外走往1C出口連通道，前往66 Plaza。",
             "source": "https://www.roppongihills.com/sp/christmashills/"
           }
         },
         {
-          "place": "butagumi_roppongi",
-          "start": "21:00",
-          "end": "21:40",
-          "reservation": {
-            "status": "unbooked"
-          },
-          "alternatives": [
-            "tempura_yamanoue",
-            "iruca_roppongi"
-          ],
-          "note": "豚組 21:30 最後點餐，若排隊過久或午餐很飽，可改外帶／回赤羽用餐，不影響後面的 Midtown。原備選山之上與入鹿 TOKYO 都不適合此晚餐時段，只有提前抵達且確認營業才考慮。",
+          "place": "keyakizaka",
+          "start": "20:47",
+          "end": "21:05",
+          "note": "大屋根廣場市集21:00打烊，若已很晚就略過；櫸坂22:00熄燈，優先拍東京鐵塔，不必走完整條街。",
           "arrivalBuffer": 0,
-          "mealLabel": "晚餐｜六本木",
+          "transport": {
+            "from": "roppongi_66_plaza",
+            "total": 7,
+            "walkMinutes": 7,
+            "mode": "walking",
+            "walk": "從66 Plaza 經六本木 Hills 往大屋根廣場／櫸坂拍照點。",
+            "source": "https://www.roppongihills.com/sp/christmashills/"
+          }
+        },
+        {
+          "place": "roppongi_mohri_garden",
+          "start": "21:08",
+          "end": "21:18",
+          "note": "步行至庭園短停；若時間不足或太累可直接前往 Midtown。",
+          "arrivalBuffer": 0,
           "transport": {
             "from": "keyakizaka",
-            "total": 10,
-            "walkMinutes": 10,
+            "total": 3,
+            "walkMinutes": 3,
             "mode": "walking",
-            "walk": "從櫸坂／市集步行至 Metro Hat B2，約10分。",
-            "source": "https://www.butagumi.com/shokudo/access/index.html"
+            "walk": "沿櫸坂往毛利庭園方向步行。",
+            "source": "https://www.roppongihills.com/sp/christmashills/"
           }
         },
         {
           "place": "tokyo_midtown",
-          "start": "21:55",
-          "end": "22:10",
-          "note": "優先保留一般 MIDWINTER LIGHTS 燈光演出，23:00 結束；12/20 泡泡特效已結束。",
+          "start": "21:34",
+          "end": "21:50",
+          "note": "看一般燈光秀及光之散步道；12/20泡泡已結束，主要燈光秀23:00關閉。",
           "arrivalBuffer": 0,
           "transport": {
-            "from": "butagumi_roppongi",
-            "total": 15,
-            "walkMinutes": 15,
+            "from": "roppongi_mohri_garden",
+            "total": 16,
+            "walkMinutes": 16,
             "mode": "walking",
-            "walk": "由六本木之丘 Metro Hat 步行經六本木交差點至 Midtown Garden，約15分。",
+            "walk": "從毛利庭園經六本木交差點往 Midtown Garden。",
             "source": "https://www.tokyo-midtown.com/jp/access/public-transport/"
           }
         },
         {
           "place": "precce_premium_midtown",
-          "start": "22:15",
-          "end": "22:30",
+          "start": "21:55",
+          "end": "22:05",
+          "note": "看完燈飾買草莓；若時間緊迫或售完，直接前往晚餐，勿折返。",
           "arrivalBuffer": 0,
-          "note": "燈飾結束後從 Midtown Garden 進 Galleria B1，買好草莓直接去取寄物，最晚 23:00 關門。若晚餐延誤，務必先確認時間與回程末班。",
           "transport": {
             "from": "tokyo_midtown",
             "total": 5,
             "walkMinutes": 5,
             "mode": "walking",
-            "walk": "由 Midtown Garden 進入 Galleria，依館內指標前往 B1 超市，約5分。",
+            "walk": "從 Garden 入 Galleria，搭電梯／手扶梯至B1超市。",
             "source": "https://www.tokyo-midtown.com/jp/restaurants/SOP0000136/"
           }
         },
         {
-          "place": "roppongi_locker_spacer",
-          "start": "22:40",
-          "end": "22:50",
-          "note": "務必取回全部寄放物品；若寄在 Metro Hat B1F，回同棟領取（23:30前）。",
+          "place": "tsurutontan_roppongi",
+          "start": "22:12",
+          "end": "22:45",
+          "note": "指定晚餐，未訂位；晚間可能排隊，若排太久留意取件與末班車。新址 AXALL 六本木 7F。",
           "arrivalBuffer": 0,
           "transport": {
             "from": "precce_premium_midtown",
-            "total": 10,
-            "walkMinutes": 10,
+            "total": 7,
+            "walkMinutes": 7,
             "mode": "walking",
-            "walk": "由 Galleria B1 步行回六本木站 3 號出口附近改札外寄物處，約10分。",
+            "walk": "由 Galleria B1 前往 Midtown 對面的 AXALL 六本木，22:00 後從1F搭電梯上7F。",
+            "source": "https://www.tsurutontan.co.jp/shop/roppongi/"
+          },
+          "reservation": {
+            "status": "unbooked"
+          },
+          "alternatives": [],
+          "mealLabel": "晚餐｜六本木"
+        },
+        {
+          "place": "roppongi_locker_spacer",
+          "start": "22:52",
+          "end": "22:57",
+          "note": "回到原寄物櫃拿齊行李，目標23:00前進站；若寄在大江戶線 B1 則到對應位置。",
+          "arrivalBuffer": 0,
+          "transport": {
+            "from": "tsurutontan_roppongi",
+            "total": 7,
+            "walkMinutes": 7,
+            "mode": "walking",
+            "walk": "搭電梯下樓，步行回六本木站3號出口附近原置物櫃。",
             "source": "https://spacer.co.jp/base/op-261/"
           }
         },
         {
           "place": "hotel",
-          "start": "23:51",
+          "start": "23:58",
           "end": "",
           "alternatives": [],
-          "note": "取物後盡早搭車；從六本木經惠比壽轉 JR 埼京線回赤羽，先確認當晚末班與實際運行。",
+          "note": "取物後盡早搭車；六本木日比谷線往中目黑，惠比壽轉 JR 埼京線直達赤羽。23:00 前進站為目標，晚間班次與末班需按當時運行確認。時間是估計。",
           "arrivalBuffer": 0,
           "transport": {
             "from": "roppongi_locker_spacer",
@@ -3275,13 +3354,13 @@
               "東京地鐵惠比壽站": "https://www.tokyometro.jp/station/ebisu/index.html",
               "JR 東京近郊路線": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf"
             },
-            "depart": "22:50"
+            "depart": "22:57"
           }
         }
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "13:00 銀座幸之羽（已預訂）、DOORS・秋葉原・aimerfeel・@cosme、六本木燈飾、Midtown 買草莓",
+      "summary": "13:00 銀座幸之羽（已預訂）、DOORS・秋葉原・aimerfeel・@cosme、六本木燈飾、Midtown 草莓、つるとんたん晚餐",
       "notices": [],
       "unplaced": [
         {
@@ -4099,6 +4178,41 @@
       "lat": 35.66571,
       "lon": 139.72988,
       "source_url": "https://mapcarta.com/N11559401262",
+      "checked": "2026-12-23"
+    },
+    "roppongi_66_plaza": {
+      "name": "六本木 Hills 66 Plaza（路線地圖定位）",
+      "lat": 35.66110901,
+      "lon": 139.72950264,
+      "source_url": "https://www.roppongihills.com/sp/christmashills/",
+      "checked": "2026-12-23"
+    },
+    "keyakizaka": {
+      "name": "欅坂大道（燈飾路段參考點）",
+      "lat": 35.65931938,
+      "lon": 139.72950573,
+      "source_url": "https://www.roppongihills.com/sp/christmashills/102/",
+      "checked": "2026-12-23"
+    },
+    "roppongi_mohri_garden": {
+      "name": "毛利庭園",
+      "lat": 35.660322,
+      "lon": 139.730574,
+      "source_url": "https://mimomiaihara.blog.jp/archives/31959616.html",
+      "checked": "2026-12-23"
+    },
+    "tokyo_midtown": {
+      "name": "Midtown Garden（燈光秀區域參考點）",
+      "lat": 35.66722953,
+      "lon": 139.73049375,
+      "source_url": "https://www.tokyo-midtown.com/jp/event/8187/",
+      "checked": "2026-12-23"
+    },
+    "tsurutontan_roppongi": {
+      "name": "つるとんたん 六本木 新址",
+      "lat": 35.664853,
+      "lon": 139.729791,
+      "source_url": "https://www.navitime.co.jp/poi?spot=02301-1300553n",
       "checked": "2026-12-23"
     }
   },

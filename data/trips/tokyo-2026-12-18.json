@@ -2042,6 +2042,22 @@
         "Tabelog 3.42・晚餐時段與地圖": "https://tabelog.com/tokyo/A1307/A130701/13299475/",
         "NAVITIME 新址座標": "https://www.navitime.co.jp/poi?spot=02301-1300553n"
       }
+    },
+    "minatomirai_seven_bank_atm": {
+      "name": "港未來站 Seven Bank ATM（提款）",
+      "local": "セブン-イレブン みなとみらい駅B2改札前店",
+      "kind": "other",
+      "address": "神奈川県横浜市西区みなとみらい3丁目5番地先（港未來站 B2F 改札外）",
+      "hours": "店舖 06:00–23:00（駅探）；ATM 非24小時，實際服務時間依發卡行及現場為準。",
+      "recommend": "於 Seven Bank ATM 提領日圓現金，供 FTISLAND 週邊購買。",
+      "note": "港未來站 B2 剪票口外，出站先提款；官方 ATM 查詢列有 1 台。若排隊太久，前往會場展示廳 2F 的 7-Eleven 備用 ATM（07:00–21:00）。",
+      "source": "https://location.sevenbank.co.jp/sevenbank/spot/detail?code=0000035367",
+      "sources": {
+        "Seven Bank 官方 ATM 位置": "https://location.sevenbank.co.jp/sevenbank/spot/detail?code=0000035367",
+        "便利店營業時間": "https://ekitan.com/sta-info/station/9313/convenience-store",
+        "NAVITIME 地圖": "https://www.navitime.co.jp/poi?spot=07008-0000035367",
+        "會場備用 ATM": "https://www.pacifico.co.jp/shop/seveneleven"
+      }
     }
   },
   "days": [
@@ -3380,30 +3396,19 @@
     {
       "date": "2026-12-24",
       "title": "FTISLAND 週邊排隊・紅磚倉庫午餐・兩場演出",
-      "summary": "10:30 週邊先行販售、13:00 bills（已預訂）、15:00／19:00 FTISLAND",
+      "summary": "09:20 港未來站提款、10:30 週邊先行販售、13:00 bills（已預訂）、15:00／19:00 FTISLAND",
       "items": [
         {
-          "place": "pacifico_yokohama",
-          "start": "09:45",
-          "end": "12:20",
-          "note": [
-            "09:45 為預計到場排隊時間；正式排隊開始時刻未公告，依現場人員指示，不通宵排隊。",
-            "官方先行物販 10:30–13:30，開場與演出後亦販售；數量有限，未必能買到。週邊只收日圓現金，不接受信用卡或電子支付。",
-            "想參加 CD 擊掌會抽選：10:30–15:00、18:00–19:00 販售；售完或名額滿即停止，CD 可刷卡／部分 QR 支付。",
-            "12:20 建議務必離開會場往 13:00 訂位；未買到可利用開場或散場物販（庫存不保證）。",
-            "早上不安排橫濱站購物，從赤羽直接到會場。"
-          ],
+          "place": "minatomirai_seven_bank_atm",
+          "start": "09:20",
+          "end": "09:30",
+          "note": "提款後最晚 09:30 離開，前往國立大廳排隊；時間為估算，非指定列車班次。",
           "arrivalBuffer": 0,
-          "operation": "FTISLAND 官方週邊・排隊與先行販售",
-          "appointment": {
-            "label": "FTISLAND 週邊開始販售",
-            "time": "10:30"
-          },
           "transport": {
             "from": "hotel",
-            "total": 100,
+            "total": 90,
             "mode": "transit",
-            "walkMinutes": 25,
+            "walkMinutes": 15,
             "legs": [
               {
                 "line": "JS",
@@ -3429,14 +3434,42 @@
               "赤羽飯店至 JR 赤羽站，含進站約 5 分。"
             ],
             "arrivalWalk": [
-              "港未來站皇后廣場連絡口 → Queen’s Square 2F 通道 → PACIFICO 國立大廳，含出站與尋找排隊處約 11 分。"
+              "港未來站（MM03）下車，依 B2F 改札指標出站，找到剪票口外 7-Eleven ATM。"
             ],
             "sources": {
               "JR 路線圖": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf",
               "PACIFICO 官方交通": "https://www.pacifico.co.jp/access",
-              "湘南新宿線所需時間參考": "https://transit.yahoo.co.jp/search/result/%E8%B5%A4%E7%BE%BD-%E6%A8%AA%E6%B5%9C"
+              "湘南新宿線所需時間參考": "https://transit.yahoo.co.jp/search/result/%E8%B5%A4%E7%BE%BD-%E6%A8%AA%E6%B5%9C",
+              "Seven Bank ATM 位置": "https://location.sevenbank.co.jp/sevenbank/spot/detail?code=0000035367"
             },
-            "depart": "08:00"
+            "depart": "07:50"
+          }
+        },
+        {
+          "place": "pacifico_yokohama",
+          "start": "09:45",
+          "end": "12:20",
+          "note": [
+            "09:45 為預計到場排隊時間；正式排隊開始時刻未公告，依現場人員指示，不通宵排隊。",
+            "官方先行物販 10:30–13:30，開場與演出後亦販售；數量有限，未必能買到。週邊只收日圓現金，不接受信用卡或電子支付。",
+            "想參加 CD 擊掌會抽選：10:30–15:00、18:00–19:00 販售；售完或名額滿即停止，CD 可刷卡／部分 QR 支付。",
+            "12:20 建議務必離開會場往 13:00 訂位；未買到可利用開場或散場物販（庫存不保證）。",
+            "早上不逛街，港未來站先提款後直接到會場。"
+          ],
+          "arrivalBuffer": 0,
+          "operation": "FTISLAND 官方週邊・排隊與先行販售",
+          "appointment": {
+            "label": "FTISLAND 週邊開始販售",
+            "time": "10:30"
+          },
+          "transport": {
+            "from": "minatomirai_seven_bank_atm",
+            "total": 15,
+            "mode": "walking",
+            "walkMinutes": 15,
+            "depart": "09:30",
+            "walk": "從 B2 改札外前往皇后廣場連絡口，經 Queen’s Square 2F 通道步行到 PACIFICO 國立大廳，含找排隊處預留15分。",
+            "source": "https://www.pacifico.co.jp/access"
           }
         },
         {
@@ -4214,6 +4247,13 @@
       "lon": 139.729791,
       "source_url": "https://www.navitime.co.jp/poi?spot=02301-1300553n",
       "checked": "2026-12-23"
+    },
+    "minatomirai_seven_bank_atm": {
+      "name": "港未來站 B2 改札外 Seven Bank ATM",
+      "lat": 35.458013,
+      "lon": 139.632211,
+      "source_url": "https://www.navitime.co.jp/poi?spot=07008-0000035367",
+      "checked": "2026-12-24"
     }
   },
   "stations": {

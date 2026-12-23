@@ -315,8 +315,7 @@ def render_day(day, data, cards, planner, flights, stays):
     start_card = day_start_card(day, data['days'][0]['date'], cards, flights, first_transport)
     return f'''
       <section class="panel" id="{panel}" data-date="{day['date']}" hidden>
-        <div class="dayhead"><h2>{short_date(day_date)}｜{escape(day['title'])}</h2></div>
-        <p class="day-reason">{escape(day.get('why', ''))}</p>
+        <div class="dayhead"><h2>{escape(day['title'])}</h2></div>
         {start_card}{fixed}{flight_html}{day_stay_html}{agenda}
         <div class="itinerary-list">{"".join(items) or '<p>行程待安排</p>'}{departure_html}{unplaced_html}</div>
         {notes(day.get('notices'), 'note-list')}{map_html}{sources}

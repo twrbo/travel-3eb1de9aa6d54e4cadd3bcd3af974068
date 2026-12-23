@@ -97,8 +97,6 @@
 
 .itinerary-trip .section-title { margin: 18px 0 10px; }
 .itinerary-trip .dayhead h2 { margin: 0 0 4px; }
-.itinerary-trip .day-reason { margin-bottom: 12px; color: var(--soft); }
-.itinerary-trip .day-reason:empty { display: none; }
 .itinerary-trip :is(.note-list, .reservation-highlights) {
   padding-inline-start: 1.5em; color: var(--soft);
 }

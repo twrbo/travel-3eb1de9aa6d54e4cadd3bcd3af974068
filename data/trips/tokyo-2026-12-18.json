@@ -213,22 +213,6 @@
         "UNIQLO 銀座店旗艦店介紹": "https://www.uniqlo.com/jp/ja/contents/corp/press-release/2021/09/21090811_ginza.html"
       }
     },
-    "onitsuka_tiger_parcoya_ueno": {
-      "name": "Onitsuka Tiger 上野 PARCO_ya 店",
-      "local": "オニツカタイガー パルコヤ上野",
-      "kind": "shop",
-      "required": true,
-      "address": "東京都台東区上野3-24-6 上野フロンティアタワー PARCO_ya 1F",
-      "hours": "PARCO_ya 官方公告全館 10:00–20:00，門市另有資料列 11:00–20:00；安排下午，年末異動以店家為準。",
-      "recommend": "預留時間試穿鞋款，喜歡的配色與尺寸以現場庫存為準。",
-      "mapName": "Onitsuka Tiger PARCO_ya Ueno",
-      "navigationUrl": "https://www.google.com/maps/dir/?api=1&destination=Onitsuka+Tiger+PARCO_ya+Ueno%2C+3-24-6+Ueno%2C+Taito%2C+Tokyo",
-      "sources": {
-        "PARCO_ya 店舖、樓層及營業時間": "https://parcoya-ueno.parco.jp/shop/detail/?cd=011068",
-        "PARCO_ya 交通與出口": "https://parcoya-ueno.parco.jp/info/?gcd=access"
-      },
-      "note": "商場官方標示此店為免稅對象；帶護照，結帳前確認辦理方式。"
-    },
     "bic_uniform_ueno": {
       "name": "Bic Uniform 上野店",
       "local": "ビックユニフォーム上野店",
@@ -834,12 +818,14 @@
       "address": "東京都渋谷区渋谷2-21-1",
       "hours": "週五 B3–5F 11:00–21:00，個別店家時段依公告。",
       "recommend": [
-        "3F 必逛：FRAY I.D（洋裝、剪裁上衣）、NOBLE（質感上衣、裙裝）、Odette e Odile（低跟鞋、通勤鞋）、DIANA（跟鞋、平底鞋、短靴）。推薦：GALLARDAGALANTE（易搭配單品）。",
+        "3F 優先：DIANA（跟鞋、平底鞋、短靴；可免稅）；再逛 FRAY I.D（洋裝、剪裁上衣）、NOBLE（質感上衣、裙裝）、Odette e Odile（低跟鞋、通勤鞋）。推薦：GALLARDAGALANTE（易搭配單品）。",
         "4F 推薦：Mila Owen（基本款、褲裝、針織）、Spick & Span（日常上衣、外套）、COHINA（小個子比例與衣長）。"
       ],
       "source": "https://www.tokyu-dept.co.jp/shinqs/access/index.html",
       "sources": {
-        "ShinQs 女裝與鞋履樓層": "https://www.tokyu-dept.co.jp/shinqs/floor/category/fashion.html"
+        "ShinQs 女裝與鞋履樓層": "https://www.tokyu-dept.co.jp/shinqs/floor/category/fashion.html",
+        "DIANA 官方分店資訊": "https://web2.dianashoes.com/shop/cms/contents.aspx?contents=726",
+        "DIANA 3F 與免稅": "https://www.tokyu-dept.co.jp/shinqs/floor/detail.html?shopcode=diana"
       },
       "required": true
     },
@@ -2261,7 +2247,7 @@
           "highlights": [
             "三間候選均未確認空位。選水道橋的かつ吉時，改成先看巨蛋城燈飾再吃飯，回程交通另行確認。"
           ],
-          "note": "主選與鰻魚備選都在上野；餐後直接前往巨蛋城。Onitsuka Tiger 尚未逛到，已移至 12/26。"
+          "note": "主選與鰻魚備選都在上野；餐後直接前往巨蛋城。"
         },
         {
           "place": "dome_snow_globe",
@@ -3673,7 +3659,7 @@
           "place": "hikarie_shinqs",
           "start": "11:10",
           "end": "12:10",
-          "note": "從板橋直接到澀谷 Hikarie，先在 3F 試鞋和看必逛女裝，再上 4F。若搭備用 10:56 → 11:10 列車，約 11:20 抵達後開始逛。",
+          "note": "11:10–11:40 優先逛 3F DIANA，試穿、比色及店內辦理免稅；11:40–12:10 再逛同層女裝與 4F。12:10 離館，後續不變。若備用列車較晚抵達，優先 DIANA。",
           "transport": {
             "from": "kamenoko_honten",
             "depart": "10:20",
@@ -3701,7 +3687,10 @@
               "Hikarie ShinQs 官方交通": "https://www.tokyu-dept.co.jp/shinqs/access/"
             }
           },
-          "arrivalBuffer": 8
+          "arrivalBuffer": 8,
+          "highlights": [
+            "指定購物：DIANA（ダイアナ）3F，週五 11:00–21:00，可直接於店內辦理免稅；帶護照。"
+          ]
         },
         {
           "place": "shibuya_scramble_square",
@@ -3855,13 +3844,13 @@
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "澀谷購物、南青山今治毛巾、17:00 鮨りかく（已預訂）、丸之內燈飾",
+      "summary": "澀谷 DIANA・購物、南青山今治毛巾、17:00 鮨りかく（已預訂）、丸之內燈飾",
       "notices": []
     },
     {
       "date": "2026-12-26",
       "showDepartureAtEnd": true,
-      "title": "上野手套・Onitsuka Tiger・Francfranc・返台",
+      "title": "上野手套・Francfranc・返台",
       "items": [
         {
           "place": "rabee_ueno",
@@ -3927,39 +3916,21 @@
           }
         },
         {
-          "place": "onitsuka_tiger_parcoya_ueno",
-          "start": "12:58",
-          "end": "13:25",
-          "arrivalBuffer": 2,
-          "note": "12/19 未逛到，改於午餐後補逛。PARCO_ya 1F，預留約 27 分鐘試穿、比色及免稅；若結帳排隊，優先縮短或跳過後續採買，不得延誤 14:00 離開上野。",
-          "transport": {
-            "from": "sakura_yoshoku",
-            "total": 6,
-            "walkMinutes": 6,
-            "mode": "walking",
-            "walk": "由さくらい搭電梯下樓，走到上野廣小路路口、PARCO_ya 上野 1F。含等電梯與過馬路，預估 6 分。",
-            "sources": {
-              "さくらい交通": "https://www.yoshoku-sakurai.com/access/",
-              "PARCO_ya 交通與出口": "https://parcoya-ueno.parco.jp/info/?gcd=access"
-            }
-          }
-        },
-        {
           "place": "francfranc_ueno_marui",
-          "start": "13:35",
+          "start": "13:05",
           "end": "13:50",
           "arrivalBuffer": 0,
-          "note": "挑好款式直接購買，13:50 前離店，預留步行與進站時間；14:00 固定離開上野。",
+          "note": "午餐後直接前往；預留較多時間選款、結帳及包裝，若提前買完可休息或順路補買。13:50 前離店，14:00 固定離開上野。",
           "transport": {
-            "from": "onitsuka_tiger_parcoya_ueno",
-            "depart": "13:25",
-            "total": 10,
-            "walkMinutes": 10,
+            "from": "sakura_yoshoku",
+            "depart": "12:50",
+            "total": 15,
+            "walkMinutes": 15,
             "mode": "walking",
-            "walk": "由 PARCO_ya 沿中央通り朝上野站方向步行至上野丸井，搭電梯或手扶梯至 4F；含館內移動預估約 10 分鐘。",
+            "walk": "從さくらい 7F 搭電梯下樓，經上野廣小路、沿中央通り朝上野站方向步行到上野丸井，搭電梯或手扶梯至 4F；含館內移動估計 15 分鐘。",
             "sources": {
-              "上野丸井店鋪": "https://www.0101.co.jp/058/shop-guide/shop-detail.html?shop_id=1661",
-              "PARCO_ya 交通": "https://parcoya-ueno.parco.jp/info/"
+              "さくらい交通": "https://www.yoshoku-sakurai.com/access/",
+              "上野丸井店鋪": "https://www.0101.co.jp/058/shop-guide/shop-detail.html?shop_id=1661"
             }
           }
         },
@@ -4085,7 +4056,7 @@
       "origin": "hotel",
       "ready": "10:20",
       "notices": [],
-      "summary": "11:00 RABEE、12:58 Onitsuka Tiger、13:35 Francfranc、14:00 離開上野",
+      "summary": "11:00 RABEE、13:05 Francfranc、14:00 離開上野",
       "unplaced": [
         {
           "place": "ueno_ameyoko",

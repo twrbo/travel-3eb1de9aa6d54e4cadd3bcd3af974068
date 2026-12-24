@@ -2058,6 +2058,21 @@
         "NAVITIME 地圖": "https://www.navitime.co.jp/poi?spot=07008-0000035367",
         "會場備用 ATM": "https://www.pacifico.co.jp/shop/seveneleven"
       }
+    },
+    "francfranc_ueno_marui": {
+      "name": "Francfranc 上野丸井店（聖誕交換禮物）",
+      "local": "フランフラン 上野マルイ店",
+      "kind": "shop",
+      "required": true,
+      "address": "東京都台東区上野6-15-1 上野マルイ 4F",
+      "hours": "11:00–20:00（12/26 依商場公告正常營業；臨時異動以現場為準）。",
+      "recommend": "交換禮物預算約 NT$500（¥2,400）；首選 350ml 霧面金屬保溫杯或珍珠蝴蝶結保溫杯，各 ¥2,500 含稅。到店確認顏色、庫存與禮物包裝。",
+      "sources": {
+        "店舖與樓層": "https://www.0101.co.jp/058/shop-guide/shop-detail.html?shop_id=1661",
+        "上野丸井營業時間": "https://www.0101.co.jp/058/info/",
+        "霧面金屬保溫杯": "https://francfranc.com/products/1101080067071",
+        "珍珠蝴蝶結保溫杯": "https://francfranc.com/products/1101080066982"
+      }
     }
   },
   "days": [
@@ -3845,7 +3860,7 @@
     {
       "date": "2026-12-26",
       "showDepartureAtEnd": true,
-      "title": "上野手套・Onitsuka Tiger・阿美橫町・返台",
+      "title": "上野手套・Onitsuka Tiger・Francfranc・返台",
       "items": [
         {
           "place": "yodobashi_ueno",
@@ -3910,30 +3925,23 @@
           }
         },
         {
-          "place": "ueno_ameyoko",
+          "place": "francfranc_ueno_marui",
           "start": "13:35",
-          "end": "13:45",
-          "note": "只補重點伴手禮，餐後鞋店逛得較久就縮短或跳過；14:00 固定離開上野。",
+          "end": "13:50",
           "arrivalBuffer": 0,
+          "note": "挑好款式直接購買，13:50 前離店，預留步行與進站時間；14:00 固定離開上野。",
           "transport": {
             "from": "onitsuka_tiger_parcoya_ueno",
+            "depart": "13:25",
             "total": 10,
             "walkMinutes": 10,
             "mode": "walking",
-            "walk": "從 PARCO_ya 步行至御徒町側二木の菓子第一營業所，再沿阿美橫町往 JR 上野站；含過街與人潮預留約 10 分。",
+            "walk": "由 PARCO_ya 沿中央通り朝上野站方向步行至上野丸井，搭電梯或手扶梯至 4F；含館內移動預估約 10 分鐘。",
             "sources": {
-              "二木の菓子第一營業所": "https://www.ueno-ameyoko.jp/shop/shop_7497/",
-              "PARCO_ya 交通": "https://parcoya-ueno.parco.jp/info/?gcd=access"
+              "上野丸井店鋪": "https://www.0101.co.jp/058/shop-guide/shop-detail.html?shop_id=1661",
+              "PARCO_ya 交通": "https://parcoya-ueno.parco.jp/info/"
             }
           }
-        },
-        {
-          "place": "osdrug_ueno",
-          "start": "13:49",
-          "end": "13:55",
-          "arrivalBuffer": 0,
-          "optional": true,
-          "note": "僅補必需品，13:55 前離店；排隊就略過。"
         },
         {
           "place": "hotel",
@@ -3944,8 +3952,42 @@
           "operation": "回飯店領行李",
           "arrivalBuffer": 10,
           "departure": {
-            "from": "ueno_ameyoko",
+            "from": "francfranc_ueno_marui",
             "at": "14:00"
+          },
+          "transport": {
+            "from": "francfranc_ueno_marui",
+            "depart": "13:50",
+            "total": 32,
+            "walkMinutes": 13,
+            "mode": "transit",
+            "approach": [
+              "從上野丸井4F下樓走至JR上野站，包含進站預估8分鐘；14:00前抵達車站。"
+            ],
+            "legs": [
+              {
+                "line": "JU",
+                "fromStation": "JU02",
+                "toStation": "JU04",
+                "direction": "上野東京線（宇都宮線／高崎線）往大宮方向，確認停靠赤羽",
+                "minutes": 11,
+                "wait": 8
+              }
+            ],
+            "arrivalWalk": [
+              "赤羽站西口出站走回飯店，約5分鐘。"
+            ],
+            "arrivalAccess": {
+              "exit": "赤羽西口",
+              "source": "https://www.jreast.co.jp/estation/stations/34.html"
+            },
+            "notes": [
+              "門到門為預估，非指定班次；14:00左右搭上前往赤羽的列車，原定14:45領行李及15:15離店不變。"
+            ],
+            "sources": {
+              "JR上野站時刻表": "https://timetables.jreast.co.jp/timetable/list0204.html",
+              "赤羽站": "https://www.jreast.co.jp/estation/stations/34.html"
+            }
           }
         },
         {
@@ -4023,11 +4065,19 @@
       "origin": "hotel",
       "ready": "09:15",
       "notices": [],
-      "summary": "11:00 RABEE、12:58 Onitsuka Tiger、14:00 離開上野",
+      "summary": "11:00 RABEE、12:58 Onitsuka Tiger、13:35 Francfranc、14:00 離開上野",
       "unplaced": [
         {
+          "place": "ueno_ameyoko",
+          "reason": "若前面行程提前完成，可在前往上野丸井途中順路補買；不延誤 Francfranc 或 14:00 離開上野。"
+        },
+        {
+          "place": "osdrug_ueno",
+          "reason": "僅補必要藥妝，有餘裕再逛；不延誤回飯店領行李。"
+        },
+        {
           "place": "aimerfeel_ueno",
-          "reason": "若 12/25 未買齊，13:35–13:55 可取代阿美橫町及 OS Drug；若需久候便跳過，14:00 固定離開上野。"
+          "reason": "若 12/25 未買齊，與 Francfranc 同在上野丸井 4F；買完保溫杯且有餘裕才補逛，14:00 固定離開上野。"
         }
       ],
       "beforeDeparture": [
@@ -4302,6 +4352,13 @@
       "lat": 35.458013,
       "lon": 139.632211,
       "source_url": "https://www.navitime.co.jp/poi?spot=07008-0000035367",
+      "checked": "2026-12-24"
+    },
+    "francfranc_ueno_marui": {
+      "name": "上野マルイ（Francfranc 4F）",
+      "lat": 35.71082895,
+      "lon": 139.77580377,
+      "source_url": "https://www.0101.co.jp/058/shop-guide/shop-detail.html?shop_id=1661",
       "checked": "2026-12-24"
     }
   },

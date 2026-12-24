@@ -2113,6 +2113,29 @@
         "食べログ・評分": "https://tabelog.com/tokyo/A1303/A130301/13241218/",
         "渋谷烏龍麵評分": "https://tabelog.com/udon/tokyo/A1303/A130301/rank/"
       }
+    },
+    "uniqlo_shibuya_dogenzaka": {
+      "kind": "shop",
+      "name": "UNIQLO 澀谷道玄坂店",
+      "local": "ユニクロ 渋谷道玄坂店",
+      "address": "東京都渋谷区道玄坂2-29-5 渋谷プライム内",
+      "hours": "12/25（五）11:00–21:00；超大型店、提供免稅。",
+      "recommend": "指定購買：ハイブリッドダウンパーカ（男款 Hybrid 混合羽絨連帽外套，商品編號 486175／478277；另有 491160／482992 同名稱版本）。12/25–12/27 年末祭傳單 ¥9,990；選色、試穿、確認適用型號與結帳價，庫存未確認。",
+      "required": true,
+      "sources": {
+        "門市官方": "https://map.uniqlo.com/jp/ja/detail/10101307",
+        "商品官方": "https://www.uniqlo.com/jp/ja/products/E478277-000/00?colorDisplayCode=34",
+        "第二波官方傳單": "https://www.uniqlo.com/jp/ja/contents/chirashi_flyer/flyer/26fw_flyer_1225_chirashi.jpg"
+      }
+    },
+    "uniqlo_ueno_hirokoji": {
+      "kind": "shop",
+      "name": "UNIQLO 上野廣小路店",
+      "local": "ユニクロ 上野広小路店",
+      "address": "東京都台東区上野6-12-9 JR上野站廣小路口高架下",
+      "hours": "12/26（六）10:00–21:30；提供免稅。",
+      "recommend": "只有澀谷未買到 Hybrid 羽絨衣時才去，先用商品頁確認庫存；店較小。",
+      "source": "https://shop.jr-cross.co.jp/eki/spot/detail?code=1065350"
     }
   },
   "days": [
@@ -3670,7 +3693,7 @@
     },
     {
       "date": "2026-12-25",
-      "title": "板橋本店・澀谷・今治毛巾・麻布台・丸之內燈飾",
+      "title": "板橋本店・澀谷 UNIQLO・今治毛巾・麻布台・丸之內燈飾",
       "items": [
         {
           "place": "kamenoko_honten",
@@ -3794,39 +3817,53 @@
           "arrivalBuffer": 0
         },
         {
-          "place": "ikeuchi_organic_tokyo",
-          "start": "14:55",
-          "end": "15:20",
-          "note": [
-            "選毛巾與免稅登記預留25分鐘，完成後直往麻布台。避免購物延誤17:00已訂鮨りかく。",
-            "官方確認 12/25 營業至 19:30；原先的今治毛巾其他店休店。若要保留麻布台市集時間，可視情況搭計程車；赴晚餐前避免大量或箱裝購物。"
-          ],
+          "place": "uniqlo_shibuya_dogenzaka",
+          "start": "14:32",
+          "end": "14:55",
+          "arrivalBuffer": 0,
+          "note": "在 SHIBUYA109 旁，先直接詢問指定羽絨衣並試穿、免稅結帳；帶護照。14:55 離店，避免影響 17:00 預約。若已買齊 aimerfeel，可提前開始。",
           "transport": {
             "from": "aimerfeel_shibuya",
-            "depart": "14:30",
-            "total": 25,
-            "walkMinutes": 25,
-            "walk": "由SHIBUYA109步行往南青山骨董通り（路線估計約21分鐘，含進店預留25分鐘）。也可搭銀座線一站到表參道，由B3出口步行。"
+            "total": 2,
+            "walkMinutes": 2,
+            "mode": "walking",
+            "walk": "從 SHIBUYA109 出館往相鄰的澀谷 Prime（道玄坂2-29-5），大約2分鐘；估計時間，含找入口。"
           }
         },
         {
+          "place": "ikeuchi_organic_tokyo",
+          "start": "15:20",
+          "end": "15:45",
+          "note": [
+            "選毛巾與免稅登記預留25分鐘，15:45離店；之後為保留17:00晚餐時間，優先搭計程車。",
+            "官方確認12/25營業至19:30；若檢查庫存或排隊過久，提早離開，避免延誤預約。"
+          ],
+          "transport": {
+            "from": "uniqlo_shibuya_dogenzaka",
+            "depart": "14:55",
+            "total": 25,
+            "walkMinutes": 25,
+            "mode": "walking",
+            "walk": "由道玄坂沿澀谷站、青山通方向步行往南青山骨董通り；沿用附近 SHIBUYA109 至南青山的25分鐘預留，實際路線以導航為準。"
+          },
+          "arrivalBuffer": 0
+        },
+        {
           "place": "azabudai_christmas",
-          "start": "16:05",
+          "start": "16:15",
           "end": "16:25",
           "highlights": [
-            "市集最後一天。排隊太長就先看中央廣場，16:25 準時離開前往鮨りかく附近。"
+            "市集最後一天，只有有餘裕才停留。16:25準時離開；若時間不足，直接前往17:00鮨りかく。"
           ],
           "transport": {
             "from": "ikeuchi_organic_tokyo",
-            "depart": "15:20",
-            "total": 45,
-            "walkMinutes": 45,
-            "walk": "步行約3.3公里、估計約40分鐘，含出入店預留45分鐘；如提重物或想多逛麻布台，建議計程車，車程依路況。 另一選項：步行往南青山七丁目站搭都營巴士都01往六本木一丁目站前，六本木一丁目站4號出口連通麻布台；現場查班次。",
-            "sources": {
-              "都營巴士南青山七丁目": "https://tobus.jp/sp/blsys/stop?ln=jp&poleno=4&routecode=6&stopid=1469&ud=1",
-              "麻布台交通": "https://www.azabudai-hills.com/access/index.html"
-            }
-          }
+            "depart": "15:45",
+            "total": 30,
+            "mode": "driving",
+            "walk": "搭計程車至麻布台之丘，規劃30分鐘含候車及下車步行，非即時車程；若路況不佳直接往鮨りかく，不必前往市集。"
+          },
+          "optional": true,
+          "arrivalBuffer": 0
         },
         {
           "place": "sushi_rikaku",
@@ -3901,7 +3938,7 @@
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "澀谷 DIANA・購物、南青山今治毛巾、17:00 鮨りかく（已預訂）、丸之內燈飾",
+      "summary": "澀谷 DIANA・UNIQLO 羽絨衣、南青山今治毛巾、17:00 鮨りかく（已預訂）、丸之內燈飾",
       "notices": []
     },
     {
@@ -4126,6 +4163,10 @@
         {
           "place": "aimerfeel_ueno",
           "reason": "若 12/25 未買齊，與 Francfranc 同在上野丸井 4F；買完保溫杯且有餘裕才補逛，14:00 固定離開上野。"
+        },
+        {
+          "place": "uniqlo_ueno_hirokoji",
+          "reason": "僅12/25澀谷未買到羽絨衣且確認有貨才前往；可提前抵達上野或 Francfranc 買完後有餘裕再補買，14:00離開上野、15:15離飯店及 Skyliner 均不變。"
         }
       ],
       "beforeDeparture": [
@@ -4422,6 +4463,13 @@
       "lon": 139.698784,
       "source_url": "https://www.navitime.co.jp/poi?spot=02301-nt00001",
       "checked": "2026-12-24"
+    },
+    "uniqlo_shibuya_dogenzaka": {
+      "name": "UNIQLO 澀谷道玄坂店",
+      "lat": 35.659541,
+      "lon": 139.698319,
+      "source_url": "https://www.navitime.co.jp/poi?spot=06117-10101307",
+      "checked": "2026-12-25"
     }
   },
   "stations": {

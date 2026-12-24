@@ -2059,6 +2059,60 @@
         "霧面金屬保溫杯": "https://francfranc.com/products/1101080067071",
         "珍珠蝴蝶結保溫杯": "https://francfranc.com/products/1101080066982"
       }
+    },
+    "shibu_ippuku_art": {
+      "kind": "food",
+      "cuisine": "讚岐烏龍麵・天婦羅",
+      "name": "香川一福 ART",
+      "local": "香川一福ART",
+      "address": "東京都渋谷区渋谷3-17-4 アクシーズ7号館ビル 1F",
+      "hours": "11:00–22:00（L.O. 21:30）；店家公告 12/24–1/10 正常營業。",
+      "recommend": "肉うどん(温) ¥990、海老天うどん(温) ¥1,200；天ぷら盛り合わせ ¥980。",
+      "highlights": [
+        "Tabelog 3.58（2026/12/24 查閱）",
+        "熱湯、天婦羅選擇多；評論提及奇數日細麵、偶數日粗麵，12/25 實際供應現場確認。"
+      ],
+      "sources": {
+        "食べログ・營業與聖誕節公告": "https://tabelog.com/tokyo/A1303/A130301/13308738/",
+        "食べログ・菜單": "https://tabelog.com/tokyo/A1303/A130301/13308738/dtlmenu/",
+        "渋谷烏龍麵評分": "https://tabelog.com/udon/tokyo/A1303/A130301/rank/",
+        "麵條每日切換的評論（供應以現場為準）": "https://tabelog.com/tokyo/A1303/A130301/13308738/dtlrvwlst/B533936320/"
+      }
+    },
+    "shibu_yashima": {
+      "kind": "food",
+      "cuisine": "手打讚岐烏龍麵・天婦羅",
+      "name": "麺喜 やしま 円山町店",
+      "address": "東京都渋谷区円山町10-13 サンライズ渋谷 1F",
+      "hours": "週五 11:30 開門，售完提前結束；12/25 年末營業異動未確認。",
+      "recommend": "熱高湯烏龍麵（かけうどん），搭配イカ天（炸魷魚）、ちくわ天（炸竹輪）或えび天（炸蝦）；品項依現場。",
+      "highlights": [
+        "Tabelog 3.58（2026/12/24 查閱）",
+        "三天熟成手打麵；喜歡粗厚嚼勁優先。"
+      ],
+      "sources": {
+        "店家官方・手打麵與天婦羅": "https://menkiyasima-shibuyamaruyama.foodre.jp/",
+        "食べログ・營業": "https://tabelog.com/tokyo/A1303/A130301/13159039/",
+        "渋谷烏龍麵評分": "https://tabelog.com/udon/tokyo/A1303/A130301/rank/"
+      }
+    },
+    "shibu_oniyanma": {
+      "kind": "food",
+      "cuisine": "讚岐烏龍麵・天婦羅",
+      "name": "おにやんま 渋谷 PARCO 店",
+      "local": "おにやんま 渋谷パルコ店",
+      "address": "東京都渋谷区宇田川町15-1 渋谷PARCO B1F",
+      "hours": "商場官方 11:00–21:30；年末若有異動以公告為準。",
+      "recommend": "温 とり天うどん（熱炸雞天婦羅烏龍麵），加ちくわ天（炸竹輪）；預算約 ¥500–1,000。",
+      "highlights": [
+        "Tabelog 3.53（2026/12/24 查閱）",
+        "平價清爽高湯，麵口感較柔和；位於 PARCO B1。"
+      ],
+      "sources": {
+        "PARCO 官方・樓層與營業": "https://shibuya.parco.jp/shop/detail/?cd=025855",
+        "食べログ・評分": "https://tabelog.com/tokyo/A1303/A130301/13241218/",
+        "渋谷烏龍麵評分": "https://tabelog.com/udon/tokyo/A1303/A130301/rank/"
+      }
     }
   },
   "days": [
@@ -3699,21 +3753,22 @@
           "note": "優先 7F IÉNA 與 4F 包款，ABC-MART、New Balance 已逛，不再排入。"
         },
         {
-          "place": "shibu_hatsukoi",
+          "place": "shibu_ippuku_art",
           "start": "13:10",
           "end": "13:40",
           "alternatives": [
-            "shibu_hayashi",
-            "shibu_kokuu",
-            "shibu_noodle"
+            "shibu_yashima",
+            "shibu_oniyanma"
           ],
           "mealLabel": "午餐｜澀谷",
-          "note": "初戀咖哩、はやし、穀雨均超過 3.5。若排隊壓縮行程，Scramble Square B2F 的 UP Noodle 當速吃備案，未達 3.5。",
+          "note": "三間皆為候選，依現場位置、排隊及麵條口感自由選擇，不必依主選。Scramble Square 南側選香川一福；道玄坂西側選やしま；往 PARCO 北側選おにやんま。13:40 前離店，若步行較遠或排隊過久提早離開。",
           "arrivalBuffer": 2,
           "transport": {
             "from": "shibuya_scramble_square",
             "total": 12,
-            "walk": "由 Scramble Square 往 JR 澀谷站西側道玄坂，含出館、路口步行與下樓約 12 分。"
+            "walkMinutes": 12,
+            "mode": "walking",
+            "walk": "主選香川一福：由 Scramble Square 往澀谷 Stream、明治通沿線步行，含出館預留約 12 分。其他兩間依現場導航，步行時間另查。"
           }
         },
         {
@@ -3723,9 +3778,11 @@
           "note": "優先看3F、4F指定品牌，14:15至B1 aimerfeel，14:30離開。",
           "arrivalBuffer": 0,
           "transport": {
-            "from": "shibu_hatsukoi",
-            "total": 8,
-            "walk": "沿道玄坂往澀谷站方向步行到 SHIBUYA109，含過街與入館預留 8 分。"
+            "from": "shibu_ippuku_art",
+            "total": 10,
+            "walkMinutes": 10,
+            "mode": "walking",
+            "walk": "從香川一福朝澀谷站西側 SHIBUYA109 步行約 10 分；若改選やしま或おにやんま，現場導航、依實際距離提早離店。"
           }
         },
         {
@@ -4350,6 +4407,20 @@
       "lat": 35.71082895,
       "lon": 139.77580377,
       "source_url": "https://www.0101.co.jp/058/shop-guide/shop-detail.html?shop_id=1661",
+      "checked": "2026-12-24"
+    },
+    "shibu_yashima": {
+      "name": "麺喜 やしま 円山町店・建物參考點",
+      "lat": 35.659035,
+      "lon": 139.694275,
+      "source_url": "https://sumnara.jp/mansion/115482",
+      "checked": "2026-12-24"
+    },
+    "shibu_oniyanma": {
+      "name": "おにやんま 渋谷 PARCO 店・商場參考點",
+      "lat": 35.661989,
+      "lon": 139.698784,
+      "source_url": "https://www.navitime.co.jp/poi?spot=02301-nt00001",
       "checked": "2026-12-24"
     }
   },

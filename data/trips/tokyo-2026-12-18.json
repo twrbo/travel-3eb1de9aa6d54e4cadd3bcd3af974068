@@ -3534,29 +3534,62 @@
         {
           "place": "pacifico_yokohama",
           "start": "18:00",
-          "end": "晚場散場",
+          "end": "22:50",
           "operation": "FTISLAND 晚場・國立大廳",
           "appointment": {
             "label": "FTISLAND 晚場開演",
             "time": "19:00"
-          }
-        },
-        {
-          "place": "yokohama_milaight",
-          "start": "晚場結束後・視時間",
-          "end": "",
-          "optional": true,
+          },
           "highlights": [
-            "23:00 熄燈。晚場散場時間未確認，依體力及末班車決定是否前往。"
-          ],
-          "note": "晚場後有餘裕才走到美術廣場。時間緊就直接搭車回赤羽。"
+            "散場後直接回赤羽；建議最晚 22:50 離開會場，23:05 為緊急離場上限（勿壓線）。",
+            "JR 櫻木町 23:38 發車為末班直達赤羽的車（南浦和行），翌日 00:47 抵達。晚場實際結束時間未公告。"
+          ]
         },
         {
           "place": "hotel",
-          "start": "結束後約 1 小時 40 分",
+          "start": "散場後回飯店（最晚約翌日 00:52）",
           "end": "",
           "alternatives": [],
-          "note": ""
+          "note": [
+            "JR 京濱東北線（JK）往大宮／南浦和，直達赤羽，不需轉車。勿搭八王子、上野或蒲田行。",
+            "櫻木町→赤羽（平日班表；抵達 00:xx 為翌日）：",
+            "22:30→23:39、22:34→23:44（始發）、22:40→23:49、22:45→23:55（始發）、22:50→00:00、22:57→00:06（始發）。",
+            "23:03→00:15、23:10→00:19（始發）、23:15→00:25、23:19→00:29、23:26→00:38、23:38→00:47（末班）。",
+            "早散場就搭較早班次；離場前查看 JR 即時運行資訊。"
+          ],
+          "arrivalBuffer": 0,
+          "transport": {
+            "from": "pacifico_yokohama",
+            "depart": "22:50",
+            "total": 104,
+            "mode": "transit",
+            "walkMinutes": 27,
+            "legs": [
+              {
+                "line": "JK",
+                "fromStation": "JK11",
+                "toStation": "JK38",
+                "direction": "往大宮／南浦和；示例 23:19 南浦和行，赤羽 00:29 抵達",
+                "minutes": 70,
+                "wait": 7
+              }
+            ],
+            "approach": [
+              "散場後步行至 JR 櫻木町站約 1.46 km／17 分，含散場人潮及進站預留 22 分。"
+            ],
+            "arrivalWalk": [
+              "赤羽站西口步行至飯店，含出站約 5 分。"
+            ],
+            "notes": [
+              "上述為 22:50 離場搭 23:19 班次的示例；較早散場就搭較早的直達車。23:38 為末班，勿壓線。"
+            ],
+            "sources": {
+              "JR 東日本・櫻木町平日時刻表": "https://timetables.jreast.co.jp/2612/timetable/tt0740/0740020.html",
+              "NAVITIME・櫻木町往赤羽平日時刻": "https://www.navitime.co.jp/diagram/depArrTimeList?arrival=00005069&date=2026-12-07&departure=00002909&hour=05&line=00000137&updown=0",
+              "PACIFICO 官方交通": "https://www.pacifico.co.jp/access",
+              "JR 東日本運行資訊": "https://traininfo.jreast.co.jp/train_info/kanto.aspx"
+            }
+          }
         }
       ],
       "origin": "hotel",
@@ -4292,6 +4325,14 @@
       "line": "fuji_red_bus",
       "displayCode": "紅線",
       "nameSource": "https://kawaguchiko.net/redline_bus/"
+    },
+    "JK11": {
+      "name": "櫻木町",
+      "local": "桜木町",
+      "english": "Sakuragicho",
+      "line": "JK",
+      "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
+      "nameChecked": "2026-12-24"
     }
   },
   "routes": [

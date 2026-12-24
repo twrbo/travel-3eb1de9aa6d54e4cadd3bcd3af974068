@@ -818,14 +818,16 @@
       "address": "東京都渋谷区渋谷2-21-1",
       "hours": "週五 B3–5F 11:00–21:00，個別店家時段依公告。",
       "recommend": [
-        "3F 優先：DIANA（跟鞋、平底鞋、短靴；可免稅）；再逛 FRAY I.D（洋裝、剪裁上衣）、NOBLE（質感上衣、裙裝）、Odette e Odile（低跟鞋、通勤鞋）。推薦：GALLARDAGALANTE（易搭配單品）。",
+        "3F 優先：DIANA（跟鞋、平底鞋、短靴；可免稅）。5F：Le Creuset 琺瑯鑄鐵鍋（22cm 約 3.7kg，留意託運行李重量）、陶瓷餐具；詢問店內特價。其他 3F 女裝有餘裕再逛：FRAY I.D、NOBLE、Odette e Odile、GALLARDAGALANTE。",
         "4F 推薦：Mila Owen（基本款、褲裝、針織）、Spick & Span（日常上衣、外套）、COHINA（小個子比例與衣長）。"
       ],
       "source": "https://www.tokyu-dept.co.jp/shinqs/access/index.html",
       "sources": {
         "ShinQs 女裝與鞋履樓層": "https://www.tokyu-dept.co.jp/shinqs/floor/category/fashion.html",
         "DIANA 官方分店資訊": "https://web2.dianashoes.com/shop/cms/contents.aspx?contents=726",
-        "DIANA 3F 與免稅": "https://www.tokyu-dept.co.jp/shinqs/floor/detail.html?shopcode=diana"
+        "DIANA 3F 與免稅": "https://www.tokyu-dept.co.jp/shinqs/floor/detail.html?shopcode=diana",
+        "Le Creuset 5F 與免稅": "https://www.tokyu-dept.co.jp/shinqs/floor/detail.html?shopcode=lecreuset",
+        "Hikarie B1 免稅櫃台": "https://www.tokyu-dept.co.jp/shinqs/foreign/index.html"
       },
       "required": true
     },
@@ -3693,7 +3695,7 @@
     },
     {
       "date": "2026-12-25",
-      "title": "板橋本店・澀谷 UNIQLO・今治毛巾・麻布台・丸之內燈飾",
+      "title": "板橋本店・澀谷 Le Creuset・UNIQLO・今治毛巾・麻布台・丸之內燈飾",
       "items": [
         {
           "place": "kamenoko_honten",
@@ -3736,7 +3738,7 @@
           "place": "hikarie_shinqs",
           "start": "11:10",
           "end": "12:10",
-          "note": "11:10–11:40 優先逛 3F DIANA，試穿、比色及店內辦理免稅；11:40–12:10 再逛同層女裝與 4F。12:10 離館，後續不變。若備用列車較晚抵達，優先 DIANA。",
+          "note": "11:10–11:40 逛 3F DIANA、試穿及店內免稅；11:40–12:00 逛 5F Le Creuset（ル・クルーゼ），詢問年末特價、過季色，優先看 20–22cm 鑄鐵圓鍋；22cm 含稅 ¥27,500 以下非常划算，¥33,000 以下可考慮，現場折扣及庫存未確認。12:00–12:10 若購買至 B1 免稅櫃台（帶護照）；12:10 離館。若抵達較晚，優先 DIANA、Le Creuset 快速比價；女裝其他店有餘裕才逛。",
           "transport": {
             "from": "kamenoko_honten",
             "depart": "10:20",
@@ -3766,7 +3768,7 @@
           },
           "arrivalBuffer": 8,
           "highlights": [
-            "指定購物：DIANA（ダイアナ）3F，週五 11:00–21:00，可直接於店內辦理免稅；帶護照。"
+            "指定購物：DIANA（ダイアナ）3F；Le Creuset（ル・クルーゼ）5F，週五 11:00–21:00，B1 免稅櫃台。"
           ]
         },
         {
@@ -3938,7 +3940,7 @@
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "澀谷 DIANA・UNIQLO 羽絨衣、南青山今治毛巾、17:00 鮨りかく（已預訂）、丸之內燈飾",
+      "summary": "澀谷 DIANA・Le Creuset・UNIQLO 羽絨衣、南青山今治毛巾、17:00 鮨りかく（已預訂）、丸之內燈飾",
       "notices": []
     },
     {

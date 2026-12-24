@@ -3863,26 +3863,45 @@
       "title": "上野手套・Onitsuka Tiger・Francfranc・返台",
       "items": [
         {
-          "place": "yodobashi_ueno",
-          "start": "10:00",
-          "end": "10:35",
-          "note": "回國前只補漏買小件；已買齊就略過。11:00 RABEE 開門，先前往入谷口方向。",
-          "optional": true,
-          "arrivalBuffer": 5
-        },
-        {
           "place": "rabee_ueno",
           "start": "11:00",
           "end": "11:45",
           "note": "今天優先買機車手套，預留45分鐘試戴與免稅登記；11:45離店。",
           "transport": {
-            "from": "yodobashi_ueno",
-            "depart": "10:35",
-            "total": 15,
-            "walkMinutes": 15,
-            "walk": "經JR上野站往入谷口方向，步行估計約9分鐘；含找店預留15分鐘。",
-            "source": "https://www.rabee.co.jp/access.html"
-          }
+            "from": "hotel",
+            "depart": "10:20",
+            "total": 32,
+            "walkMinutes": 13,
+            "mode": "transit",
+            "approach": [
+              "飯店步行至 JR 赤羽站月台，含進站約 5 分。"
+            ],
+            "legs": [
+              {
+                "line": "JU",
+                "fromStation": "JU04",
+                "toStation": "JU02",
+                "direction": "上野東京線往上野、東京方向，確認停靠上野",
+                "minutes": 11,
+                "wait": 8
+              }
+            ],
+            "arrivalWalk": [
+              "JR 上野站入谷口出站，步行約 2 分至 RABEE；含出站及尋找店面預留 8 分。"
+            ],
+            "arrivalAccess": {
+              "exit": "JR 上野站入谷口",
+              "source": "https://www.rabee.co.jp/access.html"
+            },
+            "notes": [
+              "約 10:52 抵達，11:00 開門；車程及等車為預估，非指定班次。"
+            ],
+            "sources": {
+              "JR 赤羽站時刻表": "https://timetables.jreast.co.jp/timetable/list0034.html",
+              "RABEE 交通": "https://www.rabee.co.jp/access.html"
+            }
+          },
+          "arrivalBuffer": 5
         },
         {
           "place": "sakura_yoshoku",
@@ -4063,7 +4082,7 @@
         }
       ],
       "origin": "hotel",
-      "ready": "09:15",
+      "ready": "10:20",
       "notices": [],
       "summary": "11:00 RABEE、12:58 Onitsuka Tiger、13:35 Francfranc、14:00 離開上野",
       "unplaced": [
@@ -4081,7 +4100,7 @@
         }
       ],
       "beforeDeparture": [
-        "09:00 退房、寄放行李。"
+        "10:00 退房、寄放行李；10:20 從飯店出發。"
       ]
     }
   ],

@@ -2138,6 +2138,46 @@
       "hours": "12/26（六）10:00–21:30；提供免稅。",
       "recommend": "只有澀谷未買到 Hybrid 羽絨衣時才去，先用商品頁確認庫存；店較小。",
       "source": "https://shop.jr-cross.co.jp/eki/spot/detail?code=1065350"
+    },
+    "shibuya_loft_pillow": {
+      "kind": "shop",
+      "name": "澀谷 LOFT｜BRAIN SLEEP 枕頭",
+      "local": "渋谷ロフト",
+      "address": "東京都渋谷区宇田川町18-2",
+      "hours": "12/25（五）11:00–21:00；提供免稅。",
+      "recommend": [
+        "品牌官網列 4F：BRAIN SLEEP PILLOW ¥33,000，試 STANDARD、HIGH，仰睡／側睡比較。",
+        "LOFT 官網地址為18-2，品牌官網仍列21-1及4F，現場確認寢具樓層、展示和庫存。"
+      ],
+      "required": true,
+      "sources": {
+        "LOFT 官方地址與年末營業": "https://www.loft.co.jp/shop_list/detail.php?shop_id=189",
+        "品牌取扱店": "https://brain-sleep.com/pages/shop_information",
+        "枕頭價格": "https://brain-sleep.com/products/pillow"
+      }
+    },
+    "ueno_matsuzakaya_pillow": {
+      "kind": "shop",
+      "name": "上野松坂屋｜西川・airweave 試枕",
+      "local": "松坂屋上野店",
+      "address": "東京都台東区上野3-29-5",
+      "hours": "12/26（六）中2F 10:00–19:00；6F 10:00–18:30；中2F 免稅櫃台 10:00–20:00。",
+      "recommend": [
+        "中2F 西川：AiR 4D ¥28,600（首選）、4DX ¥41,800；先試 High 13cm，再比較 Low 11cm，仰睡及側睡反覆翻身。",
+        "6F airweave S-LINE ¥33,000（LOFTY 部分品項），視時間比較；展示及庫存待確認。",
+        "護照詢問旅客5%優惠是否適用，退稅手續費最高為未稅價2.3%；4D 若適用折扣約 ¥25,268。"
+      ],
+      "required": true,
+      "sources": {
+        "樓層營業": "https://www.matsuzakaya.co.jp/ueno/hours.html",
+        "交通": "https://www.matsuzakaya.co.jp/ueno/access.html",
+        "西川中2F": "https://www.nishikawa1566.com/stores/detail/tokyo/238475000",
+        "LOFTY": "https://lofty.co.jp/pages/shop_detail/shop43",
+        "退稅優惠": "https://www.matsuzakaya.co.jp/ueno/service/gaikoku.html",
+        "西川4D": "https://www.airsleep.jp/lineup/pillow4d.html",
+        "西川4DX": "https://airsleep.jp/lineup/pillow4dx.html",
+        "S-LINE": "https://sleep.airweave.jp/products/pillow-sline"
+      }
     }
   },
   "days": [
@@ -3695,7 +3735,7 @@
     },
     {
       "date": "2026-12-25",
-      "title": "板橋本店・澀谷 Le Creuset・UNIQLO・今治毛巾・麻布台・丸之內燈飾",
+      "title": "板橋・澀谷 Le Creuset・LOFT・UNIQLO・今治毛巾・麻布台",
       "items": [
         {
           "place": "kamenoko_honten",
@@ -3774,47 +3814,67 @@
         {
           "place": "shibuya_scramble_square",
           "start": "12:25",
-          "end": "12:55",
-          "note": "優先 7F IÉNA 與 4F 包款，ABC-MART、New Balance 已逛，不再排入。"
+          "end": "12:45",
+          "note": "優先 7F IÉNA 與 4F 包款，ABC-MART、New Balance 已逛，不再排入。 12:45 離開，優先指定品牌。"
         },
         {
           "place": "shibu_ippuku_art",
-          "start": "13:10",
-          "end": "13:40",
+          "start": "13:00",
+          "end": "13:30",
           "alternatives": [
             "shibu_yashima",
             "shibu_oniyanma"
           ],
           "mealLabel": "午餐｜澀谷",
-          "note": "三間皆為候選，依現場位置、排隊及麵條口感自由選擇，不必依主選。Scramble Square 南側選香川一福；道玄坂西側選やしま；往 PARCO 北側選おにやんま。13:40 前離店，若步行較遠或排隊過久提早離開。",
+          "note": "三間仍為候選；往 LOFT 方向優先 おにやんま（PARCO），也可依排隊、口感選其他兩間。13:30 離店，排隊過久改快速用餐。",
           "arrivalBuffer": 2,
           "transport": {
             "from": "shibuya_scramble_square",
             "total": 12,
             "walkMinutes": 12,
             "mode": "walking",
-            "walk": "主選香川一福：由 Scramble Square 往澀谷 Stream、明治通沿線步行，含出館預留約 12 分。其他兩間依現場導航，步行時間另查。"
+            "walk": "主選香川一福：由 Scramble Square 往澀谷 Stream、明治通沿線步行，含出館預留約 12 分。其他兩間依現場導航，步行時間另查。",
+            "depart": "12:45"
+          }
+        },
+        {
+          "place": "shibuya_loft_pillow",
+          "start": "13:45",
+          "end": "14:05",
+          "note": [
+            "先試 BRAIN SLEEP，感受回彈、透氣與丹普差異；不急著購買，明天還有西川和 airweave。",
+            "14:05 離開，保留 UNIQLO 及 17:00 預約。"
+          ],
+          "arrivalBuffer": 0,
+          "transport": {
+            "from": "shibu_ippuku_art",
+            "depart": "13:30",
+            "mode": "walking",
+            "total": 15,
+            "walkMinutes": 15,
+            "walk": "香川一福 ART 至 LOFT 預留15分鐘（含進店）；若選 PARCO 較近，其他候選依現場導航；估計時間。"
           }
         },
         {
           "place": "shibuya_109",
-          "start": "13:50",
-          "end": "14:10",
-          "note": "優先看3F、4F指定品牌，14:15至B1 aimerfeel，14:30離開。",
+          "start": "14:15",
+          "end": "14:22",
+          "note": "快速逛3F、4F指定品牌；若 aimerfeel 已買齊，可延長至14:30。時間不足優先 UNIQLO。",
           "arrivalBuffer": 0,
           "transport": {
-            "from": "shibu_ippuku_art",
+            "from": "shibuya_loft_pillow",
+            "depart": "14:05",
             "total": 10,
             "walkMinutes": 10,
             "mode": "walking",
-            "walk": "從香川一福朝澀谷站西側 SHIBUYA109 步行約 10 分；若改選やしま或おにやんま，現場導航、依實際距離提早離店。"
+            "walk": "由商店街往道玄坂 SHIBUYA109，含樓層移動預留10分鐘，估計時間。"
           }
         },
         {
           "place": "aimerfeel_shibuya",
-          "start": "14:15",
+          "start": "14:23",
           "end": "14:30",
-          "note": "12/23 上野若尚未買齊才補逛；已買齊直接跳過，預留後續行程時間。",
+          "note": "12/23 上野若尚未買齊才快速補買；已買齊跳過，14:30 離店。",
           "optional": true,
           "arrivalBuffer": 0
         },
@@ -3940,24 +4000,28 @@
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "澀谷 DIANA・Le Creuset・UNIQLO 羽絨衣、南青山今治毛巾、17:00 鮨りかく（已預訂）、丸之內燈飾",
+      "summary": "澀谷 DIANA・Le Creuset・LOFT・UNIQLO、今治毛巾、17:00 鮨りかく（已預訂）、丸之內燈飾",
       "notices": []
     },
     {
       "date": "2026-12-26",
       "showDepartureAtEnd": true,
-      "title": "上野手套・Francfranc・返台",
+      "title": "上野試枕・手套・Francfranc・返台",
       "items": [
         {
-          "place": "rabee_ueno",
-          "start": "11:00",
-          "end": "11:45",
-          "note": "今天優先買機車手套，預留45分鐘試戴與免稅登記；11:45離店。",
+          "place": "ueno_matsuzakaya_pillow",
+          "start": "10:00",
+          "end": "10:40",
+          "note": [
+            "先試西川4D／4DX，再視時間試S-LINE；若確定購入，需預留免稅結帳。10:40 離館。",
+            "若時間不夠先買手套，14:00 必須離開上野。"
+          ],
+          "arrivalBuffer": 1,
           "transport": {
             "from": "hotel",
-            "depart": "10:20",
-            "total": 32,
-            "walkMinutes": 13,
+            "depart": "09:15",
+            "total": 44,
+            "walkMinutes": 25,
             "mode": "transit",
             "approach": [
               "飯店步行至 JR 赤羽站月台，含進站約 5 分。"
@@ -3973,21 +4037,35 @@
               }
             ],
             "arrivalWalk": [
-              "JR 上野站入谷口出站，步行約 2 分至 RABEE；含出站及尋找店面預留 8 分。"
+              "由 JR 上野站沿中央通往御徒町方向，預留20分鐘含出站及館內移動。"
             ],
-            "arrivalAccess": {
-              "exit": "JR 上野站入谷口",
-              "source": "https://www.rabee.co.jp/access.html"
-            },
             "notes": [
-              "約 10:52 抵達，11:00 開門；車程及等車為預估，非指定班次。"
+              "預估車程及候車，非指定班次。"
             ],
             "sources": {
-              "JR 赤羽站時刻表": "https://timetables.jreast.co.jp/timetable/list0034.html",
-              "RABEE 交通": "https://www.rabee.co.jp/access.html"
+              "JR 赤羽班表": "https://timetables.jreast.co.jp/timetable/list0034.html",
+              "松坂屋交通": "https://www.matsuzakaya.co.jp/ueno/access.html"
+            }
+          }
+        },
+        {
+          "place": "rabee_ueno",
+          "start": "11:00",
+          "end": "11:45",
+          "note": "今天優先買機車手套，預留45分鐘試戴與免稅登記；11:45離店。",
+          "transport": {
+            "from": "ueno_matsuzakaya_pillow",
+            "depart": "10:40",
+            "total": 20,
+            "walkMinutes": 20,
+            "mode": "walking",
+            "walk": "沿中央通往 JR 上野站入谷口附近 RABEE，預留20分鐘含出館及步行；估計時間。",
+            "sources": {
+              "RABEE 交通": "https://www.rabee.co.jp/access.html",
+              "松坂屋交通": "https://www.matsuzakaya.co.jp/ueno/access.html"
             }
           },
-          "arrivalBuffer": 5
+          "arrivalBuffer": 0
         },
         {
           "place": "sakura_yoshoku",
@@ -4150,9 +4228,9 @@
         }
       ],
       "origin": "hotel",
-      "ready": "10:20",
+      "ready": "09:15",
       "notices": [],
-      "summary": "11:00 RABEE、13:05 Francfranc、14:00 離開上野",
+      "summary": "10:00 松坂屋試枕、11:00 RABEE、13:05 Francfranc、14:00 離開上野",
       "unplaced": [
         {
           "place": "ueno_ameyoko",
@@ -4172,7 +4250,7 @@
         }
       ],
       "beforeDeparture": [
-        "10:00 退房、寄放行李；10:20 從飯店出發。"
+        "08:55 退房、寄放行李；09:15 出門。"
       ]
     }
   ],
@@ -4471,6 +4549,20 @@
       "lat": 35.659541,
       "lon": 139.698319,
       "source_url": "https://www.navitime.co.jp/poi?spot=06117-10101307",
+      "checked": "2026-12-25"
+    },
+    "shibuya_loft_pillow": {
+      "name": "澀谷 LOFT",
+      "lat": 35.6611056,
+      "lon": 139.6995239,
+      "source_url": "https://www.google.co.jp/maps/place/渋谷ロフト/@35.6611056,139.6995239,18z",
+      "checked": "2026-12-25"
+    },
+    "ueno_matsuzakaya_pillow": {
+      "name": "上野松坂屋",
+      "lat": 35.707475,
+      "lon": 139.773366,
+      "source_url": "https://www.navitime.co.jp/poi?spot=10648-21",
       "checked": "2026-12-25"
     }
   },

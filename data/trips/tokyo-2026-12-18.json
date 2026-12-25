@@ -2176,7 +2176,9 @@
         "退稅優惠": "https://www.matsuzakaya.co.jp/ueno/service/gaikoku.html",
         "西川4D": "https://www.airsleep.jp/lineup/pillow4d.html",
         "西川4DX": "https://airsleep.jp/lineup/pillow4dx.html",
-        "S-LINE": "https://sleep.airweave.jp/products/pillow-sline"
+        "S-LINE": "https://sleep.airweave.jp/products/pillow-sline",
+        "松坂屋樓層・免稅櫃台": "https://www.matsuzakaya.co.jp/ueno/floor/",
+        "中2F UCHINO 毛巾櫃": "https://www.matsuzakaya.co.jp/ueno/service/name.html"
       }
     }
   },
@@ -3735,14 +3737,14 @@
     },
     {
       "date": "2026-12-25",
-      "title": "板橋・澀谷 Le Creuset・LOFT・UNIQLO・今治毛巾・麻布台",
+      "title": "板橋・澀谷購物・東麻布鮨りかく・丸之內燈飾",
       "items": [
         {
           "place": "kamenoko_honten",
           "start": "10:05",
           "end": "10:20",
           "arrivalBuffer": 2,
-          "note": "10:00 開門；先找 PRO 鐵器洗い（大）與白いたわし（サイザル麻），現貨未確認。為接 10:38 列車，建議 10:20 離店。",
+          "note": "已到訪。原先行程時間僅供回顧。",
           "transport": {
             "from": "hotel",
             "depart": "09:40",
@@ -3775,157 +3777,96 @@
           }
         },
         {
-          "place": "hikarie_shinqs",
-          "start": "11:10",
-          "end": "12:10",
-          "note": "11:10–11:40 逛 3F DIANA、試穿及店內免稅；11:40–12:00 逛 5F Le Creuset（ル・クルーゼ），詢問年末特價、過季色，優先看 20–22cm 鑄鐵圓鍋；22cm 含稅 ¥27,500 以下非常划算，¥33,000 以下可考慮，現場折扣及庫存未確認。12:00–12:10 若購買至 B1 免稅櫃台（帶護照）；12:10 離館。若抵達較晚，優先 DIANA、Le Creuset 快速比價；女裝其他店有餘裕才逛。",
+          "place": "shibu_ippuku_art",
+          "start": "約 14:30",
+          "end": "15:00",
+          "alternatives": [],
+          "mealLabel": "午餐｜澀谷",
+          "note": "已選香川一福 ART 用餐；以 15:00 離店為規劃基準。若排隊或用餐較晚，縮減 Hikarie 及 LOFT 停留，不影響 17:00 固定預約。",
+          "arrivalBuffer": 0,
           "transport": {
             "from": "kamenoko_honten",
-            "depart": "10:20",
             "total": 42,
+            "mode": "transit",
             "walkMinutes": 21,
             "legs": [
               {
                 "line": "JA",
                 "fromStation": "JA13",
                 "toStation": "JA10",
-                "direction": "埼京線快速往新木場，板橋 10:38 → 澀谷 10:52",
+                "direction": "往新宿、澀谷方向，確認停靠澀谷",
                 "minutes": 14,
                 "wait": 7
               }
             ],
             "approach": [
-              "從本店走回 JR 板橋站東口，含進站約 11 分。"
+              "從本店步行回 JR 板橋站東口，含進站約 11 分。"
             ],
             "arrivalWalk": [
-              "由 JR 澀谷站循 2F 連絡通道直達 Hikarie，預留約 10 分（含出站及步行）。"
+              "抵達澀谷後依店家導航步行，預留約 10 分；此段為回顧用的估計。"
             ],
             "sources": {
-              "JR 東日本 10:38 板橋 → 澀谷": "https://timetables.jreast.co.jp/2612/train/060/060411.html",
-              "JR 東日本備用 10:56 板橋 → 澀谷": "https://timetables.jreast.co.jp/2612/train/060/060421.html",
-              "Hikarie ShinQs 官方交通": "https://www.tokyu-dept.co.jp/shinqs/access/"
+              "JR 東日本": "https://www.jreast.co.jp/"
             }
+          }
+        },
+        {
+          "place": "hikarie_shinqs",
+          "start": "15:10",
+          "end": "15:25",
+          "note": [
+            "3F DIANA、5F Le Creuset 快速看款、比價；若購買需至 B1 免稅櫃台，排隊過久先跳過。",
+            "15:25 離館；若午餐延遲，必要時跳過此站，優先 UNIQLO。"
+          ],
+          "transport": {
+            "from": "shibu_ippuku_art",
+            "depart": "15:00",
+            "mode": "walking",
+            "total": 10,
+            "walkMinutes": 10,
+            "walk": "朝澀谷站東口、Hikarie 方向步行，含進館約 10 分，依 Google Maps 現場導航（估計）。"
           },
-          "arrivalBuffer": 8,
+          "arrivalBuffer": 0,
           "highlights": [
             "指定購物：DIANA（ダイアナ）3F；Le Creuset（ル・クルーゼ）5F，週五 11:00–21:00，B1 免稅櫃台。"
           ]
         },
         {
-          "place": "shibuya_scramble_square",
-          "start": "12:25",
-          "end": "12:45",
-          "note": "優先 7F IÉNA 與 4F 包款，ABC-MART、New Balance 已逛，不再排入。 12:45 離開，優先指定品牌。"
-        },
-        {
-          "place": "shibu_ippuku_art",
-          "start": "13:00",
-          "end": "13:30",
-          "alternatives": [
-            "shibu_yashima",
-            "shibu_oniyanma"
-          ],
-          "mealLabel": "午餐｜澀谷",
-          "note": "三間仍為候選；往 LOFT 方向優先 おにやんま（PARCO），也可依排隊、口感選其他兩間。13:30 離店，排隊過久改快速用餐。",
-          "arrivalBuffer": 2,
-          "transport": {
-            "from": "shibuya_scramble_square",
-            "total": 12,
-            "walkMinutes": 12,
-            "mode": "walking",
-            "walk": "主選香川一福：由 Scramble Square 往澀谷 Stream、明治通沿線步行，含出館預留約 12 分。其他兩間依現場導航，步行時間另查。",
-            "depart": "12:45"
-          }
-        },
-        {
           "place": "shibuya_loft_pillow",
-          "start": "13:45",
-          "end": "14:05",
+          "start": "15:35",
+          "end": "15:45",
           "note": [
-            "先試 BRAIN SLEEP，感受回彈、透氣與丹普差異；不急著購買，明天還有西川和 airweave。",
-            "14:05 離開，保留 UNIQLO 及 17:00 預約。"
+            "優先試 BRAIN SLEEP STANDARD／HIGH，不急著買；明天仍可試西川與 airweave。",
+            "15:45 離開；若排隊或找樓層太久，直接前往 UNIQLO。"
           ],
           "arrivalBuffer": 0,
           "transport": {
-            "from": "shibu_ippuku_art",
-            "depart": "13:30",
+            "from": "hikarie_shinqs",
+            "depart": "15:25",
             "mode": "walking",
-            "total": 15,
-            "walkMinutes": 15,
-            "walk": "香川一福 ART 至 LOFT 預留15分鐘（含進店）；若選 PARCO 較近，其他候選依現場導航；估計時間。"
-          }
-        },
-        {
-          "place": "shibuya_109",
-          "start": "14:15",
-          "end": "14:22",
-          "note": "快速逛3F、4F指定品牌；若 aimerfeel 已買齊，可延長至14:30。時間不足優先 UNIQLO。",
-          "arrivalBuffer": 0,
-          "transport": {
-            "from": "shibuya_loft_pillow",
-            "depart": "14:05",
             "total": 10,
             "walkMinutes": 10,
-            "mode": "walking",
-            "walk": "由商店街往道玄坂 SHIBUYA109，含樓層移動預留10分鐘，估計時間。"
+            "walk": "從 Hikarie 往澀谷站西側、宇田川町 LOFT，預留 10 分（估計，依現場導航）。"
           }
-        },
-        {
-          "place": "aimerfeel_shibuya",
-          "start": "14:23",
-          "end": "14:30",
-          "note": "12/23 上野若尚未買齊才快速補買；已買齊跳過，14:30 離店。",
-          "optional": true,
-          "arrivalBuffer": 0
         },
         {
           "place": "uniqlo_shibuya_dogenzaka",
-          "start": "14:32",
-          "end": "14:55",
+          "start": "15:50",
+          "end": "16:10",
           "arrivalBuffer": 0,
-          "note": "在 SHIBUYA109 旁，先直接詢問指定羽絨衣並試穿、免稅結帳；帶護照。14:55 離店，避免影響 17:00 預約。若已買齊 aimerfeel，可提前開始。",
-          "transport": {
-            "from": "aimerfeel_shibuya",
-            "total": 2,
-            "walkMinutes": 2,
-            "mode": "walking",
-            "walk": "從 SHIBUYA109 出館往相鄰的澀谷 Prime（道玄坂2-29-5），大約2分鐘；估計時間，含找入口。"
-          }
-        },
-        {
-          "place": "ikeuchi_organic_tokyo",
-          "start": "15:20",
-          "end": "15:45",
           "note": [
-            "選毛巾與免稅登記預留25分鐘，15:45離店；之後為保留17:00晚餐時間，優先搭計程車。",
-            "官方確認12/25營業至19:30；若檢查庫存或排隊過久，提早離開，避免延誤預約。"
+            "直接詢問 Hybrid 混合羽絨連帽外套指定型號 486175／478277，試穿及免稅結帳。",
+            "SHIBUYA109 與 aimerfeel B1F 在附近，僅提前完成其他指定購物且有充足時間才補逛；否則明天在上野補買。",
+            "16:10 必須離店，前往 17:00 晚餐；16:15 為最晚離開澀谷的原規劃上限，勿再增加活動。"
           ],
           "transport": {
-            "from": "uniqlo_shibuya_dogenzaka",
-            "depart": "14:55",
-            "total": 25,
-            "walkMinutes": 25,
-            "mode": "walking",
-            "walk": "由道玄坂沿澀谷站、青山通方向步行往南青山骨董通り；沿用附近 SHIBUYA109 至南青山的25分鐘預留，實際路線以導航為準。"
-          },
-          "arrivalBuffer": 0
-        },
-        {
-          "place": "azabudai_christmas",
-          "start": "16:15",
-          "end": "16:25",
-          "highlights": [
-            "市集最後一天，只有有餘裕才停留。16:25準時離開；若時間不足，直接前往17:00鮨りかく。"
-          ],
-          "transport": {
-            "from": "ikeuchi_organic_tokyo",
+            "from": "shibuya_loft_pillow",
             "depart": "15:45",
-            "total": 30,
-            "mode": "driving",
-            "walk": "搭計程車至麻布台之丘，規劃30分鐘含候車及下車步行，非即時車程；若路況不佳直接往鮨りかく，不必前往市集。"
-          },
-          "optional": true,
-          "arrivalBuffer": 0
+            "mode": "walking",
+            "total": 5,
+            "walkMinutes": 5,
+            "walk": "從 LOFT 沿商店街往道玄坂、澀谷 Prime；預留約 5 分，依導航。"
+          }
         },
         {
           "place": "sushi_rikaku",
@@ -3933,12 +3874,8 @@
           "start": "17:00",
           "end": "",
           "alternatives": [],
-          "note": "",
-          "arrivalBuffer": 15,
-          "departure": {
-            "from": "azabudai_christmas",
-            "at": "16:25"
-          },
+          "note": "預估 16:50 抵達附近，按預約提醒於 17:00 前一刻到店；如交通延誤立即改走最快路線。",
+          "arrivalBuffer": 10,
           "reservation": {
             "status": "confirmed",
             "partySize": 2,
@@ -3956,6 +3893,51 @@
               "確認書列每日僅接待 1 組賓客。座位由餐廳安排，可能安排包廂。",
               "確認信列兩天前、前一天及當天取消費 100%。定休日不計入起算，實際期限請向招待日和確認。"
             ]
+          },
+          "transport": {
+            "from": "uniqlo_shibuya_dogenzaka",
+            "depart": "16:10",
+            "mode": "transit",
+            "total": 40,
+            "walkMinutes": 23,
+            "legs": [
+              {
+                "line": "G",
+                "fromStation": "G01",
+                "toStation": "G04",
+                "direction": "銀座線往淺草，青山一丁目下車",
+                "minutes": 5,
+                "wait": 3
+              },
+              {
+                "line": "E",
+                "fromStation": "E24",
+                "toStation": "E21",
+                "direction": "往六本木・大門方向，赤羽橋下車",
+                "minutes": 6,
+                "wait": 3,
+                "interchange": [
+                  "青山一丁目站內換乘都營大江戶線，步行估計 5 分、候車約 3 分。"
+                ]
+              }
+            ],
+            "approach": [
+              "UNIQLO 走至澀谷站銀座線月台，含進站預留 10 分。"
+            ],
+            "arrivalWalk": [
+              "赤羽橋站出站後往東麻布 2-33-4，餐廳官方標示步行 7 分，連同出站預留 8 分。"
+            ],
+            "notes": [
+              "乘車、候車與步行為排程估計，非即時班次。"
+            ],
+            "sources": {
+              "UNIQLO 交通": "https://map.uniqlo.com/jp/ja/detail/10101307",
+              "東京 Metro 青山一丁目": "https://www.tokyometro.jp/station/aoyama-itchome/index.html",
+              "都營青山一丁目": "https://www.kotsu.metro.tokyo.jp/subway/stations/aoyama-itchome.html",
+              "都營赤羽橋": "https://www.kotsu.metro.tokyo.jp/subway/stations/akabanebashi.html",
+              "餐廳官方交通": "https://sushi-rikaku-azabu.com/information/",
+              "轉乘與車程參考": "https://www.navitime.co.jp/transfer/searchlist?dnvStationCode=00009220&orvStationCode=00003544"
+            }
           }
         },
         {
@@ -3990,6 +3972,26 @@
       ],
       "unplaced": [
         {
+          "place": "shibuya_scramble_square",
+          "reason": "今日時間壓縮，暫跳過。"
+        },
+        {
+          "place": "shibuya_109",
+          "reason": "僅提早完成指定購物且不影響 16:10 離店，才順逛；明日不繞回澀谷。"
+        },
+        {
+          "place": "aimerfeel_shibuya",
+          "reason": "若今日無暇，明日改上野丸井 4F 補買。"
+        },
+        {
+          "place": "ikeuchi_organic_tokyo",
+          "reason": "今日取消南青山繞路，明日改在上野松坂屋找今治毛巾，品牌及庫存待確認。"
+        },
+        {
+          "place": "azabudai_christmas",
+          "reason": "白天市集取消，晚餐後夜間聖誕樹仍視散場時間選逛。"
+        },
+        {
           "place": "shibuya_parco",
           "reason": "為麻布台市集與 17:00 晚餐預留時間，先保留為購物候選。"
         },
@@ -4000,21 +4002,21 @@
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "澀谷 DIANA・Le Creuset・LOFT・UNIQLO、今治毛巾、17:00 鮨りかく（已預訂）、丸之內燈飾",
+      "summary": "香川一福 ART、澀谷 DIANA・Le Creuset・LOFT・UNIQLO、17:00 鮨りかく（已預訂）、丸之內燈飾",
       "notices": []
     },
     {
       "date": "2026-12-26",
       "showDepartureAtEnd": true,
-      "title": "上野試枕・手套・Francfranc・返台",
+      "title": "上野試枕・今治毛巾・手套・Francfranc・返台",
       "items": [
         {
           "place": "ueno_matsuzakaya_pillow",
           "start": "10:00",
           "end": "10:40",
           "note": [
-            "先試西川4D／4DX，再視時間試S-LINE；若確定購入，需預留免稅結帳。10:40 離館。",
-            "若時間不夠先買手套，14:00 必須離開上野。"
+            "先試西川4D／4DX，再視時間試 S-LINE；同館中2F UCHINO バス＆ヘルスケア 詢問今治毛巾（現貨／今治標章待確認），免稅櫃台亦在中2F。",
+            "10:40 離館；若時間不夠，優先手套與 14:00 離開上野，不繞回南青山。"
           ],
           "arrivalBuffer": 1,
           "transport": {
@@ -4230,7 +4232,7 @@
       "origin": "hotel",
       "ready": "09:15",
       "notices": [],
-      "summary": "10:00 松坂屋試枕、11:00 RABEE、13:05 Francfranc、14:00 離開上野",
+      "summary": "10:00 松坂屋試枕／毛巾、11:00 RABEE、13:05 Francfranc、14:00 離開上野",
       "unplaced": [
         {
           "place": "ueno_ameyoko",
@@ -4618,6 +4620,30 @@
       "english": "Yokohama",
       "nameSource": "https://www.jreast.co.jp/e/downloads/pdf/majorrailsub_e.pdf",
       "nameChecked": "2026-12-24"
+    },
+    "G04": {
+      "name": "青山一丁目",
+      "local": "青山一丁目",
+      "english": "Aoyama-itchome",
+      "line": "G",
+      "nameSource": "https://www.tokyometro.jp/station/aoyama-itchome/index.html",
+      "nameChecked": "2026-12-25"
+    },
+    "E24": {
+      "name": "青山一丁目",
+      "local": "青山一丁目",
+      "english": "Aoyama-itchome",
+      "line": "E",
+      "nameSource": "https://www.kotsu.metro.tokyo.jp/subway/stations/aoyama-itchome.html",
+      "nameChecked": "2026-12-25"
+    },
+    "E21": {
+      "name": "赤羽橋",
+      "local": "赤羽橋",
+      "english": "Akabanebashi",
+      "line": "E",
+      "nameSource": "https://www.kotsu.metro.tokyo.jp/subway/stations/akabanebashi.html",
+      "nameChecked": "2026-12-25"
     }
   },
   "routes": [

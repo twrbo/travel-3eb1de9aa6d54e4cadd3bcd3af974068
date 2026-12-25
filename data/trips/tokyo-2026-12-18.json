@@ -1822,7 +1822,8 @@
         "aimerfeel 東京都店舖一覧": "https://shop.aimerfeel.jp/shop-list/store/sPREF13",
         "上野 Marui 免稅規則": "https://www.0101.co.jp/058/news/detail.html?article_seq=126205&article_type=sto"
       },
-      "note": "上野 Marui 2F 免稅櫃台 20:00 截止，商場手續費為免稅商品金額的 1.55%；此櫃是否適用請先向店員確認。"
+      "note": "上野 Marui 2F 免稅櫃台 20:00 截止，商場手續費為免稅商品金額的 1.55%；此櫃是否適用請先向店員確認。",
+      "required": true
     },
     "aimerfeel_shibuya": {
       "kind": "shop",
@@ -2051,7 +2052,6 @@
       "name": "Francfranc 上野丸井店（聖誕交換禮物）",
       "local": "フランフラン 上野マルイ店",
       "kind": "shop",
-      "required": true,
       "address": "東京都台東区上野6-15-1 上野マルイ 4F",
       "hours": "11:00–20:00（12/26 依商場公告正常營業；臨時異動以現場為準）。",
       "recommend": "交換禮物預算約 NT$500（¥2,400）；首選 350ml 霧面金屬保溫杯或珍珠蝴蝶結保溫杯，各 ¥2,500 含稅。到店確認顏色、庫存與禮物包裝。",
@@ -2165,7 +2165,6 @@
         "6F airweave S-LINE ¥33,000（LOFTY 部分品項），視時間比較；展示及庫存待確認。",
         "護照詢問旅客5%優惠是否適用，退稅手續費最高為未稅價2.3%；4D 若適用折扣約 ¥25,268。"
       ],
-      "required": true,
       "sources": {
         "樓層營業": "https://www.matsuzakaya.co.jp/ueno/hours.html",
         "交通": "https://www.matsuzakaya.co.jp/ueno/access.html",
@@ -2213,10 +2212,50 @@
       "local": "ハンズ銀座店",
       "address": "東京都中央区銀座2-2-14 マロニエゲート銀座1 5–9F",
       "hours": "12/25（五）11:00–21:00；可免稅。",
-      "required": true,
       "recommend": "優先生活雜貨、廚房用品、清潔用品及質感保溫杯；實際庫存依現場。",
       "sources": {
         "Hands 銀座店官方": "https://store.hands.net/ginza/"
+      }
+    },
+    "hands_tokyo": {
+      "kind": "shop",
+      "name": "Hands 東京店",
+      "local": "ハンズ東京店",
+      "required": true,
+      "address": "東京都千代田区丸の内1-9-1 大丸東京店 8～10F",
+      "hours": "10:00–20:00；年末臨時異動依店方公告。",
+      "recommend": "優先廚房器具、可進洗碗機的餐具與便當盒、清潔工具；確認免稅資格及樓層。",
+      "source": "https://store.hands.net/tokyo/",
+      "sources": {
+        "Hands 東京店樓層": "https://store.hands.net/tokyo/floor/"
+      }
+    },
+    "kiwamiya_tokyo": {
+      "kind": "food",
+      "name": "極味や 東京駅店",
+      "local": "極味や 東京駅店",
+      "cuisine": "自煎漢堡排",
+      "address": "東京都千代田区丸の内1-9-1 グランスタ八重北 1F",
+      "hours": "11:00–23:00；不接受預約，依排隊狀況停止受理。",
+      "recommend": "ハンバーグステーキ M 或 L 搭配套餐；每口在專用鐵板充分煎熟。",
+      "source": "https://www.gransta.jp/mall/gransta_yaekita/kiwamiya/",
+      "sources": {
+        "Tabelog": "https://tabelog.com/tokyo/A1302/A130201/13279782/",
+        "官方店舖": "https://kiwami.ysworks-hakata.com/shoplist/tokyo-station"
+      }
+    },
+    "iori_kitte": {
+      "kind": "shop",
+      "name": "伊織 IORI｜今治毛巾",
+      "local": "伊織／シン・エヒメ KITTE丸の内店",
+      "required": true,
+      "address": "東京都千代田区丸の内2-7-2 KITTE丸の内 2F",
+      "hours": "11:00–20:00；可免稅。",
+      "recommend": "比較今治認證浴巾、洗臉毛巾的吸水性、厚度及觸感；優先易乾、耐洗的中等厚度。免稅及現貨依現場。",
+      "source": "https://www.i-ori.jp/shop-info/marunouchi/",
+      "sources": {
+        "KITTE 店鋪": "https://marunouchi.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=1041",
+        "KITTE 免稅": "https://marunouchi.jp-kitte.jp/gb/shop.jsp?shopid=1041"
       }
     }
   },
@@ -4077,161 +4116,211 @@
     {
       "date": "2026-12-26",
       "showDepartureAtEnd": true,
-      "title": "上野試枕・今治毛巾・手套・Francfranc・返台",
+      "title": "東京站 Hands・極味や・伊織・上野內衣與手套・返台",
       "items": [
         {
-          "place": "ueno_matsuzakaya_pillow",
+          "place": "hands_tokyo",
           "start": "10:00",
           "end": "10:40",
-          "note": [
-            "先試西川4D／4DX，再視時間試 S-LINE；同館中2F UCHINO バス＆ヘルスケア 詢問今治毛巾（現貨／今治標章待確認），免稅櫃台亦在中2F。",
-            "10:40 離館；若時間不夠，優先手套與 14:00 離開上野，不繞回南青山。"
-          ],
-          "arrivalBuffer": 1,
+          "arrivalBuffer": 0,
+          "note": "優先廚房及清潔用品；10:40 離開，提前至午餐店排隊。",
           "transport": {
             "from": "hotel",
-            "depart": "09:15",
-            "total": 44,
-            "walkMinutes": 25,
+            "depart": "09:20",
+            "total": 38,
+            "walkMinutes": 13,
             "mode": "transit",
-            "approach": [
-              "飯店步行至 JR 赤羽站月台，含進站約 5 分。"
-            ],
             "legs": [
               {
                 "line": "JU",
                 "fromStation": "JU04",
-                "toStation": "JU02",
-                "direction": "上野東京線往上野、東京方向，確認停靠上野",
-                "minutes": 11,
-                "wait": 8
+                "toStation": "JU01",
+                "direction": "上野東京線往東京、品川方向，確認停東京",
+                "minutes": 19,
+                "wait": 6
               }
             ],
-            "arrivalWalk": [
-              "由 JR 上野站沿中央通往御徒町方向，預留20分鐘含出站及館內移動。"
+            "approach": [
+              "飯店到赤羽站月台約5分。"
             ],
-            "notes": [
-              "預估車程及候車，非指定班次。"
+            "arrivalWalk": [
+              "東京站八重洲北口出站前往大丸 8–10F，預留8分。"
             ],
             "sources": {
-              "JR 赤羽班表": "https://timetables.jreast.co.jp/timetable/list0034.html",
-              "松坂屋交通": "https://www.matsuzakaya.co.jp/ueno/access.html"
-            }
+              "JR路線圖": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf",
+              "Hands 交通": "https://store.hands.net/tokyo/"
+            },
+            "notes": [
+              "門到門時間為預估，非指定班次。"
+            ]
+          }
+        },
+        {
+          "place": "kiwamiya_tokyo",
+          "start": "11:00",
+          "end": "11:50",
+          "arrivalBuffer": 15,
+          "mealLabel": "午餐｜東京站",
+          "reservation": {
+            "status": "unbooked"
+          },
+          "note": [
+            "10:45 抵達排隊，11:00 開門；若隊伍太長、可能影響後續行程，改東京站快速午餐。",
+            "11:50 為目標離開時間；若延誤先取消選逛試枕。"
+          ],
+          "transport": {
+            "from": "hands_tokyo",
+            "depart": "10:40",
+            "total": 5,
+            "walkMinutes": 5,
+            "mode": "walking",
+            "walk": "搭大丸電梯下樓至八重北食堂 1F，估5分；尖峰可能更久。",
+            "source": "https://www.gransta.jp/mall/gransta_yaekita/kiwamiya/"
+          }
+        },
+        {
+          "place": "iori_kitte",
+          "start": "12:00",
+          "end": "12:30",
+          "arrivalBuffer": 0,
+          "note": "從東京站八重洲側往丸之內南口的 KITTE 2F；購物及免稅預留30分。",
+          "transport": {
+            "from": "kiwamiya_tokyo",
+            "depart": "11:50",
+            "total": 10,
+            "walkMinutes": 10,
+            "mode": "walking",
+            "walk": "由八重北穿越東京站自由通路往丸之內南口，含樓層移動約10分。",
+            "source": "https://marunouchi.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=1041"
+          }
+        },
+        {
+          "place": "ueno_matsuzakaya_pillow",
+          "start": "12:50",
+          "end": "13:05",
+          "optional": true,
+          "arrivalBuffer": 0,
+          "note": "彈性行程：僅試西川 AiR 4D／4DX；延誤時直接略過，將時間留給內衣及手套。",
+          "transport": {
+            "from": "iori_kitte",
+            "depart": "12:30",
+            "total": 20,
+            "walkMinutes": 9,
+            "mode": "transit",
+            "legs": [
+              {
+                "line": "JY",
+                "fromStation": "JY01",
+                "toStation": "JY04",
+                "direction": "山手線內環往上野、池袋方向",
+                "minutes": 7,
+                "wait": 4
+              }
+            ],
+            "approach": [
+              "KITTE 步行至東京站月台（約6分）。"
+            ],
+            "arrivalWalk": [
+              "御徒町站北口往松坂屋，含館內移動約3分。"
+            ],
+            "sources": {
+              "JR 東京站": "https://www.jreast.co.jp/estation/station/info.aspx?stationcd=1039",
+              "JR 御徒町站": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=355"
+            },
+            "notes": [
+              "門到門時間為預估，非指定班次。"
+            ]
+          }
+        },
+        {
+          "place": "aimerfeel_ueno",
+          "start": "13:10",
+          "end": "13:30",
+          "arrivalBuffer": 0,
+          "note": "內衣試穿、結帳；若取消試枕可提前到店。",
+          "transport": {
+            "from": "ueno_matsuzakaya_pillow",
+            "depart": "13:05",
+            "total": 5,
+            "walkMinutes": 5,
+            "mode": "walking",
+            "walk": "沿中央通往上野站、上野丸井4F；實際含電梯可能需5–10分。",
+            "source": "https://www.0101.co.jp/058/shop-guide/shop-detail.html?shop_id=1665"
           }
         },
         {
           "place": "rabee_ueno",
-          "start": "11:00",
-          "end": "11:45",
-          "note": "今天優先買機車手套，預留45分鐘試戴與免稅登記；11:45離店。",
-          "transport": {
-            "from": "ueno_matsuzakaya_pillow",
-            "depart": "10:40",
-            "total": 20,
-            "walkMinutes": 20,
-            "mode": "walking",
-            "walk": "沿中央通往 JR 上野站入谷口附近 RABEE，預留20分鐘含出館及步行；估計時間。",
-            "sources": {
-              "RABEE 交通": "https://www.rabee.co.jp/access.html",
-              "松坂屋交通": "https://www.matsuzakaya.co.jp/ueno/access.html"
-            }
-          },
-          "arrivalBuffer": 0
-        },
-        {
-          "place": "sakura_yoshoku",
-          "start": "12:05",
-          "end": "12:50",
-          "reservation": {
-            "status": "unbooked"
-          },
-          "alternatives": [
-            "ueno_yabu_soba",
-            "yoshiike_dining"
-          ],
-          "note": "尚未訂位，店家排隊過久則改快速午餐；14:00必須離開上野。",
-          "mealLabel": "午餐｜上野・御徒町",
-          "arrivalBuffer": 3,
-          "transport": {
-            "from": "rabee_ueno",
-            "depart": "11:45",
-            "total": 20,
-            "walkMinutes": 20,
-            "walk": "由上野站入谷口附近往御徒町、湯島方向，步行約14–15分鐘，預留20分鐘。"
-          }
-        },
-        {
-          "place": "francfranc_ueno_marui",
-          "start": "13:05",
-          "end": "13:50",
+          "start": "13:40",
+          "end": "13:55",
           "arrivalBuffer": 0,
-          "note": "午餐後直接前往；預留較多時間選款、結帳及包裝，若提前買完可休息或順路補買。13:50 前離店，14:00 固定離開上野。",
+          "note": "優先試戴全皮及透氣皮革手套；帶護照，13:55 離店以便約14:00離開上野。",
           "transport": {
-            "from": "sakura_yoshoku",
-            "depart": "12:50",
-            "total": 15,
-            "walkMinutes": 15,
+            "from": "aimerfeel_ueno",
+            "depart": "13:30",
+            "total": 10,
+            "walkMinutes": 10,
             "mode": "walking",
-            "walk": "從さくらい 7F 搭電梯下樓，經上野廣小路、沿中央通り朝上野站方向步行到上野丸井，搭電梯或手扶梯至 4F；含館內移動估計 15 分鐘。",
-            "sources": {
-              "さくらい交通": "https://www.yoshoku-sakurai.com/access/",
-              "上野丸井店鋪": "https://www.0101.co.jp/058/shop-guide/shop-detail.html?shop_id=1661"
-            }
+            "walk": "沿上野站東側往入谷口附近 RABEE；預估含出館約10分。",
+            "source": "https://www.rabee.co.jp/access.html"
           }
         },
         {
           "place": "hotel",
-          "start": "14:45",
+          "start": "14:30",
           "end": "15:10",
           "alternatives": [],
-          "note": "14:00 固定離開上野，15:10 前領好行李，15:15 離店搭 15:25 JR；日暮里 16:05 Skyliner 63 為主選、16:25 的 65 為備用。",
+          "note": "14:00 左右離開上野；15:10 前領好並整理行李，15:15 離店，搭 15:25 JR。",
           "operation": "回飯店領行李",
-          "arrivalBuffer": 10,
+          "arrivalBuffer": 3,
           "departure": {
-            "from": "francfranc_ueno_marui",
+            "from": "rabee_ueno",
             "at": "14:00"
           },
           "transport": {
-            "from": "francfranc_ueno_marui",
-            "depart": "13:50",
+            "from": "rabee_ueno",
+            "depart": "13:55",
             "total": 32,
             "walkMinutes": 13,
             "mode": "transit",
-            "approach": [
-              "從上野丸井4F下樓走至JR上野站，包含進站預估8分鐘；14:00前抵達車站。"
-            ],
             "legs": [
               {
                 "line": "JU",
                 "fromStation": "JU02",
                 "toStation": "JU04",
-                "direction": "上野東京線（宇都宮線／高崎線）往大宮方向，確認停靠赤羽",
+                "direction": "宇都宮線／高崎線往大宮方向，確認停赤羽",
                 "minutes": 11,
                 "wait": 8
               }
             ],
+            "approach": [
+              "由 RABEE 步行至上野站入谷口並進站，預估8分；14:00 左右離開上野。"
+            ],
             "arrivalWalk": [
-              "赤羽站西口出站走回飯店，約5分鐘。"
+              "赤羽西口出站回飯店，約5分鐘。"
+            ],
+            "sources": {
+              "RABEE 交通": "https://www.rabee.co.jp/access.html",
+              "JR上野站時刻表": "https://timetables.jreast.co.jp/timetable/list0204.html",
+              "赤羽站": "https://www.jreast.co.jp/estation/stations/34.html"
+            },
+            "notes": [
+              "門到門時間為預估，非指定班次。"
             ],
             "arrivalAccess": {
               "exit": "赤羽西口",
               "source": "https://www.jreast.co.jp/estation/stations/34.html"
-            },
-            "notes": [
-              "門到門為預估，非指定班次；14:00左右搭上前往赤羽的列車，原定14:45領行李及15:15離店不變。"
-            ],
-            "sources": {
-              "JR上野站時刻表": "https://timetables.jreast.co.jp/timetable/list0204.html",
-              "赤羽站": "https://www.jreast.co.jp/estation/stations/34.html"
             }
           }
         },
         {
           "place": "narita_t2",
           "start": "16:51",
-          "end": "完成報到、安檢後",
+          "end": "18:05",
           "alternatives": [],
-          "note": "16:41 抵達 T2 站，預留約 10 分到本館 3F。護照與免稅品放在可查驗的位置，先做免稅品海關確認，再報到托運。",
+          "note": [
+            "16:41 抵達 T2 站，預留約 10 分到本館 3F。護照與免稅品放在可查驗的位置，依海關指示確認後再托運。",
+            "17:00–17:35 預估星宇報到、行李託運；17:35–18:05 預估安檢、出境。年末排隊若延長，縮短後續免稅購物。"
+          ],
           "transport": {
             "from": "hotel",
             "depart": "15:15",
@@ -4286,34 +4375,35 @@
           "arrivalBuffer": 0
         },
         {
-          "place": "narita_kagari",
-          "start": "依報到／安檢進度",
+          "place": "narita_t2",
+          "operation": "成田 T2 免稅購物",
+          "start": "18:05",
+          "end": "19:05",
+          "note": [
+            "預留60分鐘安檢後購物，若安檢延誤則縮短逛街時間。",
+            "有餘裕再用餐；19:05 最晚結束購物，依登機證與實際登機門距離提早離開。"
+          ]
+        },
+        {
+          "place": "narita_t2",
+          "operation": "抵達登機門・候機",
+          "start": "19:20",
           "end": "",
-          "optional": true,
-          "alternatives": [
-            "narita_tsuruhan",
-            "narita_mugi"
-          ],
-          "mealLabel": "晚餐｜成田 T2，有餘裕再用餐",
-          "note": "優先完成出境，登機時間與登機門以航空公司通知為準。主選在安檢後，兩個備選在安檢前；若時間緊就直接前往登機門。"
+          "note": "19:05 起前往登機門，預留15分鐘；登機時間與登機門依星宇公告及登機證，20:10 JX805 起飛。"
         }
       ],
       "origin": "hotel",
-      "ready": "09:15",
+      "ready": "09:20",
       "notices": [],
-      "summary": "10:00 松坂屋試枕／毛巾、11:00 RABEE、13:05 Francfranc、14:00 離開上野",
+      "summary": "東京站 Hands、極味や午餐、伊織今治毛巾；上野內衣及手套，14:00 左右返赤羽，16:05 Skyliner",
       "unplaced": [
         {
           "place": "ueno_ameyoko",
-          "reason": "若前面行程提前完成，可在前往上野丸井途中順路補買；不延誤 Francfranc 或 14:00 離開上野。"
+          "reason": "若前面行程提前完成，可在前往上野丸井途中順路補買；不延誤 14:00 離開上野。"
         },
         {
           "place": "osdrug_ueno",
           "reason": "僅補必要藥妝，有餘裕再逛；不延誤回飯店領行李。"
-        },
-        {
-          "place": "aimerfeel_ueno",
-          "reason": "若 12/25 未買齊，與 Francfranc 同在上野丸井 4F；買完保溫杯且有餘裕才補逛，14:00 固定離開上野。"
         },
         {
           "place": "uniqlo_ueno_hirokoji",
@@ -4321,7 +4411,7 @@
         }
       ],
       "beforeDeparture": [
-        "08:55 退房、寄放行李；09:15 出門。"
+        "09:00 退房、寄放行李；09:20 離開飯店。"
       ]
     }
   ],
@@ -4656,6 +4746,29 @@
       "lon": 139.765398,
       "source_url": "https://www.navitime.co.jp/poi?spot=02022-1468458",
       "checked": "2026-12-25"
+    },
+    "hands_tokyo": {
+      "name": "大丸東京店（Hands 8–10F）",
+      "lat": 35.68168333333333,
+      "lon": 139.76902777777778,
+      "source_url": "https://mapfan.com/spots/SCQ5C%2C0F6%2C0",
+      "checked": "2026-12-25"
+    },
+    "kiwamiya_tokyo": {
+      "name": "極味や 東京駅店",
+      "lat": 35.6818641,
+      "lon": 139.7669116,
+      "source_url": "https://www.tokuinfo.com/gourmet/13/1/gaafgmbmkc.htm",
+      "checked": "2026-12-25"
+    },
+    "iori_kitte": {
+      "query": "KITTE Marunouchi Tokyo Japan",
+      "lat": 35.6798593,
+      "lon": 139.7647819,
+      "name": "KITTE 丸之內（伊織 2F）",
+      "display_name": "KITTE, 2, Marunouchi 2, Marunouchi, Chiyoda, Tokyo, 100-0005, Japan",
+      "osm_type": "node",
+      "osm_id": 2214684270
     }
   },
   "stations": {
@@ -4749,6 +4862,20 @@
       "line": "TOEI06",
       "displayCode": "都06",
       "nameSource": "https://www.kotsu.metro.tokyo.jp/bus/noriba/azabujuban.html",
+      "nameChecked": "2026-12-25"
+    },
+    "JY01": {
+      "name": "東京",
+      "local": "東京",
+      "line": "JY",
+      "nameSource": "https://www.jreast.co.jp/estation/station/info.aspx?stationcd=1039",
+      "nameChecked": "2026-12-25"
+    },
+    "JY04": {
+      "name": "御徒町",
+      "local": "御徒町",
+      "line": "JY",
+      "nameSource": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=355",
       "nameChecked": "2026-12-25"
     }
   },
@@ -5409,6 +5536,36 @@
       "walk": "從六本木之丘走往東京 Midtown Garden，約20分鐘。",
       "source": "https://www.tokyo-midtown.com/jp/access/public-transport/",
       "to": "tokyo_midtown"
+    },
+    {
+      "from": "iori_kitte",
+      "total": 24,
+      "walkMinutes": 12,
+      "mode": "transit",
+      "legs": [
+        {
+          "line": "JY",
+          "fromStation": "JY01",
+          "toStation": "JY05",
+          "direction": "山手線內環往上野、池袋方向",
+          "minutes": 8,
+          "wait": 4
+        }
+      ],
+      "approach": [
+        "KITTE 步行至東京站月台。"
+      ],
+      "arrivalWalk": [
+        "上野站不忍口往丸井4F。"
+      ],
+      "sources": {
+        "JR路線圖": "https://www.jreast.co.jp/map/pdf/map_tokyo.pdf",
+        "上野丸井": "https://www.0101.co.jp/058/shop-guide/shop-detail.html?shop_id=1665"
+      },
+      "notes": [
+        "門到門時間為預估，非指定班次。"
+      ],
+      "to": "aimerfeel_ueno"
     }
   ],
   "lines": {

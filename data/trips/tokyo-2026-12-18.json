@@ -2123,7 +2123,6 @@
       "address": "東京都渋谷区道玄坂2-29-5 渋谷プライム内",
       "hours": "12/25（五）11:00–21:00；超大型店、提供免稅。",
       "recommend": "指定購買：ハイブリッドダウンパーカ（男款 Hybrid 混合羽絨連帽外套，商品編號 486175／478277；另有 491160／482992 同名稱版本）。12/25–12/27 年末祭傳單 ¥9,990；選色、試穿、確認適用型號與結帳價，庫存未確認。",
-      "required": true,
       "sources": {
         "門市官方": "https://map.uniqlo.com/jp/ja/detail/10101307",
         "商品官方": "https://www.uniqlo.com/jp/ja/products/E478277-000/00?colorDisplayCode=34",
@@ -2149,7 +2148,6 @@
         "品牌官網列 4F：BRAIN SLEEP PILLOW ¥33,000，試 STANDARD、HIGH，仰睡／側睡比較。",
         "LOFT 官網地址為18-2，品牌官網仍列21-1及4F，現場確認寢具樓層、展示和庫存。"
       ],
-      "required": true,
       "sources": {
         "LOFT 官方地址與年末營業": "https://www.loft.co.jp/shop_list/detail.php?shop_id=189",
         "品牌取扱店": "https://brain-sleep.com/pages/shop_information",
@@ -2179,6 +2177,46 @@
         "S-LINE": "https://sleep.airweave.jp/products/pillow-sline",
         "松坂屋樓層・免稅櫃台": "https://www.matsuzakaya.co.jp/ueno/floor/",
         "中2F UCHINO 毛巾櫃": "https://www.matsuzakaya.co.jp/ueno/service/name.html"
+      }
+    },
+    "uniqlo_tokyo": {
+      "kind": "shop",
+      "name": "UNIQLO TOKYO｜銀座2",
+      "local": "ユニクロ TOKYO",
+      "address": "東京都中央区銀座3-2-1 マロニエゲート銀座2 1–4F",
+      "hours": "12/25（五）11:00–21:00。",
+      "required": true,
+      "recommend": "指定購買：ハイブリッドダウンパーカ（男款 Hybrid 混合羽絨連帽外套，商品編號 486175／478277；另有 491160／482992 同名稱版本）。12/25–12/27 年末祭傳單 ¥9,990；選色、試穿、確認適用型號與結帳價，庫存未確認。",
+      "sources": {
+        "UNIQLO TOKYO 官方店鋪": "https://map.uniqlo.com/jp/ja/detail/10101701?lang=en"
+      }
+    },
+    "ginza_loft": {
+      "kind": "shop",
+      "name": "銀座 LOFT",
+      "local": "銀座ロフト",
+      "address": "東京都中央区銀座2-4-6 銀座ベルビア館1–5F",
+      "hours": "12/25（五）11:00–21:00；3F 免稅櫃台至21:00。",
+      "required": true,
+      "recommend": [
+        "生活用品、保溫杯、廚房用品及送禮小物優先，BRAIN SLEEP 枕頭展示與庫存尚未確認，直接詢問店員。",
+        "時間不足則明天在松坂屋試枕，不必往返澀谷。"
+      ],
+      "sources": {
+        "銀座 LOFT 官方店鋪": "https://www.loft.co.jp/ginzaloft/?shop_id=407",
+        "BRAIN SLEEP 取扱店": "https://brain-sleep.com/pages/shop_information"
+      }
+    },
+    "ginza_hands": {
+      "kind": "shop",
+      "name": "Hands 銀座店",
+      "local": "ハンズ銀座店",
+      "address": "東京都中央区銀座2-2-14 マロニエゲート銀座1 5–9F",
+      "hours": "12/25（五）11:00–21:00；可免稅。",
+      "required": true,
+      "recommend": "優先生活雜貨、廚房用品、清潔用品及質感保溫杯；實際庫存依現場。",
+      "sources": {
+        "Hands 銀座店官方": "https://store.hands.net/ginza/"
       }
     }
   },
@@ -3737,7 +3775,7 @@
     },
     {
       "date": "2026-12-25",
-      "title": "板橋・澀谷購物・東麻布鮨りかく・丸之內燈飾",
+      "title": "板橋・澀谷・鮨りかく・銀座購物・丸之內燈飾",
       "items": [
         {
           "place": "kamenoko_honten",
@@ -3813,10 +3851,10 @@
         {
           "place": "hikarie_shinqs",
           "start": "15:10",
-          "end": "15:25",
+          "end": "15:55",
           "note": [
-            "3F DIANA、5F Le Creuset 快速看款、比價；若購買需至 B1 免稅櫃台，排隊過久先跳過。",
-            "15:25 離館；若午餐延遲，必要時跳過此站，優先 UNIQLO。"
+            "3F DIANA、5F Le Creuset；購買後視情況至 B1 免稅櫃台。",
+            "澀谷 LOFT、UNIQLO 改至晚餐後銀座，15:55 離館前往巴士站；不要延誤 17:00 預約。"
           ],
           "transport": {
             "from": "shibu_ippuku_art",
@@ -3832,49 +3870,12 @@
           ]
         },
         {
-          "place": "shibuya_loft_pillow",
-          "start": "15:35",
-          "end": "15:45",
-          "note": [
-            "優先試 BRAIN SLEEP STANDARD／HIGH，不急著買；明天仍可試西川與 airweave。",
-            "15:45 離開；若排隊或找樓層太久，直接前往 UNIQLO。"
-          ],
-          "arrivalBuffer": 0,
-          "transport": {
-            "from": "hikarie_shinqs",
-            "depart": "15:25",
-            "mode": "walking",
-            "total": 10,
-            "walkMinutes": 10,
-            "walk": "從 Hikarie 往澀谷站西側、宇田川町 LOFT，預留 10 分（估計，依現場導航）。"
-          }
-        },
-        {
-          "place": "uniqlo_shibuya_dogenzaka",
-          "start": "15:50",
-          "end": "16:10",
-          "arrivalBuffer": 0,
-          "note": [
-            "直接詢問 Hybrid 混合羽絨連帽外套指定型號 486175／478277，試穿及免稅結帳。",
-            "SHIBUYA109 與 aimerfeel B1F 在附近，僅提前完成其他指定購物且有充足時間才補逛；否則明天在上野補買。",
-            "16:10 必須離店，前往 17:00 晚餐；16:15 為最晚離開澀谷的原規劃上限，勿再增加活動。"
-          ],
-          "transport": {
-            "from": "shibuya_loft_pillow",
-            "depart": "15:45",
-            "mode": "walking",
-            "total": 5,
-            "walkMinutes": 5,
-            "walk": "從 LOFT 沿商店街往道玄坂、澀谷 Prime；預留約 5 分，依導航。"
-          }
-        },
-        {
           "place": "sushi_rikaku",
           "mealLabel": "晚餐｜東麻布",
           "start": "17:00",
-          "end": "",
+          "end": "19:00",
           "alternatives": [],
-          "note": "預估 16:50 抵達附近，按預約提醒於 17:00 前一刻到店；如交通延誤立即改走最快路線。",
+          "note": "預估約19:00用餐結束；依現場實際散場時間調整銀座購物。三店21:00打烊。",
           "arrivalBuffer": 10,
           "reservation": {
             "status": "confirmed",
@@ -3895,79 +3896,143 @@
             ]
           },
           "transport": {
-            "from": "uniqlo_shibuya_dogenzaka",
-            "depart": "16:10",
+            "from": "hikarie_shinqs",
+            "depart": "15:55",
             "mode": "transit",
-            "total": 40,
-            "walkMinutes": 23,
+            "total": 45,
+            "walkMinutes": 12,
             "legs": [
               {
-                "line": "G",
-                "fromStation": "G01",
-                "toStation": "G04",
-                "direction": "銀座線往淺草，青山一丁目下車",
-                "minutes": 5,
-                "wait": 3
-              },
-              {
-                "line": "E",
-                "fromStation": "E24",
-                "toStation": "E21",
-                "direction": "往六本木・大門方向，赤羽橋下車",
-                "minutes": 6,
-                "wait": 3,
-                "interchange": [
-                  "青山一丁目站內換乘都營大江戶線，步行估計 5 分、候車約 3 分。"
-                ]
+                "line": "TOEI06",
+                "fromStation": "toei06_shibuya",
+                "toStation": "toei06_azabu",
+                "direction": "澀谷站東口58號站牌，搭都06往新橋站前（經赤羽橋）",
+                "minutes": 25,
+                "wait": 8
               }
             ],
             "approach": [
-              "UNIQLO 走至澀谷站銀座線月台，含進站預留 10 分。"
+              "Hikarie 步行至澀谷站東口58號站牌，含出館約6分鐘。"
             ],
             "arrivalWalk": [
-              "赤羽橋站出站後往東麻布 2-33-4，餐廳官方標示步行 7 分，連同出站預留 8 分。"
+              "麻布十番站前下車，依地圖步行約4–6分鐘至東麻布2-33-4。"
             ],
             "notes": [
-              "乘車、候車與步行為排程估計，非即時班次。"
+              "巴士為平日班表估計，非即時到站；如候車／塞車過久，改銀座線 G01 → 青山一丁目 G04，轉大江戶線 E24 → 赤羽橋 E21，再步行7分鐘，或搭計程車。"
             ],
             "sources": {
-              "UNIQLO 交通": "https://map.uniqlo.com/jp/ja/detail/10101307",
-              "東京 Metro 青山一丁目": "https://www.tokyometro.jp/station/aoyama-itchome/index.html",
-              "都營青山一丁目": "https://www.kotsu.metro.tokyo.jp/subway/stations/aoyama-itchome.html",
-              "都營赤羽橋": "https://www.kotsu.metro.tokyo.jp/subway/stations/akabanebashi.html",
-              "餐廳官方交通": "https://sushi-rikaku-azabu.com/information/",
-              "轉乘與車程參考": "https://www.navitime.co.jp/transfer/searchlist?dnvStationCode=00009220&orvStationCode=00003544"
+              "官方澀谷站巴士站牌": "https://www.kotsu.metro.tokyo.jp/bus/noriba/shibuya.html",
+              "官方麻布十番巴士站牌": "https://www.kotsu.metro.tokyo.jp/bus/noriba/azabujuban.html",
+              "都06時刻表": "https://tobus.jp/sp/blsys/stop/time?ln=ja&routecode=31&stopid=636&ud=2",
+              "餐廳交通": "https://sushi-rikaku-azabu.com/information/",
+              "青山一丁目轉乘": "https://www.tokyometro.jp/station/aoyama-itchome/index.html"
             }
           }
         },
         {
-          "place": "azabudai_night_lights",
-          "start": "19:10",
-          "end": "19:20",
-          "optional": true,
+          "place": "uniqlo_tokyo",
+          "start": "19:40",
+          "end": "20:05",
+          "note": "優先買指定羽絨衣；若已買到可跳過並延長 LOFT 與 Hands 時間。預留免稅結帳，20:05離店。",
+          "arrivalBuffer": 5,
+          "transport": {
+            "from": "sushi_rikaku",
+            "depart": "19:00",
+            "total": 35,
+            "walkMinutes": 23,
+            "mode": "transit",
+            "legs": [
+              {
+                "line": "H",
+                "fromStation": "H05",
+                "toStation": "H09",
+                "direction": "日比谷線往銀座、北千住方向；銀座下車",
+                "minutes": 7,
+                "wait": 5
+              }
+            ],
+            "approach": [
+              "從餐廳步行至神谷町站，含路口及進站約13分鐘。"
+            ],
+            "arrivalWalk": [
+              "銀座站依C8出口指標出站，步行往 Marronnier Gate 銀座2，含站內及進館約10分鐘。"
+            ],
+            "arrivalAccess": {
+              "exit": "C8",
+              "source": "https://map.uniqlo.com/jp/ja/detail/10101701?lang=en"
+            },
+            "notes": [
+              "非指定班次，用餐延遲則依實際時間順延，三店21:00打烊。"
+            ],
+            "sources": {
+              "神谷町至銀座車程": "https://www.jorudan.co.jp/norikae/route/神谷町_銀座.html",
+              "銀座站": "https://www.tokyometro.jp/station/ginza/index.html",
+              "UNIQLO TOKYO 交通": "https://map.uniqlo.com/jp/ja/detail/10101701?lang=en"
+            }
+          }
+        },
+        {
+          "place": "ginza_loft",
+          "start": "20:10",
+          "end": "20:30",
           "arrivalBuffer": 0,
-          "note": "約 18:55 前用完餐且想看夜樹才加逛，19:20 左右離開；用餐較晚就直接從餐廳走去神谷町站，優先前往丸之內。"
+          "note": "優先保溫杯與生活雜貨，若想試枕先詢問展示；20:30離店。",
+          "transport": {
+            "from": "uniqlo_tokyo",
+            "depart": "20:05",
+            "mode": "walking",
+            "total": 5,
+            "walkMinutes": 5,
+            "walk": "同一街區，走至銀座 Velvia 館，含出館、路口及進店估計5分鐘。"
+          }
+        },
+        {
+          "place": "ginza_hands",
+          "start": "20:35",
+          "end": "20:55",
+          "arrivalBuffer": 0,
+          "note": "Hands 21:00關門，20:55前完成結帳；晚餐較晚結束時優先買羽絨衣，再視剩餘時間選逛 LOFT 或 Hands。",
+          "transport": {
+            "from": "ginza_loft",
+            "depart": "20:30",
+            "mode": "walking",
+            "total": 5,
+            "walkMinutes": 5,
+            "walk": "步行到相鄰街區 Marronnier Gate 銀座1，店位於5–9F；預留約5分鐘含進館。"
+          }
         },
         {
           "place": "marunouchi_nakadori",
-          "start": "20:00",
-          "end": "20:35",
-          "arrivalBuffer": 5,
-          "note": "20:00 為規劃時間，依晚餐實際結束時間順延。若剛好趕上，KITTE 1 樓有 20:10 燈光秀；想多拍戶外就直接逛仲通。"
+          "start": "21:15",
+          "end": "21:35",
+          "arrivalBuffer": 0,
+          "note": "購物後沿有樂町往丸之內仲通，戶外點燈至24:00；KITTE 館內活動及入口時間依現場，不必特別等燈光秀。若累了可直接於有樂町站搭 JR 京濱東北線直達赤羽。",
+          "transport": {
+            "from": "ginza_hands",
+            "depart": "20:55",
+            "mode": "walking",
+            "total": 20,
+            "walkMinutes": 20,
+            "walk": "由銀座1朝有樂町站／東京交通會館走，再沿丸之內仲通向東京站與 KITTE；含樓層移動估計20分鐘。",
+            "sources": {
+              "戶外燈飾地圖": "https://www.marunouchi.com/lp/brightholiday2026/map.pdf",
+              "有樂町直達赤羽": "https://www.jorudan.co.jp/norikae/route/有楽町_赤羽.html"
+            }
+          }
         },
         {
           "place": "gyoko_illumination",
-          "start": "20:45",
-          "end": "21:05",
+          "start": "21:45",
+          "end": "22:00",
           "arrivalBuffer": 0,
-          "note": "時間隨前段順延。最後從行幸通朝東京站丸之內中央口走，上野東京線直達赤羽。"
+          "note": "12/25最後一晚，點燈至24:00；看完從東京站搭 JU 上野東京線直達赤羽。時間依晚餐、購物進度順延。"
         },
         {
           "place": "hotel",
-          "start": "21:45",
+          "start": "22:40",
           "end": "",
           "arrivalBuffer": 0,
-          "note": "回飯店時間為預估，隨晚餐與看燈時間順延；從 JR 東京站搭往赤羽的列車。"
+          "note": "回飯店時間為預估。從東京站搭 JU；若略過燈飾可在有樂町直接搭 JK 京濱東北線往赤羽。"
         }
       ],
       "unplaced": [
@@ -3977,7 +4042,7 @@
         },
         {
           "place": "shibuya_109",
-          "reason": "僅提早完成指定購物且不影響 16:10 離店，才順逛；明日不繞回澀谷。"
+          "reason": "僅在前往晚餐前確有餘裕才逛；15:55 前離開 Hikarie 區域，勿為此延誤晚餐。"
         },
         {
           "place": "aimerfeel_shibuya",
@@ -3988,21 +4053,25 @@
           "reason": "今日取消南青山繞路，明日改在上野松坂屋找今治毛巾，品牌及庫存待確認。"
         },
         {
-          "place": "azabudai_christmas",
-          "reason": "白天市集取消，晚餐後夜間聖誕樹仍視散場時間選逛。"
-        },
-        {
           "place": "shibuya_parco",
           "reason": "為麻布台市集與 17:00 晚餐預留時間，先保留為購物候選。"
         },
         {
           "place": "ebisu_garden_place",
           "reason": "原定惠比壽燈飾保留；須視晚餐結束時間及交通重新安排。"
+        },
+        {
+          "place": "azabudai_christmas",
+          "reason": "取消白天市集，以銀座購物為優先。"
+        },
+        {
+          "place": "azabudai_night_lights",
+          "reason": "晚餐後直接搭日比谷線去銀座，今日先略過。"
         }
       ],
       "origin": "hotel",
       "ready": null,
-      "summary": "香川一福 ART、澀谷 DIANA・Le Creuset・LOFT・UNIQLO、17:00 鮨りかく（已預訂）、丸之內燈飾",
+      "summary": "澀谷 Hikarie、17:00 鮨りかく（已預訂）、銀座 UNIQLO TOKYO・LOFT・Hands、丸之內",
       "notices": []
     },
     {
@@ -4248,7 +4317,7 @@
         },
         {
           "place": "uniqlo_ueno_hirokoji",
-          "reason": "僅12/25澀谷未買到羽絨衣且確認有貨才前往；可提前抵達上野或 Francfranc 買完後有餘裕再補買，14:00離開上野、15:15離飯店及 Skyliner 均不變。"
+          "reason": "僅12/25銀座 UNIQLO TOKYO 未買到羽絨衣且確認有貨才前往；不影響14:00離開上野。"
         }
       ],
       "beforeDeparture": [
@@ -4566,6 +4635,27 @@
       "lon": 139.773366,
       "source_url": "https://www.navitime.co.jp/poi?spot=10648-21",
       "checked": "2026-12-25"
+    },
+    "uniqlo_tokyo": {
+      "name": "Marronnier Gate 銀座2（UNIQLO TOKYO）",
+      "lat": 35.6737227,
+      "lon": 139.7651379,
+      "source_url": "https://mapfan.com/spots/SCQQA,J,3Y0",
+      "checked": "2026-12-25"
+    },
+    "ginza_loft": {
+      "name": "銀座 LOFT",
+      "lat": 35.674036,
+      "lon": 139.766307,
+      "source_url": "https://www.navitime.co.jp/poi?spot=12750-407",
+      "checked": "2026-12-25"
+    },
+    "ginza_hands": {
+      "name": "Hands 銀座店",
+      "lat": 35.674368,
+      "lon": 139.765398,
+      "source_url": "https://www.navitime.co.jp/poi?spot=02022-1468458",
+      "checked": "2026-12-25"
     }
   },
   "stations": {
@@ -4643,6 +4733,22 @@
       "english": "Akabanebashi",
       "line": "E",
       "nameSource": "https://www.kotsu.metro.tokyo.jp/subway/stations/akabanebashi.html",
+      "nameChecked": "2026-12-25"
+    },
+    "toei06_shibuya": {
+      "name": "澀谷站前",
+      "local": "渋谷駅前",
+      "line": "TOEI06",
+      "displayCode": "都06",
+      "nameSource": "https://www.kotsu.metro.tokyo.jp/bus/noriba/shibuya.html",
+      "nameChecked": "2026-12-25"
+    },
+    "toei06_azabu": {
+      "name": "麻布十番站前",
+      "local": "麻布十番駅前",
+      "line": "TOEI06",
+      "displayCode": "都06",
+      "nameSource": "https://www.kotsu.metro.tokyo.jp/bus/noriba/azabujuban.html",
       "nameChecked": "2026-12-25"
     }
   },
@@ -5304,5 +5410,12 @@
       "source": "https://www.tokyo-midtown.com/jp/access/public-transport/",
       "to": "tokyo_midtown"
     }
-  ]
+  ],
+  "lines": {
+    "TOEI06": {
+      "name": "都營巴士 都06",
+      "color": "#008a54",
+      "source": "https://www.kotsu.metro.tokyo.jp/bus/noriba/shibuya.html"
+    }
+  }
 }

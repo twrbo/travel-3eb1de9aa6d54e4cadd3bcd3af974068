@@ -4269,7 +4269,7 @@
           "start": "14:30",
           "end": "15:10",
           "alternatives": [],
-          "note": "14:00 左右離開上野；15:10 前領好並整理行李，15:15 離店，搭 15:25 JR。",
+          "note": "14:00 左右離開上野；15:10 前領好行李並離店（能提早至15:05更好），搭 15:25 JR，預留電梯排隊時間。",
           "operation": "回飯店領行李",
           "arrivalBuffer": 3,
           "departure": {
@@ -4323,15 +4323,15 @@
           ],
           "transport": {
             "from": "hotel",
-            "depart": "15:15",
-            "total": 96,
-            "walkMinutes": 25,
+            "depart": "15:10",
+            "total": 101,
+            "walkMinutes": 30,
             "legs": [
               {
                 "line": "JK",
                 "fromStation": "JK38",
                 "toStation": "JK32",
-                "direction": "各站停車：赤羽 15:25 → 日暮里 15:38",
+                "direction": "各站停車（Local、勿搭略過日暮里的快速）｜赤羽 15:25 → 日暮里 15:38；建議9號車（備用6號車）",
                 "minutes": 13,
                 "wait": 5
               },
@@ -4342,11 +4342,15 @@
                 "direction": "Skyliner 63：日暮里 16:05 → 成田 T2 16:41",
                 "minutes": 36,
                 "interchange": [
-                  "轉京成指定席，日暮里共留約 27 分，含站內步行及候車。"
+                  "④ 日暮里：JR 9番線下車（1F），9號車1番門附近有電梯；備用6號車2番門附近。搭電梯上2F「北改札／京成線のりかえ口」方向。",
+                  "⑤ 在2F沿「京成線のりかえ口」指標走向京成（靠JR 3・4番線側），走JR／京成連絡改札（B改札）；不要從北改札或南改札出站，不需要街道出口。",
+                  "⑥ 若需換票，在轉乘口附近的「乗り換えきっぷうりば」領取／購買 Skyliner 63 指定席；已持票依票券及站務員指示通過連絡改札。",
+                  "⑦ 京成2F通過「スカイライナー専用改札口」，依電梯標誌搭電梯上3F「1番線 スカイライナー専用」月台；不要走一般列車2番線。依指定座位車廂上車，若尚未劃位可優先詢問8號車（成田T2下車近電梯）。",
+                  "日暮里轉乘共留27分鐘，含電梯排隊及候車；建議15:55前到京成月台。"
                 ]
               }
             ],
-            "luggage_warning": "主選 Skyliner 63：日暮里 16:05 → T2 16:41。備用 65：16:25 → 17:01。",
+            "luggage_warning": "全程電梯路線｜赤羽西口 → 南改札 → 日暮里 JR／京成轉乘口 → 成田 T2。主選 Skyliner 63：16:05 → 16:41；若錯過，備用 65：16:25 → 17:01（須改票）。",
             "sources": {
               "赤羽站京濱東北線週末時刻表": "https://timetables.jreast.co.jp/2612/timetable/tt0034/0034081.html",
               "日暮里京成轉乘圖": "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/traffic/nippori.php",
@@ -4356,17 +4360,28 @@
               "京成 Skyliner・官方班表": "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/traffic/skyliner_timetable.php",
               "JR 赤羽 15:25 → 日暮里 15:38": "https://timetables.jreast.co.jp/2612/train/065/067391.html",
               "京成 12/13 起班表（週六）": "https://www.keisei.co.jp/keisei/tetudou/skyliner/tc/traffic/skyliner_1213.php",
-              "成田 T2 退稅・托運前海關確認": "https://www.narita-airport.jp/zh-tc/service/exchange/taxrefund/"
+              "成田 T2 退稅・托運前海關確認": "https://www.narita-airport.jp/zh-tc/service/exchange/taxrefund/",
+              "JR 赤羽站電梯構內圖": "https://www.jreast.co.jp/estation/stations/34.html",
+              "赤羽站南改札兩段電梯與車廂位置": "https://wadattsu261.com/content/akabane-keihinhome-info/",
+              "JR 日暮里站無障礙構內圖": "https://www.jreast.co.jp/estation/stations/1184.html",
+              "日暮里 JR 車廂與電梯位置": "https://2nd-train.net/stairs/data/22862/4/9/",
+              "日暮里 JR 京成轉乘電梯位置": "https://wadattsu261.com/content/nippori-joban-yamanote-keihinhome-info/",
+              "京成日暮里樓層與電梯圖": "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/assets/images/traffic/nippori/01nippori04.jpg",
+              "京成空港第2ビル官方構內圖": "https://www.keisei.co.jp/keisei/tetudou/stationmap/pdf/jp/144.pdf",
+              "成田T2 Skyliner 8號車電梯": "https://wadattsu261.com/content/naritaairportterminal2-jrnarita-keisei-naritaskyaccesshome-info/"
             },
             "approach": [
-              "由飯店到 JR 赤羽站進站 · 約 5 分"
+              "① 赤羽：KOKO HOTEL 赤羽駅前 → JR 赤羽站西口（西口／West Exit，無編號），步行約2分；進站找南改札（不要走北改札／ecute）。",
+              "② 南改札附近有階差，走改札旁電梯至站內通道，再依「1・2番線」「エレベーター」指標搭 A 電梯上2F月台；全程不走樓梯。",
+              "③ 1番線（京濱東北線往上野、東京、横浜），電梯出來在1號車前端；沿月台走至9號車1番門附近（6號車2番門附近亦有日暮里電梯）。行李多、時間不足就先上車，到日暮里再沿月台走。"
             ],
             "arrivalWalk": [
-              "跟第 2 航廈指標走到本館 3F 國際線出境大廳 · 約 10 分"
+              "⑧ 成田T2：16:41下車後走上述電梯動線，3F看航班螢幕找 STARLUX／スターラックス航空 JX805 報到櫃台（櫃台區域依當日公告）。約16:51抵達；電梯排隊可能增加時間。",
+              "如電梯臨時停用，請站務員引導無階差替代動線；現場電梯運轉狀態未即時確認。"
             ],
             "arrivalAccess": {
-              "exit": "空港第 2 大樓站改札出站，往第 2 航廈本館",
-              "elevator": "搭月台電梯到京成驗票層，出站後依本館指標搭電梯上 3F",
+              "exit": "空港第2ビル（KS41）B2F 2番線 → B1F 成田スカイアクセス線「出口改札口」（無編號）→ 第2ターミナル本館；不要往第3航廈或京成本線中間改札。",
+              "elevator": "Skyliner 8號車車門附近有電梯（不必換座，可下車後沿月台走），搭B2F→B1F。出站沿「第2ターミナル」到問訊櫃台「？」附近，依綠色「国際線出発（3F）へ」標誌找左右兩側標有電梯圖示的動線，搭電梯B1F→3F國際線出境大廳。",
               "source": "https://www.narita-airport.jp/ja/access/train/railway-route-2/"
             }
           },

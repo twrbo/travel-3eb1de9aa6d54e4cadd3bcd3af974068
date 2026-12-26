@@ -1,4 +1,4 @@
-﻿"""Build all structured itineraries from the catalog and shared trip template."""
+"""Build all structured itineraries from the catalog and shared trip template."""
 from datetime import date, datetime, timedelta
 from hashlib import sha256
 from html import escape
@@ -44,6 +44,8 @@ def load(trip):
             data[key] = {**regional.get(key, {}), **data.get(key, {})}
         for key in ('routes', 'connections'):
             data[key] = regional.get(key, []) + data.get(key, [])
+    if data.get('stationNavigationData'):
+        data['stationNavigation'] = read_json(DATA_DIR, data['stationNavigationData'])
     return data
 
 
@@ -68,6 +70,22 @@ def validate(trip, data):
     for key, line in lines.items():
         if not re.fullmatch(r'#[a-fA-F0-9]{6}', line['color']):
             raise ValueError(f'Invalid line color: {key}')
+
+    for route_key, profiles in data.get('stationNavigation', {}).items():
+        endpoints = route_key.split('|')
+        if len(endpoints) != 2 or any(key not in places for key in endpoints) or not isinstance(profiles, dict):
+            raise ValueError(f'Invalid station navigation route: {route_key}')
+        for segment, profile in profiles.items():
+            pair = segment.split('|')
+            if (len(pair) != 2 or any(key not in stations for key in pair)
+                    or not isinstance(profile, dict)
+                    or any(not isinstance(profile.get(key), str) or not profile[key].strip()
+                           for key in ('board', 'car', 'alight'))
+                    or not isinstance(profile.get('sources'), dict) or not profile['sources']
+                    or any(not isinstance(url, str) or not url.startswith('https://')
+                           for url in profile['sources'].values())):
+                raise ValueError(f'Invalid station navigation: {route_key} / {segment}')
+            date.fromisoformat(profile['checked'])
 
     def validate_leg(leg):
         for key in ('fromStation', 'toStation'):

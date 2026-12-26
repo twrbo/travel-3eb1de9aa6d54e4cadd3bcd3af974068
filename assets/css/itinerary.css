@@ -1,4 +1,4 @@
-﻿/* Travel itinerary layout and category colors shared across destinations. */
+/* Travel itinerary layout and category colors shared across destinations. */
 .itinerary-trip {
   --bg: #090b10;
   --panel: #11151d;
@@ -514,3 +514,13 @@
   .itinerary-trip .flight { padding-inline: 8px; }
   .itinerary-trip .flight-top h3 { font-size: 14px; }
 }
+
+/* Station navigation remains readable in the collapsed mobile transport card. */
+.itinerary-trip .nav-preview { grid-column: 1 / -1; display: grid; gap: 6px; margin-top: 5px; }
+.itinerary-trip .nav-preview-leg { display: grid; gap: 2px; padding: 6px 8px; border-left: 2px solid var(--transport-border); background: rgb(var(--transport-tint) / 6%); color: var(--text); font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.itinerary-trip .nav-preview-leg strong, .itinerary-trip .nav-preview-leg b { color: var(--accent); }
+.itinerary-trip .nav-preview-leg b { font-weight: 600; }
+.itinerary-trip .rail-navigation { display: grid; gap: 5px; margin: 4px 0 12px 2.3em; font-size: 13px; }
+.itinerary-trip .rail-navigation div { display: grid; grid-template-columns: 5.7em minmax(0,1fr); gap: 5px; }
+.itinerary-trip .rail-navigation dt { color: var(--accent); font-weight: 600; }
+.itinerary-trip .rail-navigation dd { margin: 0; overflow-wrap: anywhere; }

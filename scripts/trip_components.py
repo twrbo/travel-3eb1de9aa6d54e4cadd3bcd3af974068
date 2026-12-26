@@ -1,4 +1,4 @@
-﻿"""Cards shared by generated itinerary pages."""
+"""Cards shared by generated itinerary pages."""
 from datetime import date, datetime
 from html import escape as e
 import re
@@ -104,6 +104,7 @@ class Cards:
         self.places = data['places']
         self.stations = data.get('stations', {})
         self.lines = data.get('lines', {})
+        self.navigation = data.get('stationNavigation', {})
         self.country = country
         self.language = data.get('localLanguage', {'japan': 'ja', 'korea': 'ko'}.get(country, 'und'))
         self.naver = data.get('navigation', 'naver' if country == 'korea' else 'google') == 'naver'
@@ -199,7 +200,24 @@ class Cards:
                 'target="_blank" rel="noopener noreferrer">'
                 f'<b>{e(label)}</b><span><span class="station-zh">{e(station["name"])}</span>{native}{english}{note}</span></a>')
 
-    def rail_steps(self, legs, ordered_steps=None):
+    def leg_navigation(self, leg, profiles, through_next=False):
+        key = f"{leg['fromStation']}|{leg['toStation']}"
+        profile = profiles.get(key, {})
+        line_name = self.lines[leg['line']]['name']
+        bus = '巴士' in line_name
+        start = self.stations[leg['fromStation']]['name']
+        end = self.stations[leg['toStation']]['name']
+        return (
+            ('上車站牌', profile.get('board') or f'{start}（乘車處號碼依站牌）') if bus else
+            ('進站／月台', '直通列車：留在車上' if leg.get('through') else profile.get('board', '改札口及月台待確認')),
+            ('車廂', profile.get('car', '依實際編成；車廂位置待確認')) if not bus else
+            ('乘車方向', leg.get('direction', '方向待確認')),
+            ('下車站牌', profile.get('alight') or end) if bus else
+            ('出站／轉乘', '直通列車：留在車上' if through_next else profile.get('alight', '改札口及出口／轉乘動線待確認')),
+        )
+
+    def rail_steps(self, legs, ordered_steps=None, profiles=None):
+        profiles = profiles or {}
         sections = []
         index = 0
         instructions = []
@@ -230,12 +248,15 @@ class Cards:
             through_next = index + 1 < len(legs) and legs[index + 1].get('through')
             last_label = '途經' if through_next else '下車'
             first_label = '直通' if leg.get('through') else '上車'
+            nav_rows = ''.join(f'<div><dt>{e(label)}</dt><dd>{e(value)}</dd></div>'
+                               for label, value in self.leg_navigation(leg, profiles, through_next))
             sections.append(f'''
               <li class="rail-leg" style="--rail:{e(line["color"])}">
                 <div class="route-station"><span class="station-role">{first_label}</span>{self.station(leg['fromStation'])}</div>
                 <div class="rail-heading"><b>{e(line['name'])}</b><span>約 {leg['minutes']} 分</span></div>
                 <p class="ride-direction">{e(leg.get('direction', '方向待確認'))}</p>
                 <div class="route-station"><span class="station-role">{last_label}</span>{self.station(leg['toStation'])}</div>
+                <dl class="rail-navigation">{nav_rows}</dl>
               </li>''')
             index += 1
         sections.extend(f'<li class="walking-step">{e(instruction)}</li>' for instruction in instructions)
@@ -245,6 +266,7 @@ class Cards:
         destination = self.places[destination_key]
         origin = self.places.get(origin_key)
         legs = route.get('legs', [])
+        profiles = self.navigation.get(f'{origin_key}|{destination_key}', {})
         pending = route.get('pending')
         mode = route.get('mode', 'transit' if legs else 'walking')
         metrics = []
@@ -308,6 +330,8 @@ class Cards:
                         route.get('source'): f'{destination["name"]} · 路線或步行指引'}
         source_links.update((url, label) for label, url in route.get('sources', {}).items())
         for leg in legs:
+            profile = profiles.get(f"{leg['fromStation']}|{leg['toStation']}", {})
+            source_links.update((url, label) for label, url in profile.get('sources', {}).items())
             line = self.lines[leg['line']]
             source_links.setdefault(line.get('source'), line['name'])
             for key in ('fromStation', 'toStation'):
@@ -316,6 +340,14 @@ class Cards:
         for url, label in source_links.items():
             if url:
                 sources.setdefault(url, label)
+        previews = []
+        for index, leg in enumerate(legs):
+            labels = self.leg_navigation(leg, profiles, index + 1 < len(legs) and legs[index + 1].get('through'))
+            line = self.lines[leg['line']]
+            end = self.stations[leg['toStation']]['name']
+            rows = ''.join(f'<span><b>{e(label)}：</b>{e(value)}</span>' for label, value in labels)
+            previews.append(f'<span class="nav-preview-leg"><strong>{e(line["name"])} → {e(end)}</strong>{rows}</span>')
+        nav_preview = ('<span class="nav-preview">' + ''.join(previews) + '</span>') if previews else ''
         metrics_html = ''.join(f'<span>{e(metric)}</span>' for metric in metrics)
         metrics_html = f'<span class="transport-metrics">{metrics_html}</span>' if metrics_html else ''
         detail_total_html = f'<p class="transport-origin">{e(total_label)}，不含抵達後緩衝。</p>' if total_label else ''
@@ -327,11 +359,11 @@ class Cards:
               <summary><span class="transport-symbol">{icon('route')}</span><span class="transport-summary">
                 <span class="transport-main"><strong>前往 {e(destination['name'])}{context_text}</strong>
                 <span class="transport-meta"><span class="transport-time">{e(times)}</span>{total_html}</span></span>
-                {metrics_html}{warning_html}
+                {metrics_html}{warning_html}{nav_preview}
                 </span><span class="transport-toggle">{icon('chevron')}</span></summary>
               <div class="transport-body"><p class="transport-origin">{e(origin_name)} → {e(destination['name'])}</p>
                 {detail_total_html}{split_note_html}
-                {self.rail_steps(legs, steps)}{exit_info}{walk_html}{notes(route.get('notes'), 'route-notes')}{note_html}
+                {self.rail_steps(legs, steps, profiles)}{exit_info}{walk_html}{notes(route.get('notes'), 'route-notes')}{note_html}
                 {route_link}
               </div>
             </details>'''

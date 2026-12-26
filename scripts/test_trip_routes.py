@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from render_trip import render_trip
-from trip_components import activity_start, departure_badge
+from trip_components import Cards, activity_start, departure_badge
 from trip_routes import RoutePlanner
 
 FRIDAY = date(2026, 12, 25)
@@ -61,6 +61,18 @@ class TripRoutesTest(unittest.TestCase):
         self.assertEqual((route['total'], route['depart']), (40, '11:15'))
         self.assertEqual([leg['line'] for leg in route['legs']], ['L', 'M'])
         self.assertIn('換月台', route['steps'][2])
+
+    def test_navigation_fields_are_visible_and_direction_specific(self):
+        cards = Cards({'places': {}, 'stations': {'A': {'name': '甲'}, 'B': {'name': '乙'}},
+                       'lines': {'L': {'name': '鐵路'}, 'BUS': {'name': '巴士'}}}, 'japan')
+        leg = {'line': 'L', 'fromStation': 'A', 'toStation': 'B'}
+        profile = {'A|B': {'board': '東改札 1番線', 'car': '6號車', 'alight': '西改札 2號出口'}}
+        self.assertEqual(dict(cards.leg_navigation(leg, profile))['車廂'], '6號車')
+        self.assertIn('待確認', dict(cards.leg_navigation(leg, {'B|A': profile['A|B']}))['車廂'])
+        self.assertIn('留在車上', dict(cards.leg_navigation(leg, profile, True))['出站／轉乘'])
+        bus = dict(cards.leg_navigation(dict(leg, line='BUS'), {}))
+        self.assertIn('上車站牌', bus)
+        self.assertNotIn('車廂', bus)
 
     def test_new_trip_renders_without_tokyo_assets_and_links_pending_endpoints(self):
         data = {

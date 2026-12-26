@@ -1956,13 +1956,15 @@
       "recommend": "1F 試戴皮革手套、夏季透氣手套；官方列 RS TAICHI、Alpinestars、KOMINE、ROUGH & ROAD 等，FIVE、JRP 與特定款式庫存待確認。",
       "note": [
         "官方標示 Tax-free Shop，可免稅，帶護照。",
-        "JR 上野站入谷口步行約2分鐘。"
+        "JR 上野站：入谷改札 → 連絡通路 → 入谷口（地面）→ 店家約2分鐘。京濱東北線南行4番線：8號車附近電梯、9號車附近手扶梯；其他路線／編成勿套用。從 Marui 步行則不需進出車站改札。"
       ],
       "source": "https://www.rabee.co.jp/",
       "sources": {
         "RABEE 官方店鋪、營業與免稅": "https://www.rabee.co.jp/",
         "1樓手套品牌": "https://www.rabee.co.jp/1fl.html",
-        "交通": "https://www.rabee.co.jp/access.html"
+        "交通": "https://www.rabee.co.jp/access.html",
+        "JR 入谷改札與構內圖": "https://www.jreast.co.jp/estation/stations/204.html",
+        "JR 上野4番線車廂位置": "https://2nd-train.net/stairs/data/22528/4/4/"
       }
     },
     "urban_doors_coredo": {
@@ -5589,5 +5591,6 @@
       "color": "#008a54",
       "source": "https://www.kotsu.metro.tokyo.jp/bus/noriba/shibuya.html"
     }
-  }
+  },
+  "stationNavigationData": "tokyo-station-navigation.json"
 }

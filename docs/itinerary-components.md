@@ -1,4 +1,4 @@
-﻿# 旅程頁共用元件
+# 旅程頁共用元件
 
 [2026-12-18 東京行程](../japan/2026-12-18/index.html) 是後續旅程的版型、樣式與互動基準。新增或遷移旅程時沿用 `templates/trip.html`、`assets/css/itinerary.css` 與 `assets/js/itinerary.js`，以旅程資料帶入內容。建置會從同一份活動資料產生每日摘要、活動卡、交通區塊、指定地點索引和地圖編號。開啟日期面板時自動載入當日地圖，載入失敗可重試。
 
@@ -68,3 +68,21 @@
 - 區域資料沒有涵蓋的起訖顯示「路線與車程待確認」，並提供當段起訖導航。新增城市時需補進當地官方交通資料。網頁上的車程是排程估計，跨日或依散場時間出發的路段需保留原有的日期與出發條件。
 
 [東京區域路線資料](../data/trips/tokyo-transit.json) 示範既有起訖方案與透過車站連線自動組合的路段。外部導航的起點與目的地依 [Google Maps URLs 官方格式](https://developers.google.com/maps/documentation/urls/get-started) 組成。
+
+### 車站動線資料（每段搭乘）
+
+旅程可設定 `"stationNavigationData": "tokyo-station-navigation.json"`。檔案為 JSON：
+```json
+{
+  "origin_id|destination_id": {
+    "BOARD_STATION|ALIGHT_STATION": {
+      "board": "入口 → 改札口 → 番線及方向",
+      "car": "適用編成：推薦車廂／車門，或指定席依票面",
+      "alight": "下車 → 改札口 → 地面出口或下段轉乘",
+      "checked": "2026-12-26",
+      "sources": {"構內圖": "https://example.com/station-map"}
+    }
+  }
+}
+```
+以上為欄位範例，不是實際車站資料。動線只在前後活動與上下車站號皆吻合時採用；重新排序或改線不會誤用舊路線。收合摘要及展開詳情均呈現，來源同步列於每日查證資料。缺資料顯示「待確認」；直通顯示留在車上；巴士顯示上下車站牌及方向。新增旅程或改動路線後須查證所有已採用路線的動線；無法確定時明示部分待確認，不編造數字或把同名車站不同路線混用。優先最短合理步行路線，行李則優先無階差。

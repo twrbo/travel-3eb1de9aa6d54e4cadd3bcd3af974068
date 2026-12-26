@@ -1,0 +1,638 @@
+{
+  "aimerfeel_ueno|cosme_tokyo": {
+    "JY05|JY19": {
+      "board": "上野廣小路口 → 中央改札 → 山手線內回り",
+      "car": "11両：7號車附近手扶梯／6號車附近電梯",
+      "alight": "表参道改札 → 東口（@cosme 前）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/204.html",
+        "站內動線／車廂位置 2": "https://www.jreast.co.jp/estation/stations/1256.html",
+        "站內動線／車廂位置 3": "https://www.sakunori.tokyo.jp/entry/harajuku.yamanote1"
+      }
+    }
+  },
+  "akabane_ticket_pickup|ichiran_ikebukuro_ekimae": {
+    "JA15|JA12": {
+      "board": "西口 → 南改札 → 7番線（新宿方向）",
+      "car": "10両：1號車（北改札方面）",
+      "alight": "北改札 → 東口（北）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.jreast.co.jp/estation/stations/108.html",
+        "站內動線／車廂位置 3": "https://wadattsu261.com/content/ja-saikyo-kawagoehome-all-info/4/"
+      }
+    }
+  },
+  "animate_akihabara|aimerfeel_ueno": {
+    "G14|G16": {
+      "board": "末廣町站銀座線淺草方向改札",
+      "car": "6両：3號車（出口3–8方面）",
+      "alight": "上野站改札 → 5a出口（Marui 方向）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.tokyometro.jp/station/ueno/index.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/g/ueno"
+      }
+    }
+  },
+  "butagumi_roppongi|hotel": {
+    "H04|H02": {
+      "board": "六本木交差点方面改札 → 中目黑方向",
+      "car": "7両：3號車（惠比壽 JR 轉乘）",
+      "alight": "JR恵比寿駅方面改札 → 1號出口 → JR 西口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.tokyometro.jp/station/ebisu/index.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/h/ebisu"
+      }
+    },
+    "JA09|JA15": {
+      "board": "JR 西口改札（惠比壽）",
+      "car": "10両：10號車附近電梯",
+      "alight": "南改札 → 西口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/akabane8saikyo",
+        "站內動線／車廂位置 3": "https://wadattsu261.com/content/akabane-saikyohome-info/"
+      }
+    }
+  },
+  "cosme_tokyo|roppongi_locker_spacer": {
+    "JY19|JY21": {
+      "board": "原宿東口 → 表参道改札 → 山手線內回り",
+      "car": "11両：5號車3番門／4號車2番門附近電梯",
+      "alight": "惠比壽西口改札 → 日比谷線1號出口方向",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/1256.html",
+        "站內動線／車廂位置 2": "https://www.tokyometro.jp/station/ebisu/index.html",
+        "站內動線／車廂位置 3": "https://nazoaruki.com/eki/kaidan.php?b=02&e=ebisu"
+      }
+    },
+    "H02|H04": {
+      "board": "惠比壽1號出口方向 → JR恵比寿駅方面改札 → 北千住方向",
+      "car": "7両：1號車",
+      "alight": "六本木交差点方面改札 → 3號出口左側置物櫃（先不上街）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.tokyometro.jp/station/roppongi/index.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/h/roppongi",
+        "站內動線／車廂位置 3": "https://spacer.co.jp/base/op-261/"
+      }
+    }
+  },
+  "dome_snow_tree|hotel": {
+    "N11|N19": {
+      "board": "後樂園站南北線改札（往浦和美園）",
+      "car": "8両參考：5號車靠設備；6両位置待確認",
+      "alight": "赤羽岩淵站改札 → 1號出口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.tokyometro.jp/station/akabane-iwabuchi/index.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/n/akabane-iwabuchi"
+      }
+    }
+  },
+  "ginza_konoha|urban_doors_coredo": {
+    "G09|G12": {
+      "board": "銀座線往淺草；入口依餐廳最近通道",
+      "car": "6両：1號車（A出口方向）",
+      "alight": "三越方面改札 → A4（COREDO 室町3）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.tokyometro.jp/station/mitsukoshimae/index.html",
+        "站內動線／車廂位置 2": "https://wadattsu261.com/content/mitsukoshimae-metroginzahome-info/"
+      }
+    }
+  },
+  "gyoko_illumination|hotel": {
+    "JU01|JU04": {
+      "board": "JR 東京站改札 → 上野東京線北上月台",
+      "car": "15両：6號車；10両：1號車（赤羽南改札方向）",
+      "alight": "赤羽南改札 → 西口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/akabane.4",
+        "站內動線／車廂位置 3": "https://www.jreast.co.jp/estation/stations/1039.html"
+      }
+    }
+  },
+  "hotel|asakusa_temple": {
+    "JK38|JK30": {
+      "board": "西口 → 南改札 → 1番線（東京方向）",
+      "car": "10両：6號車附近樓梯（上野4番線中央改札方向）",
+      "alight": "上野中央改札 → 廣小路口 → 銀座線轉乘指標",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.jreast.co.jp/estation/stations/204.html",
+        "站內動線／車廂位置 3": "https://2nd-train.net/stairs/data/22528/4/4/"
+      }
+    },
+    "G16|G19": {
+      "board": "JR 出站後循銀座線改札，往淺草",
+      "car": "6両：5號車（雷門方向）",
+      "alight": "雷門方面改札 → 1號出口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.tokyometro.jp/station/asakusa/index.html",
+        "站內動線／車廂位置 2": "https://wadattsu261.com/content/asakusa-metroginzahome-info/"
+      }
+    }
+  },
+  "hotel|ginza_konoha": {
+    "JU04|JU01": {
+      "board": "西口 → 南改札 → 上野東京線往東京方向（月台看板確認）",
+      "car": "15両：4號車附近（八重洲南側）；10両待確認",
+      "alight": "八重洲南改札 → 八重洲南口（往銀座；未比較其他出口）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "站內動線／車廂位置 3": "https://wadattsu261.com/content/tokyo-tokaido-uenotokyoline-info/"
+      }
+    }
+  },
+  "hotel|hands_tokyo": {
+    "JU04|JU01": {
+      "board": "西口 → 南改札 → 上野東京線往東京方向（月台看板確認）",
+      "car": "15両：10號車（八重洲北口手扶梯）；10両位置待確認",
+      "alight": "八重洲北改札 → 八重洲北口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "站內動線／車廂位置 3": "https://wadattsu261.com/content/tokyo-tokaido-uenotokyoline-info/"
+      }
+    }
+  },
+  "hotel|ichiran_ikebukuro": {
+    "JA15|JA12": {
+      "board": "西口 → 南改札 → 7番線（新宿方向）",
+      "car": "10両：1號車（北改札方面）",
+      "alight": "北改札 → 東口（北）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.jreast.co.jp/estation/stations/108.html",
+        "站內動線／車廂位置 3": "https://wadattsu261.com/content/ja-saikyo-kawagoehome-all-info/4/"
+      }
+    }
+  },
+  "hotel|kamenoko_honten": {
+    "JA15|JA13": {
+      "board": "西口 → 南改札 → 7番線（新宿方向）",
+      "car": "10両：2號車樓梯／3號車手扶梯／1號車電梯",
+      "alight": "板橋改札 → 東口（滝野川口）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/itabashi2",
+        "站內動線／車廂位置 3": "https://www.kamenoko-tawashi.co.jp/about/directshops"
+      }
+    }
+  },
+  "hotel|kawaguchiko_station": {
+    "JA15|JA11": {
+      "board": "西口 → 南改札 → 7番線（新宿方向）",
+      "car": "10両：3號車（新宿南側連通通道）",
+      "alight": "站內轉中央本線特急9／10番線；不要直接出站",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.jreast.co.jp/estation/stations/866.html",
+        "站內動線／車廂位置 3": "https://wadattsu261.com/content/shinjuku-jrsaikyo-shonanshinjukuline-chuo-omeline-transfer-information/"
+      }
+    },
+    "fuji_shinjuku|fuji_kawaguchiko": {
+      "board": "新宿 JR 10番線；站內轉乘，依票券有效區間",
+      "car": "指定3號車（3A／3B）",
+      "alight": "河口湖站改札口（站前廣場）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://timetables.jreast.co.jp/2612/train/050/054841.html",
+        "站內動線／車廂位置 2": "https://www.jreast.co.jp/multi/traininformation/azusa_kaiji/index.html"
+      }
+    }
+  },
+  "hotel|minatomirai_seven_bank_atm": {
+    "JS22|JS13": {
+      "board": "西口 → 南改札 → 湘南新宿線橫濱方向（月台看板確認）",
+      "car": "15両：7號車1番門附近（橫濱中央南方面）；10両待確認",
+      "alight": "橫濱 JR 中央南改札 → 港未來線南改札",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.jreast.co.jp/estation/stations/1638.html",
+        "站內動線／車廂位置 3": "https://1rankup.jp/yokohama/shonan-mm.html"
+      }
+    },
+    "MM01|MM03": {
+      "board": "港未來線南改札 → 元町・中華街方向",
+      "car": "2號車1／2番門附近（北改札手扶梯）",
+      "alight": "B4F 1番線 → B2F 北改札 → 改札外 7-Eleven B2改札前店",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.mm21railway.co.jp/",
+        "站內動線／車廂位置 2": "https://location.sevenbank.co.jp/sevenbank/spot/detail?code=0000035367",
+        "港未來站車廂及樓層": "https://wadattsu261.com/content/minatomirai-minatomiraihome-info/"
+      }
+    }
+  },
+  "hotel|narita_t2": {
+    "JK38|JK32": {
+      "board": "西口 → 南改札 → 電梯至1番線（各站停車）",
+      "car": "10両：9號車1番門；備用6號車2番門（電梯）",
+      "alight": "日暮里9番線 → 2F JR／京成B連絡改札；不出街道",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.jreast.co.jp/estation/stations/1184.html",
+        "站內動線／車廂位置 3": "https://2nd-train.net/stairs/data/22862/4/9/"
+      }
+    },
+    "KS02|KS41": {
+      "board": "日暮里 B連絡改札 → Skyliner 專用改札 → 3F 1番線（電梯）",
+      "car": "指定席；未劃位優先8號車（成田T2電梯）",
+      "alight": "B2F 2番線 → B1F 出口改札口 → T2本館 → 3F出發（電梯）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/traffic/nippori.php",
+        "站內動線／車廂位置 2": "https://www.keisei.co.jp/keisei/tetudou/stationmap/pdf/jp/144.pdf",
+        "站內動線／車廂位置 3": "https://wadattsu261.com/content/naritaairportterminal2-jrnarita-keisei-naritaskyaccesshome-info/"
+      }
+    }
+  },
+  "ichiran_ikebukuro_ekimae|hotel": {
+    "JA12|JA15": {
+      "board": "JR 埼京線大宮方向；進站改札依起點",
+      "car": "10両：10號車附近電梯",
+      "alight": "南改札 → 西口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/akabane8saikyo",
+        "站內動線／車廂位置 3": "https://wadattsu261.com/content/akabane-saikyohome-info/"
+      }
+    }
+  },
+  "ichiran_ikebukuro|bic_shinjuku_east": {
+    "JA12|JA11": {
+      "board": "池袋 JR 東口側改札 → 埼京線新宿方向",
+      "car": "10両：1號車（東改札方向）",
+      "alight": "東改札 → 東口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/108.html",
+        "站內動線／車廂位置 2": "https://www.jreast.co.jp/estation/stations/866.html",
+        "站內動線／車廂位置 3": "https://www.sakunori.tokyo.jp/entry/shinjuku1saikyo"
+      }
+    }
+  },
+  "ikebukuro_metropolitan_lights|hotel": {
+    "JA12|JA15": {
+      "board": "JR 埼京線大宮方向；進站改札依起點",
+      "car": "10両：10號車附近電梯",
+      "alight": "南改札 → 西口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/akabane8saikyo",
+        "站內動線／車廂位置 3": "https://wadattsu261.com/content/akabane-saikyohome-info/"
+      }
+    }
+  },
+  "iori_kitte|aimerfeel_ueno": {
+    "JY01|JY05": {
+      "board": "KITTE → 丸の内南改札 → 4番線山手線內回り",
+      "car": "11両：5號車附近手扶梯（中央改札）",
+      "alight": "中央改札 → 廣小路口 → Marui",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/ueno.yamanote.2"
+      }
+    }
+  },
+  "iori_kitte|ueno_matsuzakaya_pillow": {
+    "JY01|JY04": {
+      "board": "KITTE → 東京站丸の内南改札 → 4番線（山手線內回り）",
+      "car": "11両：6號車2番門樓梯／7號車2番門電梯／9號車2番門手扶梯（北口）",
+      "alight": "御徒町北口改札 → 松坂屋",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "站內動線／車廂位置 2": "https://www.jreast.co.jp/estation/stations/355.html",
+        "站內動線／車廂位置 3": "https://www.ecomo-rakuraku.jp/ja/station/御徒町/",
+        "站內動線／車廂位置 4": "https://www.matsuzakaya.co.jp/ueno/access.html",
+        "御徒町2番線車門": "https://2nd-train.net/stairs/data/22570/1/2/"
+      }
+    }
+  },
+  "kamenoko_honten|shibu_ippuku_art": {
+    "JA13|JA10": {
+      "board": "板橋東口 → 改札 → 新宿・澀谷方向",
+      "car": "10両：3號車2番門（南改札手扶梯）；新南改札10號車4番門",
+      "alight": "南改札 → 東側往渋谷3丁目；新南改札亦可（最短未比較）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/808.html",
+        "澀谷南改札手扶梯": "https://1rankup.jp/shibuya/s-f.html",
+        "新南改札": "https://nazoaruki.com/eki/eki.php?e=shibuya"
+      }
+    }
+  },
+  "kawaguchiko_station|shinjuku_station": {
+    "fuji_kawaguchiko|fuji_shinjuku": {
+      "board": "河口湖站改札；依看板確認月台",
+      "car": "指定3號車（4C／4D）",
+      "alight": "新宿9番線 → 東改札／西改札依下一站；確切最短出口待確認",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://timetables.jreast.co.jp/2612/train/060/063581.html",
+        "站內動線／車廂位置 2": "https://www.jreast.co.jp/estation/stations/866.html"
+      }
+    }
+  },
+  "kitasenju_station|naps_adachi": {
+    "TX05|TX06": {
+      "board": "北千住 TX 改札 → 筑波方向",
+      "car": "車廂位置待確認",
+      "alight": "青井1番線 → 改札口 → A2東口（往綾瀬；最短未比較）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://ftp.mir.co.jp/route_map/aoi/",
+        "站內動線／車廂位置 2": "https://shops.naps-jp.com/shoplist/adachi/",
+        "青井官方構內圖": "https://www.mir.co.jp/route_map/assets/pdf/2025_06_jp.pdf"
+      }
+    }
+  },
+  "lumine_est|tokyo_midtown": {
+    "E27|E23": {
+      "board": "新宿站大江戶線 E27（非新宿西口 E01）",
+      "car": "8両：8號車（東京 Midtown 方向）",
+      "alight": "東京ミッドタウン方面改札 → 7／8號出口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://wadattsu261.com/content/e-toeioedohome-all-info/3/",
+        "站內動線／車廂位置 2": "https://www.tokyo-midtown.com/jp/access/public-transport/"
+      }
+    }
+  },
+  "menya_sho|hotel": {
+    "JA11|JA15": {
+      "board": "JR 埼京線大宮方向；進站改札依起點",
+      "car": "10両：10號車附近電梯",
+      "alight": "南改札 → 西口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/akabane8saikyo",
+        "站內動線／車廂位置 3": "https://wadattsu261.com/content/akabane-saikyohome-info/"
+      }
+    }
+  },
+  "narita_t1|hotel": {
+    "KS42|KS02": {
+      "board": "成田T1 B1F 京成改札；Skyliner 依票面",
+      "car": "指定席優先；4號車附近手扶梯，行李可沿月台找電梯",
+      "alight": "日暮里京成 → JR 連絡改札（不出街道）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/traffic/nippori.php",
+        "站內動線／車廂位置 2": "https://norikaemap.com/nippori/0011"
+      }
+    },
+    "JK32|JK38": {
+      "board": "2F JR／京成連絡改札 → JR 12番線（大宮方向）",
+      "car": "10両：1號車附近電梯（南改札方面）",
+      "alight": "南改札 → 西口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/1184.html",
+        "站內動線／車廂位置 2": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 3": "https://wadattsu261.com/content/akabane-keihinhome-info/"
+      }
+    }
+  },
+  "nishiarai_daishi|kitasenju_station": {
+    "TS51|TS13": {
+      "board": "大師前站依西新井方向上車",
+      "car": "車廂位置待確認",
+      "alight": "西新井站內轉東武晴空塔線；不出街道改札",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.tobu.co.jp/railway/guide/station/info/1304.html"
+      }
+    },
+    "TS13|TS09": {
+      "board": "西新井站內轉乘；往北千住方向",
+      "car": "車廂位置待確認",
+      "alight": "北千住東口（電大口）；改札及車廂位置待確認",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.tobu.co.jp/railway/guide/station/info/1204.html"
+      }
+    }
+  },
+  "pacifico_yokohama|hotel": {
+    "MM03|MM01": {
+      "board": "港未來站改札（Queen’s Square 連絡通道）→ 橫濱方向",
+      "car": "10両：9號車1番門；8両：8號車1番門",
+      "alight": "港未來線南改札 → JR中央南改札",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://1rankup.jp/yokohama/mm-shonan.html",
+        "站內動線／車廂位置 2": "https://www.jreast.co.jp/estation/stations/1638.html"
+      }
+    },
+    "JT05|JU04": {
+      "board": "JR 橫濱中央南改札 → 7／8番線（上野東京線北上）",
+      "car": "15両：6號車；10両：1號車（赤羽南改札方向）",
+      "alight": "赤羽南改札 → 西口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/akabane.4",
+        "站內動線／車廂位置 3": "https://www.jreast.co.jp/estation/stations/1638.html"
+      }
+    }
+  },
+  "rabee_ueno|hotel": {
+    "JU02|JU04": {
+      "board": "入谷口 → 入谷改札 → 宇都宮線／高崎線往大宮；確認停赤羽，依看板選番線",
+      "car": "15両：6號車；10両：1號車（赤羽南改札方向）",
+      "alight": "赤羽南改札 → 西口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/akabane.4",
+        "站內動線／車廂位置 3": "https://www.jreast.co.jp/estation/stations/204.html"
+      }
+    }
+  },
+  "radio_kaikan|aimerfeel_ueno": {
+    "G14|G16": {
+      "board": "末廣町站銀座線淺草方向改札",
+      "car": "6両：3號車（出口3–8方面）",
+      "alight": "上野站改札 → 5a出口（Marui 方向）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.tokyometro.jp/station/ueno/index.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/g/ueno"
+      }
+    }
+  },
+  "roppongi_locker_spacer|hotel": {
+    "H04|H02": {
+      "board": "六本木交差点方面改札 → 中目黑方向",
+      "car": "7両：3號車（惠比壽 JR 轉乘）",
+      "alight": "JR恵比寿駅方面改札 → 1號出口 → JR 西口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.tokyometro.jp/station/ebisu/index.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/h/ebisu"
+      }
+    },
+    "JA09|JA15": {
+      "board": "JR 西口改札（惠比壽）",
+      "car": "10両：10號車附近電梯",
+      "alight": "南改札 → 西口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/akabane8saikyo",
+        "站內動線／車廂位置 3": "https://wadattsu261.com/content/akabane-saikyohome-info/"
+      }
+    }
+  },
+  "sushi_rikaku|uniqlo_tokyo": {
+    "H05|H09": {
+      "board": "神谷町站改札往北千住；入口待確認",
+      "car": "7両：7號車（C出口方面）",
+      "alight": "銀座站 C8出口方向（改札名稱待確認）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.tokyometro.jp/station/ginza/index.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/h/ginza"
+      }
+    }
+  },
+  "tempura_miya_ueno|dome_snow_globe": {
+    "E09|E07": {
+      "board": "上野御徒町站；往飯田橋方向（進站出口待確認）",
+      "car": "8両：1號車",
+      "alight": "文京シビックセンター方面改札 → 6號出口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://1rankup.jp/la-ka.html",
+        "站內動線／車廂位置 2": "https://www.tokyo-dome.co.jp/access/index.html"
+      }
+    }
+  },
+  "uniqlo_shinjuku_east|tokyo_midtown": {
+    "E27|E23": {
+      "board": "新宿站大江戶線 E27（非新宿西口 E01）",
+      "car": "8両：8號車（東京 Midtown 方向）",
+      "alight": "東京ミッドタウン方面改札 → 7／8號出口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://wadattsu261.com/content/e-toeioedohome-all-info/3/",
+        "站內動線／車廂位置 2": "https://www.tokyo-midtown.com/jp/access/public-transport/"
+      }
+    }
+  },
+  "uomasa|hotel": {
+    "JK32|JK38": {
+      "board": "JR／京成連絡改札 → JR 12番線（大宮方向）",
+      "car": "10両：1號車附近電梯（南改札方面）",
+      "alight": "南改札 → 西口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/1184.html",
+        "站內動線／車廂位置 2": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 3": "https://wadattsu261.com/content/akabane-keihinhome-info/"
+      }
+    },
+    "KS48|KS09": {
+      "board": "京成立石改札 → 青砥方向（月台依看板）",
+      "car": "換層車廂與編成待確認",
+      "alight": "青砥3／4番線下車 → 站內換層到2番線（京成上野方向）；不出改札",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.keisei.co.jp/keisei/tetudou/accessj/aoto.php",
+        "站內動線／車廂位置 2": "https://www.keisei.co.jp/keisei/tetudou/stationmap/pdf/jp/110.pdf"
+      }
+    },
+    "KS09|KS02": {
+      "board": "青砥站內2F 2番線往京成上野，不出改札",
+      "car": "車廂位置依編成；待確認",
+      "alight": "日暮里0番線 → JR／京成連絡改札（不出站）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.keisei.co.jp/keisei/tetudou/stationmap/pdf/jp/110.pdf",
+        "站內動線／車廂位置 2": "https://josyaichiannai.net/2019/07/keiseinippori.php"
+      }
+    }
+  },
+  "uomasa|yodobashi_ueno": {
+    "KS48|KS45": {
+      "board": "京成站改札往押上方面；入口依現場",
+      "car": "直通列車依編成；車廂位置待確認",
+      "alight": "如直通都營淺草線，留在車上",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.keisei.co.jp/"
+      }
+    },
+    "A20|A18": {
+      "board": "押上直通；若同車不必重新進站",
+      "car": "8両：5號車（雷門方面改札）",
+      "alight": "雷門方面改札 → 銀座線轉乘指標（需通過改札）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.sakunori.tokyo.jp/entry/toei/a/asakusa.jp",
+        "站內動線／車廂位置 2": "https://jinseiichidokiri.com/asakusa-ginza-toei/"
+      }
+    },
+    "G19|G16": {
+      "board": "淺草銀座線改札 → 澀谷方向",
+      "car": "6両：2號車（出口3–8方面）",
+      "alight": "上野站改札 → 6／7號出口方向（Yodobashi）",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.tokyometro.jp/station/ueno/index.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/g/ueno"
+      }
+    }
+  },
+  "urban_doors_coredo|yodobashi_akiba": {
+    "G12|G14": {
+      "board": "A4 連絡通道 → 三越方面改札 → 淺草方向",
+      "car": "6両：3號車（出口3方向）",
+      "alight": "末廣町改札 → 3號出口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.tokyometro.jp/station/suehirocho/index.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/g/suehirocho"
+      }
+    }
+  },
+  "yodobashi_ueno|hotel": {
+    "JU02|JU04": {
+      "board": "上野站廣小路口／中央改札 → 宇都宮線・高崎線北上月台（看板確認）",
+      "car": "15両：6號車；10両：1號車（赤羽南改札方向）",
+      "alight": "赤羽南改札 → 西口",
+      "checked": "2026-12-26",
+      "sources": {
+        "站內動線／車廂位置 1": "https://www.jreast.co.jp/estation/stations/34.html",
+        "站內動線／車廂位置 2": "https://www.sakunori.tokyo.jp/entry/akabane.4",
+        "站內動線／車廂位置 3": "https://www.jreast.co.jp/estation/stations/204.html"
+      }
+    }
+  }
+}

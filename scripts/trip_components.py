@@ -216,6 +216,20 @@ class Cards:
             ('出站／轉乘', '直通列車：留在車上' if through_next else profile.get('alight', '改札口及出口／轉乘動線待確認')),
         )
 
+    @staticmethod
+    def nav_rows(rows):
+        return ('<dl class="rail-navigation">' +
+                ''.join(f'<div><dt>{e(label)}</dt><dd>{e(value)}</dd></div>' for label, value in rows) +
+                '</dl>') if rows else ''
+
+    @staticmethod
+    def transport_detail(label, content, css=''):
+        """Each group opens independently; detailed walking never leaks into a summary."""
+        if not content:
+            return ''
+        return (f'<details class="transport-subdetail {css}"><summary><span>{e(label)}</span>{icon("chevron")}</summary>'
+                f'<div class="transport-subdetail-body">{content}</div></details>')
+
     def rail_steps(self, legs, ordered_steps=None, profiles=None):
         profiles = profiles or {}
         sections = []
@@ -228,39 +242,70 @@ class Cards:
             start = self.stations[leg['fromStation']]
             end = self.stations[leg['toStation']]
             line = self.lines[leg['line']]
+            nav = self.leg_navigation(leg, profiles, index + 1 < len(legs) and legs[index + 1].get('through'))
             if index:
-                before = self.stations[legs[index - 1]['toStation']]
+                previous = legs[index - 1]
+                before = self.stations[previous['toStation']]
                 same = before.get('local', before['name']) == start.get('local', start['name'])
-                if leg.get('through'):
-                    label = f'在{start["name"]}直通{line["name"]}，留在車上'
-                elif same:
-                    label = f'在{start["name"]}轉乘 {line["name"]}'
-                else:
-                    label = f'從{before["name"]}步行至{start["name"]}，轉乘 {line["name"]}'
-                css = 'transfer-label through-service' if leg.get('through') else 'transfer-label'
                 instructions = list(leg.get('interchange', [])) + instructions
-                sections.append(f'<li class="{css}">{e(label)}{notes(instructions, "transfer-instructions")}</li>')
+                if leg.get('through'):
+                    label = f'{start["name"]}｜直通 {line["name"]}，留在車上'
+                    sections.append(f'<li class="transfer-label through-service">{e(label)}'
+                                    + self.transport_detail('直通補充說明', notes(instructions, 'transfer-instructions')) + '</li>')
+                else:
+                    title = f'{start["name"]}｜轉乘 {line["name"]}' if same else (
+                        f'{before["name"]} → {start["name"]}｜轉乘 {line["name"]}')
+                    # The preceding arrival gate and next boarding gate belong to this transfer,
+                    # not two repeated rail-leg rows. Keep the walk itself closed by default.
+                    prev_nav = self.leg_navigation(previous, profiles)
+                    content = self.nav_rows([('下車側', prev_nav[-1][1]), ('上車側', nav[0][1])])
+                    content += notes(instructions, 'transfer-instructions')
+                    sections.append('<li class="transfer-label">' +
+                                    self.transport_detail(title, content, 'transfer-disclosure') + '</li>')
+                instructions = []
+            elif instructions:
+                sections.append('<li class="walking-step">' +
+                                self.transport_detail('前往上車站', notes(instructions, 'walking-list')) + '</li>')
                 instructions = []
             if leg.get('wait'):
-                instructions.append(f'{start["name"]}候車約 {leg["wait"]} 分')
-            sections.extend(f'<li class="walking-step">{e(instruction)}</li>' for instruction in instructions)
-            instructions = []
+                sections.append(f'<li class="walking-step">{e(start["name"])}候車約 {leg["wait"]} 分</li>')
             through_next = index + 1 < len(legs) and legs[index + 1].get('through')
             last_label = '途經' if through_next else '下車'
             first_label = '直通' if leg.get('through') else '上車'
-            nav_rows = ''.join(f'<div><dt>{e(label)}</dt><dd>{e(value)}</dd></div>'
-                               for label, value in self.leg_navigation(leg, profiles, through_next))
-            sections.append(f'''
+            # Show the trip's first entry and final exit, and every rail car recommendation.
+            # For buses the direction is already in the line heading rather than repeated in a row.
+            boarding = self.nav_rows([nav[0]]) if not index else ''
+            car = self.nav_rows([nav[1]]) if nav[1][0] == '車廂' else ''
+            arrival = self.nav_rows([('出站／出口' if nav[2][0] == '出站／轉乘' else nav[2][0], nav[2][1])]) if index == len(legs) - 1 else ''
+            sections.append(f''' 
               <li class="rail-leg" style="--rail:{e(line["color"])}">
-                <div class="route-station"><span class="station-role">{first_label}</span>{self.station(leg['fromStation'])}</div>
                 <div class="rail-heading"><b>{e(line['name'])}</b><span>約 {leg['minutes']} 分</span></div>
                 <p class="ride-direction">{e(leg.get('direction', '方向待確認'))}</p>
+                <div class="route-station"><span class="station-role">{first_label}</span>{self.station(leg['fromStation'])}</div>
+                {boarding}{car}
                 <div class="route-station"><span class="station-role">{last_label}</span>{self.station(leg['toStation'])}</div>
-                <dl class="rail-navigation">{nav_rows}</dl>
+                {arrival}
               </li>''')
             index += 1
-        sections.extend(f'<li class="walking-step">{e(instruction)}</li>' for instruction in instructions)
+        if instructions:
+            sections.append('<li class="walking-step">' +
+                            self.transport_detail('步行動線', notes(instructions, 'walking-list')) + '</li>')
         return '<ol class="rail-steps">' + ''.join(sections) + '</ol>' if sections else ''
+
+    def transport_preview(self, legs):
+        """Compact route outline; detailed station navigation lives inside the card."""
+        segments = []
+        for leg in legs:
+            line = self.lines[leg['line']]
+            start = self.stations[leg['fromStation']]['name']
+            end = self.stations[leg['toStation']]['name']
+            code = leg['line']
+            prefix = f'<span class="preview-code">{e(code)}</span>' if re.fullmatch(r'[A-Z]{1,3}[0-9]{0,2}', code) else ''
+            continuation = '<small>直通</small>' if leg.get('through') else ''
+            segments.append(f'<span class="transport-preview-leg" style="--rail:{e(line["color"])}">'
+                            f'<span class="preview-line">{prefix}{e(line["name"])}{continuation}</span>'
+                            f'<span class="preview-stations">{e(start)} → {e(end)}</span></span>')
+        return '<span class="transport-preview">' + ''.join(segments) + '</span>' if segments else ''
 
     def transport(self, origin_key, destination_key, route, sources, *, context=''):
         destination = self.places[destination_key]
@@ -270,8 +315,8 @@ class Cards:
         pending = route.get('pending')
         mode = route.get('mode', 'transit' if legs else 'walking')
         metrics = []
-        total_label = ''
         total_html = ''
+        changes = ''
         split_note = ''
         arrival_buffer = route.get('arrival_buffer')
         if pending:
@@ -279,9 +324,8 @@ class Cards:
         else:
             count = transfers(legs)
             mode_label = {'walking': '步行', 'transit': '大眾運輸', 'driving': '開車'}.get(mode, '交通')
-            changes = f' · {count} 次轉乘' if legs and count else ' · 免轉乘' if legs else ''
+            changes = f'{count} 次轉乘' if legs and count else '免轉乘' if legs else mode_label
             total = route['total']
-            total_label = f'{mode_label} · 門到門約 {total} 分{changes}'
             total_html = f'<span class="transport-total">共 {total} 分</span>'
             buffer = max(arrival_buffer or 0, 0)
             if legs:
@@ -296,7 +340,6 @@ class Cards:
                     reserve = total - riding - walking + buffer
                     metrics.extend((f'步行 {walking} 分', f'乘車 {riding} 分', f'預留 {reserve} 分'))
             elif mode == 'walking':
-                metrics.append(f'步行 {total} 分')
                 if arrival_buffer is not None and arrival_buffer >= 0:
                     metrics.append(f'預留 {buffer} 分')
             else:
@@ -316,10 +359,12 @@ class Cards:
         walking = route.get('arrivalWalk') or ([route['walk']] if route.get('walk') else [])
         walk_html = notes(walking, 'walking-list')
         arrival_access = route.get('arrivalAccess') or {}
+        final_nav = self.leg_navigation(legs[-1], profiles)[-1][1] if legs else ''
         exit_rows = ''.join(f'<div><dt>{label}</dt><dd>{e(arrival_access[key])}</dd></div>'
                             for key, label in (('exit', '出口'), ('elevator', '電梯'), ('escalator', '手扶梯'))
-                            if arrival_access.get(key))
+                            if arrival_access.get(key) and not (key == 'exit' and arrival_access[key] == final_nav))
         exit_info = f'<dl class="arrival-access">{exit_rows}</dl>' if exit_rows else ''
+        arrival_detail = self.transport_detail('出站後步行／電梯動線', exit_info + walk_html) if legs else exit_info + walk_html
         route_note = ('這段起訖尚無可用的車程資料，請開啟地圖查詢。' if pending and origin else
                       '起點待安排，可用卡片右上角開啟目的地導航。' if pending else '')
         route_link = ''
@@ -340,17 +385,10 @@ class Cards:
         for url, label in source_links.items():
             if url:
                 sources.setdefault(url, label)
-        previews = []
-        for index, leg in enumerate(legs):
-            labels = self.leg_navigation(leg, profiles, index + 1 < len(legs) and legs[index + 1].get('through'))
-            line = self.lines[leg['line']]
-            end = self.stations[leg['toStation']]['name']
-            rows = ''.join(f'<span><b>{e(label)}：</b>{e(value)}</span>' for label, value in labels)
-            previews.append(f'<span class="nav-preview-leg"><strong>{e(line["name"])} → {e(end)}</strong>{rows}</span>')
-        nav_preview = ('<span class="nav-preview">' + ''.join(previews) + '</span>') if previews else ''
-        metrics_html = ''.join(f'<span>{e(metric)}</span>' for metric in metrics)
+        nav_preview = self.transport_preview(legs)
+        metrics_html = ' · '.join(e(metric) for metric in metrics)
         metrics_html = f'<span class="transport-metrics">{metrics_html}</span>' if metrics_html else ''
-        detail_total_html = f'<p class="transport-origin">{e(total_label)}，不含抵達後緩衝。</p>' if total_label else ''
+        change_html = f'<span class="transport-changes">{e(changes)}</span>' if changes else ''
         split_note_html = f'<p class="route-note">{e(split_note)}</p>' if split_note else ''
         note_html = f'<p class="route-note">{e(route_note)}</p>' if route_note else ''
         context_text = f'（{e(context)}）' if context else ''
@@ -358,12 +396,12 @@ class Cards:
             <details class="transport-disclosure">
               <summary><span class="transport-symbol">{icon('route')}</span><span class="transport-summary">
                 <span class="transport-main"><strong>前往 {e(destination['name'])}{context_text}</strong>
-                <span class="transport-meta"><span class="transport-time">{e(times)}</span>{total_html}</span></span>
-                {metrics_html}{warning_html}{nav_preview}
+                <span class="transport-meta"><span class="transport-time">{e(times)}</span>{total_html}{change_html}</span></span>
+                {nav_preview}{metrics_html}{warning_html}
                 </span><span class="transport-toggle">{icon('chevron')}</span></summary>
               <div class="transport-body"><p class="transport-origin">{e(origin_name)} → {e(destination['name'])}</p>
-                {detail_total_html}{split_note_html}
-                {self.rail_steps(legs, steps, profiles)}{exit_info}{walk_html}{notes(route.get('notes'), 'route-notes')}{note_html}
+                {split_note_html}
+                {self.rail_steps(legs, steps, profiles)}{arrival_detail}{self.transport_detail('其他交通備註', notes(route.get('notes'), 'route-notes'))}{note_html}
                 {route_link}
               </div>
             </details>'''

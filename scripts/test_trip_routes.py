@@ -74,6 +74,45 @@ class TripRoutesTest(unittest.TestCase):
         self.assertIn('上車站牌', bus)
         self.assertNotIn('車廂', bus)
 
+    def test_transport_summary_excludes_walk_and_car_details_and_transfers_are_nested(self):
+        data = {
+            'places': {'start': {'name': '起點'}, 'end': {'name': '終點'}},
+            'lines': {'L1': {'name': '甲線', 'color': '#00aaff'}, 'L2': {'name': '乙線', 'color': '#aabbcc'}},
+            'stations': {'A': {'name': '甲站', 'line': 'L1'}, 'B': {'name': '轉乘站', 'line': 'L1'},
+                         'C': {'name': '轉乘站', 'line': 'L2'}, 'D': {'name': '乙站', 'line': 'L2'}},
+            'stationNavigation': {'start|end': {
+                'A|B': {'board': '首站進站門', 'car': '6號車', 'alight': '轉乘舊閘'},
+                'C|D': {'board': '轉乘新閘', 'car': '8號車', 'alight': '最終出口'},
+            }},
+        }
+        cards = Cards(data, 'japan')
+        route = {'total': 30, 'depart': '10:00', 'walkMinutes': 8,
+                 'legs': [{'line': 'L1', 'fromStation': 'A', 'toStation': 'B', 'minutes': 8},
+                          {'line': 'L2', 'fromStation': 'C', 'toStation': 'D', 'minutes': 9,
+                           'interchange': ['搭電梯至下一樓層']}],
+                 'approach': ['到起點車站'], 'arrivalWalk': ['步行到終點']}
+        html = cards.transport('start', 'end', route, {})
+        summary, body = html.split('</summary>', 1)
+        self.assertIn('10:00 → 約 10:30', summary)
+        self.assertIn('1 次轉乘', summary)
+        self.assertIn('甲站 → 轉乘站', summary)
+        for hidden in ['首站進站門', '6號車', '搭電梯至下一樓層', '最終出口', '轉乘新閘']:
+            self.assertNotIn(hidden, summary)
+            self.assertIn(hidden, body)
+        self.assertIn('<details class="transport-subdetail transfer-disclosure"><summary>', body)
+        transfer = body.split('class="transport-subdetail transfer-disclosure"', 1)[1].split('</details>', 1)[0]
+        self.assertIn('轉乘舊閘', transfer)
+        self.assertIn('轉乘新閘', transfer)
+        self.assertIn('搭電梯至下一樓層', transfer)
+        self.assertNotIn('6號車', transfer)
+        self.assertNotIn('open=', html)
+        self.assertEqual(html.count('轉乘新閘'), 1)
+        route['legs'][1]['through'] = True
+        through = cards.transport('start', 'end', route, {})
+        self.assertIn('留在車上', through)
+        self.assertNotIn('transfer-disclosure', through)
+        self.assertIn('免轉乘', through.split('</summary>', 1)[0])
+
     def test_new_trip_renders_without_tokyo_assets_and_links_pending_endpoints(self):
         data = {
             'timezone': 'Asia/Seoul',

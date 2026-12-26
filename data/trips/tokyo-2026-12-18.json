@@ -4352,7 +4352,7 @@
                 ]
               }
             ],
-            "luggage_warning": "全程電梯路線｜赤羽西口 → 南改札 → 日暮里 JR／京成轉乘口 → 成田 T2。主選 Skyliner 63：16:05 → 16:41；若錯過，備用 65：16:25 → 17:01（須改票）。",
+            "luggage_warning": "全程電梯｜Skyliner 63：16:05 → 16:41；備用 65：16:25 → 17:01（須改票）。",
             "sources": {
               "赤羽站京濱東北線週末時刻表": "https://timetables.jreast.co.jp/2612/timetable/tt0034/0034081.html",
               "日暮里京成轉乘圖": "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/traffic/nippori.php",

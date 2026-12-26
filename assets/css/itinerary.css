@@ -304,15 +304,16 @@
   list-style: none; min-height: 62px; padding: 10px 16px; color: var(--accent);
 }
 .itinerary-trip .transport-disclosure > summary::-webkit-details-marker { display: none; }
-.itinerary-trip .transport-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; min-width: 0; }
+.itinerary-trip .transport-summary { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; min-width: 0; }
 .itinerary-trip .transport-main { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .itinerary-trip .transport-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; font-size: 13px; line-height: 1.3; }
-.itinerary-trip .transport-total { color: var(--soft); white-space: nowrap; }
-.itinerary-trip .transport-metrics { display: grid; align-content: start; justify-items: end; white-space: nowrap; line-height: 1.23; }
+.itinerary-trip :is(.transport-total, .transport-changes) { color: var(--soft); white-space: nowrap; }
+.itinerary-trip :is(.transport-total, .transport-changes)::before { content: "·"; margin-inline-end: 6px; color: var(--muted); }
+.itinerary-trip .transport-metrics { font-size: 12px; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
 .itinerary-trip :is(.transport-metrics, .transport-origin, .route-note) { color: var(--soft); font-size: 13px; }
 .itinerary-trip .transport-time { color: var(--text); }
 .itinerary-trip .transport-warning { grid-column: 1 / -1; color: var(--gold); font-size: 13px; }
-.itinerary-trip .transport-disclosure[open] .transport-toggle { transform: rotate(180deg); }
+.itinerary-trip .transport-disclosure[open] > summary .transport-toggle { transform: rotate(180deg); }
 .itinerary-trip .transport-body { padding: 10px 16px 14px; border-top: 1px solid var(--transport-border); }
 .itinerary-trip .transport-body .route-note { margin: 8px 0; }
 .itinerary-trip .transport-body .btn.primary { background: rgb(var(--transport-tint) / 12%); border-color: var(--transport-border); color: var(--accent); }
@@ -327,12 +328,12 @@
 .itinerary-trip :is(.walking-list, .route-notes) li + li { margin-top: 4px; }
 .itinerary-trip .source-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
 .itinerary-trip .source-groups ul { margin-top: 4px; padding-inline-start: 1.4em; }
-.itinerary-trip .transport-disclosure summary:hover { background: rgb(var(--transport-tint) / 8%); border-radius: inherit; }
+.itinerary-trip .transport-disclosure > summary:hover { background: rgb(var(--transport-tint) / 8%); border-radius: inherit; }
 
 .itinerary-trip .rail-steps { list-style: none; margin: 10px 0; padding: 0; }
-.itinerary-trip .rail-leg { position: relative; padding: 0 0 0 16px; }
+.itinerary-trip .rail-leg { position: relative; padding: 8px 0 10px 16px; }
 .itinerary-trip .rail-leg::before {
-  content: ""; position: absolute; left: 4px; top: 11px; bottom: 0;
+  content: ""; position: absolute; left: 4px; top: 8px; bottom: 8px;
   width: 3px; background: var(--rail);
 }
 .itinerary-trip .route-station { position: relative; display: grid; grid-template-columns: 2.3em minmax(0, 1fr); gap: 4px; }
@@ -352,9 +353,9 @@
 .itinerary-trip .station-sign > span { min-width: 0; overflow-wrap: anywhere; }
 .itinerary-trip .station-local { margin-left: 5px; color: var(--soft); font-weight: 400; }
 .itinerary-trip .station-sign small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
-.itinerary-trip .rail-heading { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-left: 2.3em; }
+.itinerary-trip .rail-heading { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 2px; color: var(--text); }
 .itinerary-trip .rail-heading span, .itinerary-trip .ride-direction { color: var(--muted); }
-.itinerary-trip .ride-direction { margin-left: 2.5em; font-size: 13px; }
+.itinerary-trip .ride-direction { margin: 0 0 6px; font-size: 13px; }
 .itinerary-trip .transfer-label { border-left: 2px dotted #8c969e; margin-left: 4px; padding: 5px 0 8px 10px; color: var(--gold); }
 .itinerary-trip .transfer-instructions { margin: 2px 0 0; padding-inline-start: 1.25em; color: var(--soft); font-size: 13px; }
 .itinerary-trip .through-service { border-left-style: solid; color: var(--accent); }
@@ -515,12 +516,39 @@
   .itinerary-trip .flight-top h3 { font-size: 14px; }
 }
 
-/* Station navigation remains readable in the collapsed mobile transport card. */
-.itinerary-trip .nav-preview { grid-column: 1 / -1; display: grid; gap: 6px; margin-top: 5px; }
-.itinerary-trip .nav-preview-leg { display: grid; gap: 2px; padding: 6px 8px; border-left: 2px solid var(--transport-border); background: rgb(var(--transport-tint) / 6%); color: var(--text); font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
-.itinerary-trip .nav-preview-leg strong, .itinerary-trip .nav-preview-leg b { color: var(--accent); }
-.itinerary-trip .nav-preview-leg b { font-weight: 600; }
-.itinerary-trip .rail-navigation { display: grid; gap: 5px; margin: 4px 0 12px 2.3em; font-size: 13px; }
-.itinerary-trip .rail-navigation div { display: grid; grid-template-columns: 5.7em minmax(0,1fr); gap: 5px; }
+/* Compact summary and independently collapsible transfer/arrival guidance. */
+.itinerary-trip .transport-preview { display: grid; gap: 3px; min-width: 0; }
+.itinerary-trip .transport-preview-leg {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 3px 0 3px 7px;
+  border-left: 3px solid var(--rail); font-size: 13px; line-height: 1.4; min-width: 0;
+}
+.itinerary-trip .preview-line { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: baseline; font-weight: 600; color: var(--accent); }
+.itinerary-trip .preview-code { color: var(--text); font-size: 11px; border: 1px solid var(--rail); border-radius: 4px; padding: 0 4px; }
+.itinerary-trip .preview-line small { color: var(--gold); }
+.itinerary-trip .preview-stations { color: var(--text); overflow-wrap: anywhere; min-width: 0; }
+.itinerary-trip .transport-disclosure[open] > summary .transport-preview { display: none; }
+.itinerary-trip .rail-navigation { display: grid; gap: 5px; margin: 3px 0 9px 2.3em; font-size: 13px; }
+.itinerary-trip .rail-navigation div { display: grid; grid-template-columns: 5em minmax(0,1fr); gap: 6px; }
 .itinerary-trip .rail-navigation dt { color: var(--accent); font-weight: 600; }
 .itinerary-trip .rail-navigation dd { margin: 0; overflow-wrap: anywhere; }
+.itinerary-trip .transport-subdetail { border: 1px solid var(--transport-border); border-radius: 8px; margin: 6px 0; background: rgb(var(--transport-tint) / 5%); }
+.itinerary-trip .transport-subdetail > summary {
+  list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 44px;
+  gap: 8px; padding: 7px 10px; font-weight: 600; font-size: 13px; color: var(--accent);
+}
+.itinerary-trip .transport-subdetail > summary::-webkit-details-marker { display: none; }
+.itinerary-trip .transport-subdetail > summary .ui-icon { flex-shrink: 0; }
+.itinerary-trip .transport-subdetail[open] > summary .ui-icon { transform: rotate(180deg); }
+.itinerary-trip .transport-subdetail-body { border-top: 1px solid var(--transport-border); padding: 8px 10px; color: var(--text); overflow-wrap: anywhere; }
+.itinerary-trip .transport-subdetail-body :is(.rail-navigation, .walking-list, .route-notes, .arrival-access, .transfer-instructions) { margin: 0; }
+.itinerary-trip .transport-subdetail-body .rail-navigation + .transfer-instructions { margin-top: 8px; }
+.itinerary-trip .transport-subdetail-body .arrival-access + .walking-list { margin-top: 8px; }
+.itinerary-trip .transfer-disclosure { margin: 0; }
+.itinerary-trip .transfer-disclosure > summary { color: var(--gold); }
+.itinerary-trip .through-service { min-height: 36px; }
+.itinerary-trip .walking-step { padding-left: 16px; }
+@media (max-width: 400px) {
+  .itinerary-trip .transport-disclosure > summary { padding: 10px 12px; }
+  .itinerary-trip .transport-body { padding-inline: 12px; }
+  .itinerary-trip .rail-navigation { margin-left: 0; }
+}
